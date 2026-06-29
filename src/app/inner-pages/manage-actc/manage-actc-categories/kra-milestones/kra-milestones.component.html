@@ -1,0 +1,88 @@
+<ng-container *ngIf="(kraMilestonesList$ | async) as data;else loader">
+  <div class="present_performance funding-pattern">
+    <div class="container padding-box">
+      <div class="row align-items-center">
+        <div class="col-11">
+          <div class="d-flex flex-column align-items-center">
+            <div class="heading">
+              <h2>KRA & MILESTONES</h2>
+            </div>
+            <div class="hl"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Blue Bar Used in Manage ACTC Sections -->
+      <div class="row">
+        <div class="section_bar w-100">
+          <ul class="nav nav-pills nav_bar_height" id="pills-tab" role="tablist">
+            <ng-container *ngFor="let btns of btns;let i=index">
+              <li class="nav-item mx-2" role="presentation">
+                <button class="nav-link" [ngClass]="btns.id == kraType?'active':''" id="pills-home-tab"
+                  data-bs-toggle="pill" data-bs-target="#pills-home" type="button" role="tab" aria-controls="pills-home"
+                  aria-selected="true" (click)="Toggle(btns.id)">
+                  {{btns.name}}
+                </button>
+              </li>
+            </ng-container>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tab-content" id="pills-tabContent">
+        <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab"
+          tabindex="0">
+
+
+          <div class="d-flex justify-content-end">
+            <button class="btn d-block edit_btn_cls fs-3" (click)="downloadExcel()"><img
+                src="assets/images/download.svg" alt=""></button>
+          </div>
+
+          <!-- Tables used in Manage ACTC Forms -->
+          <div class="manage_actc_table">
+            <div class="table-responsive">
+              <table #tableDataExporter class="table table-bordered text-center">
+                <thead>
+                  <tr>
+                    <th>EVENT</th>
+                    <th>PARTICIPATION</th>
+                    <th>MEDALS AT STAKE</th>
+                    <th>TOP 16</th>
+                    <th>TOP 8</th>
+                    <th>MEDALS</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let data of formData">
+                    <td>{{data?.tournament_name}}</td>
+                    <td>{{data?.partcipation}}</td>
+                    <td>{{data?.Medals_At_Stake}}</td>
+                    <td>{{data?.top16}}</td>
+                    <td>{{data?.top8}}</td>
+                    <td>{{data?.Medals}}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-auto">
+      <button type="button" class="btn my-1 left-arrow" (click)="nextPreSection('previous')"><img
+          src="../../../../../../assets/images/left_nav_arrow.svg" class="img-fluid" alt=""></button>
+      <button type="button" class="btn my-1 right-arrow" (click)="nextPreSection('next')"><img
+          src="../../../../../../assets/images/right_nav_arrow.svg" class="img-fluid" alt=""></button>
+    </div>
+    <!-- Buttons -->
+    <div class="btns">
+      <button type="button" class="previous-btn me-3" (click)="GoToPreviousSection(2)">PREVIOUS</button>
+      <button type="button" class="previous-btn" (click)="GoToNextSection()">NEXT</button>
+    </div>
+  </div>
+
+</ng-container>
+<ng-template #loader>
+  <!-- <loader></loader> -->
+</ng-template>

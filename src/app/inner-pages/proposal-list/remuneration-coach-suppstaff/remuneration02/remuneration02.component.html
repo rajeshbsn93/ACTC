@@ -1,0 +1,173 @@
+<div class="ncc_tables"   *ngIf="ReData$ | async as data" >
+  <div class="container" [formGroup]="rem02" >
+    <div class="row">
+      <div class="col-12 py-5">
+      </div>
+      <div class="col-12 mb-5">
+        <!-- Table 1 -->
+        <h3>Coaches and Support Staff</h3>
+        <div class="table-responsive">
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+               <th>TEAM COMPOSITION</th>
+               <th>DESIGNATION</th>
+               <th>STAFF TYPE</th>
+               <th>EVENT</th>
+               <th>PLACE OF POSTING (NAME OF VENUE)</th>
+               <th>TENURE TYPE</th>
+               <th>TENURE (IN MONTHS)</th>
+               <th>ESTIMATED EXPENDITURE</th>
+              </tr>
+             
+            </thead>
+            <tbody>
+              <tr *ngFor="let data of Re02Data; let i =index" >
+                  <td>{{data.team_composition}}</td>
+                  <td>{{data.Designation}}</td>
+                  <td>{{data.Stafftype}}</td>
+                  <td>{{data.Event}}</td>
+                  <td>{{data.venue}}</td>
+                  <td>{{data.TenureType}}</td>
+                  <td>{{data.Tenure}}</td>
+                  <td>{{data.Estimated_Expenditure}}</td>
+                  
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="col-12 my-5">
+          <!-- Table 2 -->
+          <h3>1.1 Empaneled Coaches & Support Staff</h3>
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                 <th rowspan="2">DESIGNATION</th>
+                 <th rowspan="2">NAME</th>
+                 <th rowspan="2">DEPARTMENT</th>
+                 <th rowspan="2">STATE</th>
+                 <th colspan="2">PERIOD</th>
+                 <th rowspan="2">SALARY</th>
+                 <th rowspan="2">UPLOAD MINUTES OF SHORTLISTING</th>
+                 <!-- <th>Delete</th> -->
+
+                </tr>
+                <tr>
+                  <th>From</th>
+                  <th>To</th>
+                </tr>
+               
+              </thead>
+              <tbody formArrayName="empaneled_Coaches_SS" >
+                <tr *ngFor="let data of empaneled_Coaches_SSFormArr.controls; let i=index"  [formGroupName]="i" >
+
+                    <td>
+                      <select class="form-select disabled-icon"  aria-label="Default select example" placeholder="Select State" formControlName="designation_Id" >
+                        <option value='' selected disabled>Select</option>
+                        <option *ngFor="let data of designationArr" value={{data.Designation_Id}}>{{data.Designation}}</option>
+                    </select>
+        
+                        <div *ngIf="empaneled_Coaches_SSFormArr.controls[i].get('designation_Id')?.touched">
+                          <div class="text-danger"
+                          *ngIf="empaneled_Coaches_SSFormArr.controls[i].get('designation_Id')?.errors?.['required']">
+                            <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                          </div>
+                        </div>
+                  </td>
+                    <td>
+                      <input type="text" formControlName="name" placeholder="Name" class="form-control">
+                      <div class="text-danger" *ngIf="empaneled_Coaches_SSFormArr.controls[i].get('name')?.touched && empaneled_Coaches_SSFormArr.controls[i].get('name')?.errors?.['required']"><i class="bi bi-exclamation-circle"></i>
+                          This field is mandatory
+                          </div>
+                          <div class="text-danger" *ngIf="empaneled_Coaches_SSFormArr.controls[i].get('name')?.errors?.['pattern']"><i class="bi bi-exclamation-circle"></i>
+                            Text upto 100 character
+                            </div>
+                    </td>
+                    <td>
+                      <input type="text" formControlName="department"  placeholder="Department" class="form-control">
+                      <div class="text-danger" *ngIf="empaneled_Coaches_SSFormArr.controls[i].get('department')?.touched && empaneled_Coaches_SSFormArr.controls[i].get('department')?.errors?.['required']"><i class="bi bi-exclamation-circle"></i>
+                          This field is mandatory
+                          </div>
+                      <div class="text-danger" *ngIf="empaneled_Coaches_SSFormArr.controls[i].get('department')?.errors?.['pattern']"><i class="bi bi-exclamation-circle"></i>
+                          Text upto 100 character
+                          </div>
+                    </td>
+                    <td>
+                        <select class="form-select"  aria-label="Default select example" placeholder="Select State" formControlName="state">
+                          <option value='' selected disabled>Select</option>
+                          <option *ngFor="let state of state" [value]="state.id">{{state.name}}</option>
+                      </select>
+                        <div class="text-danger" *ngIf="empaneled_Coaches_SSFormArr.controls[i].get('state')?.touched && empaneled_Coaches_SSFormArr.controls[i].get('state')?.errors?.['required']"><i class="bi bi-exclamation-circle"></i>
+                          This field is mandatory
+                          </div>
+                    </td>
+
+                    <td>
+                      <input type="Date" formControlName="from_Date"  class="form-control" (change)="SelectedDate(empaneled_Coaches_SSFormArr , i, 'from_Date','to_Date')">
+                      <div class="text-danger" *ngIf="empaneled_Coaches_SSFormArr.controls[i].get('from_Date')?.touched && empaneled_Coaches_SSFormArr.controls[i].get('from_Date')?.errors?.['required']"><i class="bi bi-exclamation-circle"></i>
+                          This field is mandatory
+                      </div>
+                    </td>
+                    <td>
+                      <input type="date" formControlName="to_Date" class="form-control" (change)="SelectedDate(empaneled_Coaches_SSFormArr , i, 'from_Date','to_Date')">
+                      <div class="text-danger" *ngIf="empaneled_Coaches_SSFormArr.controls[i].get('to_Date')?.touched && empaneled_Coaches_SSFormArr.controls[i].get('to_Date')?.errors?.['required']"><i class="bi bi-exclamation-circle"></i>
+                          This field is mandatory
+                      </div>
+                    </td> 
+
+                    <td>
+                      <input type="text"   placeholder="Salary" formControlName="salary" class="form-control" maxlength="8">
+                      <div class="text-danger" *ngIf="empaneled_Coaches_SSFormArr.controls[i].get('salary')?.touched && empaneled_Coaches_SSFormArr.controls[i].get('salary')?.errors?.['required']"><i class="bi bi-exclamation-circle"></i>
+                          This field is mandatory
+                      </div>
+                      <div class="text-danger" *ngIf="empaneled_Coaches_SSFormArr.controls[i].get('salary')?.errors?.['pattern']"><i class="bi bi-exclamation-circle"></i>
+                        Only Numeric Upto 8 digit
+                        </div>
+                    </td>
+                    <td>
+                      <div class="inputFileUpload-wraper border rounded-1 d-flex align-items-center">
+                        <div class="inputfileLevel position-relative">
+                          <span class="text-uppercase uploadLevel me-2">Upload</span>
+                          <!-- <input type="file" class="inputUpload"> -->
+                        <input type="file" class="form-control inputUpload" #brochureFileInput  accept=".jpg, .jpeg, .pdf"  (change)="uploadRe02File(brochureFileInput.files ,i)"  [disabled]="!isEditable" />
+                          <input #upload_Minutes_Of_Shortlisting type="hidden" formControlName="upload_Minutes_Of_Shortlisting">
+                        </div>
+                        <div><a *ngIf="data.value.upload_Minutes_Of_Shortlisting"
+                            [href]="reftodocument(upload_Minutes_Of_Shortlisting.value,i)" target="_blank"><i
+                              class="fa-solid fa-eye"></i></a></div>
+                      </div>
+
+                      <div class="text-danger" *ngIf="empaneled_Coaches_SSFormArr.controls[i].get('upload_Minutes_Of_Shortlisting')?.touched && empaneled_Coaches_SSFormArr.controls[i].get('upload_Minutes_Of_Shortlisting')?.errors?.['required']"><i class="bi bi-exclamation-circle"></i>
+                        This field is mandatory & Accept Only Pdf & Jpg
+                    </div>
+
+    
+                      
+                    
+                    </td>
+                    
+                </tr>
+              </tbody>
+            </table>
+          </div>
+         
+        </div>
+        <div class="row justify-content-between py-5">
+          <div class="col-auto">
+             <div class="d-flex mb-3">
+                 <button type="button" class="me-2 next-btn" (click)="NavigateToOtherSection(1)">PREVIOUS</button>
+                
+             </div>
+            
+          </div>
+          <div class="col-auto" [hidden]="!isEditable">
+             <button type="button" class="me-2 next-btn" (click)="SaveData(0)" >SAVE</button>
+             <button type="button" class="me-2 next-btn" (click)="SaveData(1)" >Final SAVE</button>
+
+         </div>
+         </div>
+    </div>
+  </div>
+</div>

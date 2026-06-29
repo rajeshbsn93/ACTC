@@ -1,0 +1,127 @@
+<ng-container *ngIf="(proposals$ | async) as porposalList">
+  <div class="nsf_next_process padding-box" >
+      <div class="container ">
+        <div class="row">
+          <div class="row text-center list_proposal ">
+            <h2>
+              LIST OF PROPOSALS
+            </h2>
+          </div>
+        </div>
+        <div class="row my-5">
+          <div class="form">
+            <form class="row align-items-center justify-content-lg-end justify-content-md-start justify-content-start " [formGroup]="proposalForm">
+              <div class="col-lg-3 col-md-3 col-12 my-2">
+                <h4 class="m-0">Financial Year</h4>
+                <select class="form-select mt-1" formControlName="financial_year" aria-label="Default select example">
+                  <ng-container *ngIf="(proposalYearRange$ | async) as yearRange">
+                    <option selected value="all">All</option>
+                    <option *ngFor="let data of proposalYearArr" [value]="data?.year">{{data?.year}}</option>
+                  </ng-container>
+                </select>
+              </div>
+              <div class="col-lg-3 col-md-3 col-12 my-2">
+                <h4 class="m-0">Proposal Type</h4>
+                <select formControlName="proposal_type" class="form-select mt-1" aria-label="Default select example">
+                  <option value="all">All</option>
+                </select>
+              </div>
+              <div class="col-lg-3 col-md-3 col-12 my-2">
+                <h4 class="m-0">Proposal Status</h4>
+                <select #proposalAmnt class="form-select mt-1" aria-label="Default select example" formControlName="proposal_status">
+                  <ng-container *ngIf="(proposalStatusList$ | async) as status ">
+                      <option selected value="all">All</option>
+                      <option *ngFor="let data of proposalStatusArr" [value]="data.Status">{{data.Status}}</option>                  
+                  </ng-container>
+                </select>
+              </div>
+              <div class="col-lg-2 col-md-3 col-12 my-2">
+                <h4 class="m-0">Proposal Amount</h4>
+                <select #proposalAmnt class="form-select mt-1" aria-label="Default select example" formControlName="proposal_amount">
+                  <option selected value="all">All</option>
+                  <option *ngFor="let proposal of proposalAmount" [value]="[proposal.min,proposal.max]">{{proposal.amount}}</option>
+                </select>
+              </div>
+            
+              <div class="col-lg-auto col-md-12 col-12 my-2">
+                <button type="submit" style="background-color: #FCB316; color:white;" class="btn border form-btn" (click)="SearchData(proposalForm.value)">SEARCH</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+      <hr style="color: #00000057;"/>
+      <div class="container">
+       
+        <div class="row proposal_table">
+          <div class="col-12">
+            <!-- <button type="button" class="btn form-btn d-block ms-auto mb-4" >ADD NEW PROPOSAL +</button> -->
+          </div>
+          <div class="col-12">
+           <div class="table-responsive">
+            <table class="table border border-start-0 border-end-0 table-striped" style=" border-color: transparent;">
+              <thead style="background-color: #F2F2F2;">
+                <tr>
+                  <th scope="col">S.No</th>
+                  <th scope="col">Proposal Head</th>
+                  <th scope="col">Tournament Name</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Purpose</th>
+                  <th scope="col">From</th>
+                  <th scope="col">To</th>
+                  <th scope="col">Proposed budget</th>
+                  <th scope="col">Approved budget</th>
+                  <th scope="col">Status</th>
+                  <!-- <th scope="col">Action</th> -->
+                </tr>
+              </thead>
+              <tbody>
+
+                <tr *ngFor="let proposals of proposalList;let i = index">
+                  <td scope="row">{{proposalList.indexOf(proposals)+1}}</td>
+                  <td>{{proposals.Proposal_Head}}</td>
+                  <td>{{proposals.tournament_name}}</td>
+                  <td>{{proposals.Category}}</td>
+                  <td>{{proposals.Purpose}}</td>
+                  <td>{{proposals.FromDate | date: 'dd/MM/yy'}}</td>
+                  <td>{{proposals.ToDate | date: 'dd/MM/yy'}}</td>
+                  <td>{{proposals.Proposed_Budget}}</td>
+                  <td>{{proposals.Approved_Budget}}</td>
+                  <td style="cursor: pointer;" [ngClass]="{'status':proposals.Status == 'Yet to be Submitted'}" (click)="NavigateToIndividual(proposals)">{{proposals?.Status}}</td>
+                  <!-- <td><a><img src="/assets/images/new_delete.svg" class="d-block mx-auto align-middle"></a></td> -->
+                </tr>
+
+              </tbody>
+            </table>
+           </div>
+          </div>
+        </div>
+      </div>
+  </div>
+    
+    <!-- pagination -->
+    <div class="container">
+      <div class="row ">
+        <div class="col-12">
+          <nav aria-label="Page navigation example"  >
+            <ul class="pagination d-flex justify-content-end border-0">
+
+              <!-- <li class="page-item">
+                <a class="page-link " href="#" aria-label="Previous">
+                  <span aria-hidden="true">&laquo;</span>
+                </a>
+              </li>
+              <li class="page-item "><a class="page-link view" href="#">01</a></li>
+              <li class="page-item"><a class="page-link" href="#">2</a></li>
+              <li class="page-item"><a class="page-link" href="#">3</a></li>
+              <li class="page-item">
+                <a class="page-link" href="#" aria-label="Next">
+                  <span aria-hidden="true">&raquo;</span>
+                </a>
+              </li> -->
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+</ng-container>

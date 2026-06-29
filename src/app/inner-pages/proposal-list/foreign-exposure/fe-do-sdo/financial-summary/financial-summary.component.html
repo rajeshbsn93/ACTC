@@ -1,0 +1,318 @@
+<div *ngIf="FinSummaryData$ | async as data">
+    <!-- {{data|json}} -->
+    <div [formGroup]="finSummaryForm">
+        <div class="row py-5 examination-table">
+            <div class="col-12">
+                <div class="row justify-content-end">
+                    <div *ngIf="(roleId == 106 && isEditable) || (roleId == 14 && isEditable)" class="d-flex justify-content-end">
+                        <button *ngIf="ToggleEditMode" class="btn  my-2 d-block edit_btn_cls fs-3"
+                            (click)="ToggleEditableNonEditableView()"><img src="assets/images/edit-list.svg"
+                                alt="">Edit</button>
+                        <button *ngIf="!ToggleEditMode" class="btn  my-2 d-block ms-auto edit_btn_cls fs-3"
+                            (click)="ToggleEditableNonEditableView()"><i class="bi bi-x"></i>Cancel</button>
+                    </div>
+                </div>
+            </div>
+            <h3 class="text-center">Financial Summary</h3>
+            <div class="col-12 mt-3">
+                <div class="row justify-content-center align-items-center ">
+                    <div class="col-auto">
+                        <div class="d-flex">
+                            <div class="form-check mb-2 me-sm-3 me-xl-4">
+                                <input #players value='1' type="radio" class="form-check-input" name="PlayerCoachSS"
+                                    id="radio1" formControlName="PlayerCoachSS"
+                                    (change)="radioBtnSwitch(players.value)">
+                                <label class="form-check-label" for="radio1">Players</label>
+                            </div>
+                            <div class="form-check mb-2">
+                                <input #coachSS value='2' type="radio" class="form-check-input" name="PlayerCoachSS"
+                                    id="radio2" formControlName="PlayerCoachSS"
+                                    (change)="radioBtnSwitch(coachSS.value)">
+                                <label class="form-check-label" for="radio2">Coaches and Support Staff</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12">
+                    <div class="row">
+                        <!-- batch -->
+                        <div class="col-auto">
+                            <div *ngIf="finSummaryForm.controls['PlayerCoachSS'].value == '1'">
+                                <select #PlayerBatchId class="form-select" formControlName="batchId"
+                                    (change)="GetSponserType(PlayerBatchId.value, 'manual', players.value)">
+                                    <option value="" disabled>Select Batch</option>
+                                    <option *ngFor="let batch of PlayerBatchArr" [value]="batch.batch_Id">
+                                        {{batch.batch_No}}</option>
+                                </select>
+                            </div>
+                            <div *ngIf="finSummaryForm.controls['PlayerCoachSS'].value == '2'">
+                                <select #CoachSSBatchId class="form-select" formControlName="batchId"
+                                    (change)="GetSponserType(CoachSSBatchId.value, 'manual', coachSS.value)">
+                                    <option value="" disabled>Select Sponsorship</option>
+                                    <option *ngFor="let batch of coachSSBatchArr" [value]="batch.batch_Id">
+                                        {{batch.batch_No}}</option>
+                                </select>
+                            </div>
+                        </div>
+                        <!-- sponsorship -->
+                        <div class="col-auto">
+                            <div *ngIf="finSummaryForm.controls['PlayerCoachSS'].value == '1'">
+                                <select #PlayerSponsorshipId class="form-select" formControlName="sponsorshipId"
+                                    (change)="getExpenses(PlayerSponsorshipId.value,'1')">
+                                    <option value="" disabled>Select Batch</option>
+                                    <option *ngFor="let sponsor of PlayerSponsorshipType"
+                                        [value]="sponsor.sponsorship_Id">
+                                        {{sponsor.sponsorship_Name}}</option>
+                                </select>
+                                <div *ngIf="finSummaryForm.controls['sponsorshipId']?.touched">
+                                    <div class="text-danger"
+                                        *ngIf="finSummaryForm.controls['sponsorshipId']?.errors?.['required']">
+                                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                                    </div>
+                                </div>
+                            </div>
+                            <div *ngIf="finSummaryForm.controls['PlayerCoachSS'].value == '2'">
+                                <select #CoachSponsorshpId class="form-select" formControlName="sponsorshipId"
+                                    (change)="getExpenses(CoachSponsorshpId.value,'2')">
+                                    <option value="" disabled>Select Sponsorship</option>
+                                    <option *ngFor="let sponsor of CoachSSSponsorshipType"
+                                        [value]="sponsor.sponsorship_Id">
+                                        {{sponsor.sponsorship_Name}}</option>
+                                </select>
+                                <div *ngIf="finSummaryForm.controls['sponsorshipId']?.touched">
+                                    <div class="text-danger"
+                                        *ngIf="finSummaryForm.controls['sponsorshipId']?.errors?.['required']">
+                                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 mt-2">
+                <div class="table-responsive">
+                    <!-- do login -->
+                    <ng-template [ngIf]="roleId == 106 || roleId == 47" [ngIfElse]="otherLogin">
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2">HEAD OF EXPENDITURE</th>
+                                    <th rowspan="2">BUDGET HEAD</th>
+                                    <th rowspan="2">TOTAL NO OF UNITS</th>
+                                    <th rowspan="2">SPONSORED UNIT</th>
+                                    <th rowspan="2">EFFECTIVE UNIT COST TO GOVT</th>
+                                    <th rowspan="2">NO. OF DAYS</th>
+                                    <th rowspan="2">RATE</th>
+                                    <th rowspan="2">AMOUNT</th>
+                                    <th colspan="4">DO</th>
+                                    <th rowspan="2">REMARKS</th>
+                                </tr>
+                                <tr>
+                                    <th>RATE</th>
+                                    <th>CURRENCY</th>
+                                    <th>CURRENCY CONVERSION RATE</th>
+                                    <th>AMOUNT</th>
+                                </tr>
+                            </thead>
+                            <tbody formArrayName="playerCoachSSExpanse">
+                                <tr *ngFor="let playerCoachSS of playerCoachSSExpenseFormArray.controls;let i = index"
+                                    [formGroupName]="i">
+                                    <td>{{playerCoachSS?.value.expenditure_head_name}}</td>
+                                    <ng-template [ngIf]="!ToggleEditMode">
+                                        <td>
+                                            <input type="text" class="form-control" formControlName="budget_Head">
+                                            <div
+                                                *ngIf="playerCoachSSExpenseFormArray.controls[i]?.get('budget_Head')?.touched">
+                                                <div class="text-danger"
+                                                    *ngIf="playerCoachSSExpenseFormArray.controls[i]?.get('budget_Head')?.errors?.['required']">
+                                                    <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </ng-template>
+                                    <ng-template [ngIf]="ToggleEditMode">
+                                        <td>{{playerCoachSS?.value.budget_Head}}</td>
+                                    </ng-template>
+                                    <td>{{playerCoachSS?.value.total_Participants}}</td>
+                                    <td>{{playerCoachSS?.value.sponsered_Participants}}</td>
+                                    <td>{{playerCoachSS?.value.govt_Spons_Participants}}</td>
+                                    <td>{{playerCoachSS?.value.no_Days}}</td>
+                                    <td>{{playerCoachSS?.value.nsF_Rate}}</td>
+                                    <td>{{playerCoachSS?.value.nsF_Expenditure_Amt}}</td>
+                                    <ng-template [ngIf]="!ToggleEditMode">
+                                        <td>
+                                            <input #dO_Rate type="text" class="form-control" formControlName="dO_Rate"
+                                                (input)="SetAmount(playerCoachSS?.value.total_Participants,playerCoachSS?.value.no_Days, playerCoachSS?.value.currency_convRate,dO_Rate.value, i,'dO_Expenditure_Amt')">
+                                            <div
+                                                *ngIf="playerCoachSSExpenseFormArray.controls[i]?.get('dO_Rate')?.touched">
+                                                <div class="text-danger"
+                                                    *ngIf="playerCoachSSExpenseFormArray.controls[i]?.get('dO_Rate')?.errors?.['required']">
+                                                    <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                                                </div>
+                                                <div class="text-danger"
+                                                    *ngIf="playerCoachSSExpenseFormArray.controls[i]?.get('dO_Rate')?.errors?.['pattern']">
+                                                    <i class="bi bi-exclamation-circle"></i>{{fourDigitsValidation}}
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </ng-template>
+                                    <ng-template [ngIf]="ToggleEditMode">
+                                        <td>{{playerCoachSS?.value.dO_Rate}}</td>
+                                    </ng-template>
+                                    <td>{{playerCoachSS?.value.currency_name}}</td>
+                                    <td>{{playerCoachSS?.value.currency_convRate}}</td>
+                                    <td>{{playerCoachSS?.value.dO_Expenditure_Amt}}</td>
+                                    <td>{{playerCoachSS?.value.remarks}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </ng-template>
+                    <!-- CEO/DG/ -->
+                    <ng-template #otherLogin>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2">HEAD OF EXPENDITURE</th>
+                                    <th rowspan="2">BUDGET HEAD</th>
+                                    <th rowspan="2">TOTAL NO OF UNITS</th>
+                                    <th rowspan="2">SPONSORED UNIT</th>
+                                    <th rowspan="2">EFFECTIVE UNIT COST TO GOVT</th>
+                                    <th rowspan="2">NO. OF DAYS</th>
+                                    <th rowspan="2">RATE</th>
+                                    <th rowspan="2">AMOUNT</th>
+                                    <th colspan="4">DO</th>
+                                    <th colspan="4">CEO TOPS</th>
+                                    <th rowspan="2">REMARKS</th>
+                                </tr>
+                                <tr>
+                                    <th>RATE</th>
+                                    <th>CURRENCY</th>
+                                    <th>CURRENCY CONVERSION RATE</th>
+                                    <th>AMOUNT</th>
+                                    <th>RATE</th>
+                                    <th>CURRENCY</th>
+                                    <th>CURRENCY CONVERSION RATE</th>
+                                    <th>AMOUNT</th>
+                                </tr>
+                            </thead>
+                            <tbody formArrayName="playerCoachSSExpanse">
+                                <tr *ngFor="let playerCoachSS of playerCoachSSExpenseFormArray.controls;let i = index"
+                                    [formGroupName]="i">
+                                    <td>{{playerCoachSS?.value.expenditure_head_name}}</td>
+                                    <ng-template [ngIf]="!ToggleEditMode">
+                                        <td><input type="text" class="form-control" formControlName="budget_Head"></td>
+                                    </ng-template>
+                                    <ng-template [ngIf]="ToggleEditMode">
+                                        <td>{{playerCoachSS?.value.budget_Head}}</td>
+                                    </ng-template>
+                                    <td>{{playerCoachSS?.value.total_Participants}}</td>
+                                    <td>{{playerCoachSS?.value.sponsered_Participants}}</td>
+                                    <td>{{playerCoachSS?.value.govt_Spons_Participants}}</td>
+                                    <td>{{playerCoachSS?.value.no_Days}}</td>
+                                    <td>{{playerCoachSS?.value.nsF_Rate}}</td>
+                                    <td>{{playerCoachSS?.value.nsF_Expenditure_Amt}}</td>
+                                    <td>{{playerCoachSS?.value.dO_Rate}}</td>
+                                    <td>{{playerCoachSS?.value.currency_name}}</td>
+                                    <td>{{playerCoachSS?.value.currency_convRate}}</td>
+                                    <td>{{playerCoachSS?.value.dO_Expenditure_Amt}}</td>
+                                    <!-- CEO -->
+                                    <ng-template [ngIf]="!ToggleEditMode">
+                                        <td><input #topS_Rate type="text" class="form-control"
+                                                formControlName="topS_Rate"
+                                                (input)="SetAmount(playerCoachSS?.value.total_Participants,playerCoachSS?.value.no_Days, playerCoachSS?.value.currency_convRate,topS_Rate.value, i,'topS_Expenditure_Amt')">
+                                            <div
+                                                *ngIf="playerCoachSSExpenseFormArray.controls[i]?.get('topS_Rate')?.touched">
+                                                <div class="text-danger"
+                                                    *ngIf="playerCoachSSExpenseFormArray.controls[i]?.get('topS_Rate')?.errors?.['required']">
+                                                    <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                                                </div>
+                                                <div class="text-danger"
+                                                    *ngIf="playerCoachSSExpenseFormArray.controls[i]?.get('topS_Rate')?.errors?.['pattern']">
+                                                    <i class="bi bi-exclamation-circle"></i>{{fourDigitsValidation}}
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </ng-template>
+                                    <ng-template [ngIf]="ToggleEditMode">
+                                        <td>{{playerCoachSS?.value.topS_Rate}}</td>
+                                    </ng-template>
+                                    <td>{{playerCoachSS?.value.currency_name}}</td>
+                                    <td>{{playerCoachSS?.value.currency_convRate}}</td>
+                                    <td>{{playerCoachSS?.value.topS_Expenditure_Amt}}</td>
+                                    <td>{{playerCoachSS?.value.remarks}}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </ng-template>
+                </div>
+            </div>
+        </div>
+        <div class="row py-5">
+            <div class="col-md-6 my-3">
+                <h6 class="mb-2"> Comments of DO</h6>
+                <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2"
+                    style="height: 100px" formControlName="DO_comment"></textarea>
+                <div *ngIf="finSummaryForm.get('DO_comment')?.touched">
+                    <div class="text-danger" *ngIf="finSummaryForm.get('DO_comment')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 my-3">
+                <h6 class="mb-2"> Comments of SDO</h6>
+                <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2"
+                    style="height: 100px" formControlName="SDO_comment"></textarea>
+                <div *ngIf="finSummaryForm.get('SDO_comment')?.touched">
+                    <div class="text-danger" *ngIf="finSummaryForm.get('SDO_comment')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 my-3">
+                <h6 class="mb-2">Comments of CEO</h6>
+                <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2"
+                    style="height: 100px" formControlName="CEO_comment"></textarea>
+                <div *ngIf="finSummaryForm.get('CEO_comment')?.touched">
+                    <div class="text-danger" *ngIf="finSummaryForm.get('CEO_comment')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 my-3">
+                <h6 class="mb-2">Comments of DG</h6>
+                <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2"
+                    style="height: 100px" formControlName="DG_comment"></textarea>
+                <div *ngIf="finSummaryForm.get('DG_comment')?.touched">
+                    <div class="text-danger" *ngIf="finSummaryForm.get('DG_comment')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 my-3">
+                <h6 class="mb-2">Comments of Secretary</h6>
+                <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2"
+                    style="height: 100px" formControlName="Secretary_comment"></textarea>
+                <div *ngIf="finSummaryForm.get('Secretary_comment')?.touched">
+                    <div class="text-danger" *ngIf="finSummaryForm.get('Secretary_comment')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row justify-content-between my-5">
+        <div class="col-auto">
+            <button type="button" class="btn next-btn me-2"
+                (click)="NavigateToOtherSection('examination-part-D')">Previous</button>
+        </div>
+        <div class="col-auto" [hidden]="!isEditable">
+            <button type="button" class="btn next-btn me-2"
+                style="background-color: #1F91C0 !important; border:1px solid #1F91C0 !important;"
+                (click)="saveFinSummary()">SAVE</button>
+                <button type="button" class="btn next-btn me-2"
+                style="background-color: #1F91C0 !important; border:1px solid #1F91C0 !important;"
+                (click)="FinalSaveFinSummary()">FINAL ACTION</button>
+        </div>
+    </div>
+</div>

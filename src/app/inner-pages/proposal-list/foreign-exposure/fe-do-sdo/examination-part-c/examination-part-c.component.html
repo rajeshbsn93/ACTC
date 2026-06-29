@@ -1,0 +1,96 @@
+<div class="row py-5  examination-table" *ngIf="examPartThree$ | async as data">
+    <h3>Whether exclusion is justified?</h3>
+ <div class="col-12">
+    <div class="table-responsive">
+        <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th rowspan="2">PLAYER NAME</th>
+                        <th rowspan="2">PRESENT AGE (IN YEARS)</th>
+                        <th rowspan="2">GENDER</th>
+                        <th rowspan="2">CALENDAR YEAR</th>
+                        <th colspan="2">PLAYER RANK1</th>
+                        <th rowspan="2">REASON FOR NOT INCLUDING</th>
+                    </tr>
+                    <tr>
+                        <th>FROM</th>
+                        <th>TO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let items of data.fe_High_Ranking_Players">
+                        <td>{{items.first_name}}</td>
+                        <td>{{items.present_Age}}</td>
+                        <td>{{items.gender}}</td>
+                        <td>{{items.calender_Year}}</td>
+                        <td>{{items.rank_In_India}}</td>
+                        <td>{{items.rank_In_World}}</td>
+                        <td>{{items.reason_Not_Including}}</td>
+                    </tr>
+                </tbody>
+        </table>
+    </div>
+ </div>
+</div>
+<div class="row py-5"  [formGroup]="commentForm">
+    <div class="col-md-6 my-3">
+       <h6 class="mb-2"> Comments of DO</h6>
+      
+        <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2" style="height: 100px" formControlName="DO_comment"></textarea>
+        <div *ngIf="commentForm.get('DO_comment')?.touched">
+            <div class="text-danger" *ngIf="commentForm.get('DO_comment')?.errors?.['required']">
+                <i class="bi bi-exclamation-circle"></i>This field is mandatory
+            </div>
+        </div>
+      </div>
+    
+    <div class="col-md-6 my-3">
+        <h6 class="mb-2"> Comments of SDO</h6>
+     
+        <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2" style="height: 100px" formControlName="SDO_comment"></textarea>
+        <div *ngIf="commentForm.get('SDO_comment')?.touched">
+            <div class="text-danger" *ngIf="commentForm.get('SDO_comment')?.errors?.['required']">
+                <i class="bi bi-exclamation-circle"></i>This field is mandatory
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 my-3">
+        <h6 class="mb-2">Comments of CEO</h6>
+       
+         <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2" style="height: 100px" formControlName="CEO_comment"></textarea>
+         <div *ngIf="commentForm.get('CEO_comment')?.touched">
+            <div class="text-danger" *ngIf="commentForm.get('CEO_comment')?.errors?.['required']">
+                <i class="bi bi-exclamation-circle"></i>This field is mandatory
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 my-3">
+        <h6 class="mb-2">Comments of DG</h6>
+      
+         <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2" style="height: 100px" formControlName="DG_comment"></textarea>
+         <div *ngIf="commentForm.get('DG_comment')?.touched">
+            <div class="text-danger" *ngIf="commentForm.get('DG_comment')?.errors?.['required']">
+                <i class="bi bi-exclamation-circle"></i>This field is mandatory
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 my-3">
+        <h6 class="mb-2">Comments of Secretary</h6>
+       
+         <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2" style="height: 100px" formControlName="Secretary_comment"></textarea>
+         <div *ngIf="commentForm.get('Secretary_comment')?.touched">
+            <div class="text-danger" *ngIf="commentForm.get('Secretary_comment')?.errors?.['required']">
+                <i class="bi bi-exclamation-circle"></i>This field is mandatory
+            </div>
+        </div>
+    </div>
+    </div>
+    <div class="row justify-content-between my-5">
+        <div class="col-auto">
+            <button type="button" class="btn next-btn me-2" (click)="NavigateToOtherSection('examination-part-B')">Previous</button>
+            <button type="button" class="btn next-btn me-2" (click)="NavigateToOtherSection('examination-part-D')">Next</button>
+        </div>
+        <div class="col-auto" [hidden]="!isEditable">
+            <button type="button" class="btn next-btn me-2" style="background-color: #1F91C0 !important; border:1px solid #1F91C0 !important;" (click)="saveExamPartC(commentForm)">Save</button>
+        </div>
+    </div>

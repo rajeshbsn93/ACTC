@@ -1,0 +1,134 @@
+.new_vl{
+   
+    width: 70px;
+    height: 2px;
+    background-color: #00000029;
+}
+.new_actc thead{
+    background-color: #F2F2F2;
+    font-size: 15px;
+    vertical-align: middle;
+    align-items: center;
+}
+.new_actc tbody{
+    font-size: 14px;
+    vertical-align: middle;
+    align-items: center;
+}
+.new_actc th{
+    font-size: 1.4rem !important;
+    color: black !important;
+    text-align: center !important;
+    background-color: #F2F2F2 !important;
+    min-width: 200px !important;
+    vertical-align: middle !important;
+    font-weight: 500;
+}
+.new_actc td{
+    font-size: 1.4rem !important;
+    color: black !important;
+    font-weight: 400 !important;
+    text-align: center !important;
+    min-width: 120px !important;
+    vertical-align: middle !important;
+}
+.new_actc select{
+    white-space: nowrap;
+    min-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+ 
+}
+.new_add_btn{
+    border-color: #217346;
+    color: #217346;
+    font-size: 13px;
+    margin-top: 12px;
+}
+.new_add_btn:hover{
+}
+.new_next_btn{
+    background-color: #3B454D;
+    color: white;
+    text-align: center;
+    min-width: 100px;
+    font-size: 14px;
+    text-transform: uppercase;
+}
+.new_next_btn:hover{
+    background-color: #3B454D;
+    color: white;
+    text-align: center;
+    min-width: 100px;
+    font-size: 14px;
+}
+.new_save_btn{
+    background-color: #1F91C0;
+    color: white;
+    min-width: 100px;
+    text-transform: uppercase;
+    font-size: 14px;
+}
+.new_save_btn:hover{
+    background-color: #1F91C0;
+    color: white;
+    font-size: 14px;
+}
+.new_blue_bar{
+    background-color: #1F91C0;
+    min-height: 40px;
+   margin-top: 60px;
+   align-items: center;
+}
+.new_blue_bar .new_bar_sections{
+    cursor: pointer;
+}
+.new_blue_bar .new_bar_section{
+    background-color: #086B94;
+    color: #D1D1D1;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 2px;
+    margin: 3px 5px;
+    cursor: pointer;
+}
+.new_blue_bar .active-section{
+    background-color: white;
+    color: black;
+}
+.new_tile{
+    background-color: white;
+    border: 1px solid #CEF1FF;
+    border-radius: 5px;
+    box-shadow: 1px 1px #80A0EC29;
+    padding: 10px 12px;
+}
+.new_tile{
+    color: #0A3D81;
+    font-size: 24px;
+}
+.light_new_heading{
+    color: #6A6A6A;
+}
+.form-check-input{
+    height: 20px;
+    width: 20px;
+}
+input,select{
+    font-size: 14px;
+    padding: 7px 5px 7px 5px;
+}
+h6{
+    font-size: 1.6rem !important;
+    line-height: 1.5 !important;
+    text-transform: uppercase !important;
+    font-weight: 700 !important;
+}
+h5{
+    color: #060606 !important;
+    font-size: 2rem !important;
+    text-transform: uppercase !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.57px !important;
+}

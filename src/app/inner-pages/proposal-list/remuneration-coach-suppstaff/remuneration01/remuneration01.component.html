@@ -1,0 +1,200 @@
+<div class="ncc_tables" *ngIf="ReData$ | async as data">
+  <div [formGroup]="Re01Form">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 py-5">
+          <!-- <h2 class="text-center">NATIONAL CHAMPIONSHIP</h2> -->
+        </div>
+        <!-- Table 1 -->
+        <div class="col-12 mb-5">
+          <h3>Foreign Coaches and Support Staff </h3>
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>TEAM COMPOSITION</th>
+                  <th>DESIGNATION</th>
+                  <th>STAFF TYPE</th>
+                  <th>EVENT</th>
+                  <th>PLACE OF POSTING (NAME OF VENUE)</th>
+                  <th>TENURE TYPE</th>
+                  <th>TENURE (IN MONTHS)</th>
+                  <th>ESTIMATED EXPENDITURE</th>
+                </tr>
+
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of Re01Data">
+                  <td>{{item.team_composition}}</td>
+                  <td>{{item.Designation}}</td>
+                  <td>{{item.Stafftype}}</td>
+                  <td>{{item.Event}}</td>
+                  <td>{{item.venue}}</td>
+                  <td>{{item.TenureType}}</td>
+                  <td>{{item.Tenure}}</td>
+                  <td>{{item.Estimated_Expenditure}}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Table 2 -->
+        <div class="col-12 my-5">
+          <h3>1.1 Hiring Empanelment Process</h3>
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>DESIGNATION</th>
+                  <th>WHETHER ADVERTISEMENT WAS ISSUED OR NOT</th>
+                  <th>DATE OF ADVERTISE UPLOAD</th>
+                  <th>LAST DATE</th>
+                  <th>APPLICATIONS RECEIVED</th>
+                  <th>UPLOAD APPLICATIONS</th>
+                  <th>SHORTLISTED APPLICATIONS</th>
+                  <th>SCORING</th>
+                </tr>
+
+              </thead>
+              <tbody formArrayName="hiring_Empanelment_Process">
+                <tr *ngFor="let first of hiringEmpanelmentProcessFromArray.controls; let i= index" [formGroupName]="i">
+                  <td >
+                    <select class="form-select disabled-icon" aria-label="Default select example" formControlName="designation_Id">
+                      <option value="" selected disabled>Select</option>
+                      <option *ngFor="let designation of designatioanArr" [value]="designation.Designation_Id">
+                        {{designation.Designation}}</option>
+                    </select>
+                    <div *ngIf="hiringEmpanelmentProcessFromArray.controls[i].get('Designation_Id')?.touched">
+                      <div class="text-danger"
+                        *ngIf="hiringEmpanelmentProcessFromArray.controls[i].get('Designation_Id')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <select class="form-select" aria-label="Default select example"
+                      formControlName="whether_Advertisement_Issued_Not">
+                      <option value="" selected disabled>Select</option>
+                      <option *ngFor="let adver of addIssuedOrNotDDArr" [value]="adver.id">{{adver.value}}</option>
+                      <!-- <option [value]="true">Yes</option>
+                      <option [value]="false">No</option> -->
+                    </select>
+                    <div
+                      *ngIf="hiringEmpanelmentProcessFromArray.controls[i].get('whether_Advertisement_Issued_Not')?.touched">
+                      <div class="text-danger"
+                        *ngIf="hiringEmpanelmentProcessFromArray.controls[i].get('whether_Advertisement_Issued_Not')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <input type="date" class="form-control" formControlName="advertise_Upload_Date" (change)="SelectedDate(hiringEmpanelmentProcessFromArray, i,'advertise_Upload_Date', 'last_Date')">
+                    <div *ngIf="hiringEmpanelmentProcessFromArray.controls[i].get('advertise_Upload_Date')?.touched">
+                      <div class="text-danger"
+                        *ngIf="hiringEmpanelmentProcessFromArray.controls[i].get('advertise_Upload_Date')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <input type="date" class="form-control" formControlName="last_Date" (change)="SelectedDate(hiringEmpanelmentProcessFromArray, i,'advertise_Upload_Date', 'last_Date')">
+                    <div *ngIf="hiringEmpanelmentProcessFromArray.controls[i].get('last_Date')?.touched">
+                      <div class="text-danger"
+                        *ngIf="hiringEmpanelmentProcessFromArray.controls[i].get('last_Date')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <input type="text" class="form-control" formControlName="applications_Received" maxlength="8">
+                    <div *ngIf="hiringEmpanelmentProcessFromArray.controls[i].get('applications_Received')?.touched">
+                      <div class="text-danger"
+                        *ngIf="hiringEmpanelmentProcessFromArray.controls[i].get('applications_Received')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="hiringEmpanelmentProcessFromArray.controls[i].get('applications_Received')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>Numeric upto 8 digits
+                      </div>
+                    </div>
+                  </td>
+
+                  <td>
+                    <div class="inputFileUpload-wraper border rounded-1 d-flex align-items-center">
+                      <div class="inputfileLevel position-relative">
+                        <span class="text-uppercase uploadLevel me-2">Upload</span>
+                        <!-- <input type="file" class="inputUpload"> -->
+                        <input type="file" class="form-control inputUpload" #brochureFileInput
+                          accept=".jpg, .jpeg, .pdf"
+                          (change)="uploadRe1File(brochureFileInput.files ,i, hiringEmpanelmentProcessFromArray, 'applications_Upload')"  [disabled]="!isEditable"/>
+                        <input #applications_Upload type="hidden" formControlName="applications_Upload">
+                      </div>
+                      <div><a *ngIf="first.value.applications_Upload"
+                          [href]="reftodocument(applications_Upload.value,i)" target="_blank"><i
+                            class="fa-solid fa-eye"></i></a></div>
+                    </div>
+                    <div *ngIf="hiringEmpanelmentProcessFromArray.controls[i].get('applications_Upload')?.touched">
+                      <div class="text-danger"
+                        *ngIf="hiringEmpanelmentProcessFromArray.controls[i].get('applications_Upload')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>This field is mandatory & Accept Only Pdf & Jpg
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <input type="text" class="form-control" formControlName="shortlisted_Application" maxlength="8">
+                    <div *ngIf="hiringEmpanelmentProcessFromArray.controls[i].get('shortlisted_Application')?.touched">
+                      <div class="text-danger"
+                        *ngIf="hiringEmpanelmentProcessFromArray.controls[i].get('shortlisted_Application')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="hiringEmpanelmentProcessFromArray.controls[i].get('shortlisted_Application')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>Numeric upto 8 digits
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="inputFileUpload-wraper border rounded-1 d-flex align-items-center">
+                      <div class="inputfileLevel position-relative">
+                        <span class="text-uppercase uploadLevel me-2">Upload</span>
+                        <!-- <input type="file" class="inputUpload"> -->
+                        <input type="file" class="form-control inputUpload" #scoringFileInput
+                          accept=".jpg, .jpeg, .pdf"
+                          (change)="uploadRe1File(scoringFileInput.files ,i, hiringEmpanelmentProcessFromArray, 'scoring_Upload')" [disabled]="!isEditable" />
+                        <input #scoring_Upload type="hidden" formControlName="scoring_Upload">
+                      </div>
+                      <div><a *ngIf="first.value.scoring_Upload"
+                          [href]="reftodocument(scoring_Upload.value,i)" target="_blank"><i
+                            class="fa-solid fa-eye"></i></a></div>
+                    </div>
+                    <div *ngIf="hiringEmpanelmentProcessFromArray.controls[i].get('scoring_Upload')?.touched">
+                      <div class="text-danger"
+                        *ngIf="hiringEmpanelmentProcessFromArray.controls[i].get('scoring_Upload')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>This field is mandatory & Accept Only Pdf & Jpg
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="row justify-content-between py-5">
+          <div class="col-auto">
+            <div class="d-flex mb-3">
+              <button type="button" class="me-2 next-btn" (click)="NavigateToOtherSection(2)" >NEXT</button>
+            </div>
+
+          </div>
+          <div class="col-auto">
+            <button [hidden]="!isEditable"  type="button"  class="me-2 next-btn" (click)="saveForm(Re01Form)">SAVE</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>

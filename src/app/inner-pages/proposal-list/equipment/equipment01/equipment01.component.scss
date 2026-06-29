@@ -1,0 +1,55 @@
+.ncc_tables{
+    font-family: 'Lato', sans-serif;
+    h2{
+        font-size: 1.8rem;
+        font-weight: 700;
+    }
+    h5{
+        font-size: 1.6rem;
+        font-weight: 700;
+    }
+    table{
+        font-size: 1.4rem;
+        text-align: center;
+        min-width: 200px;
+        select{
+            font-size: 1.4rem;
+            padding: 10px 5px;
+        }
+        input{
+            font-size: 1.4rem;
+            padding: 10px 5px;
+        }
+       th{
+        vertical-align: middle;
+        min-width:200px !important;
+        font-size: 1.6rem;
+        // font-weight: 700;
+       }
+       td{
+        vertical-align: middle;
+       }
+       thead{
+        background-color: #F2F2F2;
+        color: black;
+       }
+
+       textarea{
+        resize: none;
+        font-size: 18px !important;
+        font-weight: 400;
+        font-family: 'sans-serif';
+       }
+    }
+}
+
+th{
+    vertical-align: middle;
+    min-width:200px !important;
+    font-size: 1.6rem;
+    font-weight: 700;
+   }
+
+   .form-select.disabled-icon {
+    background-image: none ;
+  }

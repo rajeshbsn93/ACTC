@@ -1,0 +1,129 @@
+
+<div class="ncc_tables" *ngIf="EqData1$ | async as data " >
+    <div class="container" [formGroup]="Eq02Form">
+      <div class="row">
+        <div class="col-12 py-5">
+          <!-- <h2 class="text-center">NATIONAL CHAMPIONSHIP</h2> -->
+        </div>
+        <div class="col-12 mb-5">
+          <!-- Table 1 -->
+          <!-- <h3>Foreign Coaches and Support Staff</h3> -->
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                 <th>NAME OF EQUIPMENT</th>
+                 <th>QUANTITY</th>
+               
+                </tr>
+               
+              </thead>
+              <tbody>
+                <tr *ngFor="let items of data">
+                    <td>{{items.equipment_Name}}</td>
+                    <td>{{items.quantity}}</td>
+                </tr>
+                <tr >
+                    <td>Whether procurement of above equipment is being done completely or partially in accordance with ACTC?</td>
+                    <td><select class="form-select" aria-label="Default select example">
+                        <option disabled>Select</option>
+                        <option value="1" selected>Yes</option>
+                        <option value="2">No</option>
+                        
+                      </select>
+                    </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="col-12 my-5">
+            <!-- Table 2 -->
+            <h3>Need Analysis</h3>
+            <div class="table-responsive">
+              <table class="table table-bordered">
+                <thead>
+                  <tr>
+                   <th>ITEM NAME</th>
+                   <th>NAME OF CENTER FOR WHICH PROCUREMENT IS BEING DONE</th>
+                   <th>NEW PURCHASE/ REPLACEMENT/REPAIR</th>
+                   <th>NEED/ JUSTIFICATION</th>
+                 
+                  </tr>
+                 
+                </thead>
+                <tbody formArrayName="save_Equipment_Analysis">
+                  <tr *ngFor="let item of EquipmentformTwoArray.controls; let i=index," [formGroupName]="i" >
+                   
+                    <td>
+                      <select hidden="hidden" class="form-select" formControlName="item_Id">
+                          <option *ngFor="let items of data" value={{items.equipment_Id}}>{{items.equipment_Name}}</option>
+                      </select>
+                      <select  hidden="hidden" class="form-select" formControlName="qty">
+                          <option *ngFor="let items of data" value={{items.quantity}}>{{items.quantity}}</option>
+                      </select>
+                      <input type="text" class="form-control" formControlName="equipment_Name">
+              
+                      <div *ngIf="EquipmentformTwoArray.controls[i].get('equipment_Name')?.touched">
+                        <div class="text-danger"
+                          *ngIf="EquipmentformTwoArray.controls[i].get('equipment_Name')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                      </div>
+                    </td>
+                   
+                    <td><input type="text" class="form-control" formControlName="procurement_center">
+                      <div *ngIf="EquipmentformTwoArray.controls[i].get('procurement_center')?.touched">
+                        <div class="text-danger"
+                          *ngIf="EquipmentformTwoArray.controls[i].get('procurement_center')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                      </div>
+                    </td>
+                  
+                    <td>
+                        <select class="form-select" formControlName="procurement_type" aria-label="Default select example">
+                            <option selected disabled>Open this select menu</option>
+                            <option value="1">New Purchase</option>
+                            <option value="2">Replacement</option>
+                            <option value="3">Repair</option>
+                          </select>
+                          <div *ngIf="EquipmentformTwoArray.controls[i].get('procurement_type')?.touched">
+                            <div class="text-danger"
+                              *ngIf="EquipmentformTwoArray.controls[i].get('procurement_type')?.errors?.['required']">
+                              <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                            </div>
+                          </div>
+                      </td>
+                    <td>
+                      <input type="text" formControlName="procurement_justification" class="form-control">
+                    
+                      <div *ngIf="EquipmentformTwoArray.controls[i].get('procurement_justification')?.touched">
+                        <div class="text-danger"
+                          *ngIf="EquipmentformTwoArray.controls[i].get('procurement_justification')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                      </div>
+                    </td>                   
+                  </tr>
+                 
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="row justify-content-between py-5">
+            <div class="col-auto">
+               <div class="d-flex mb-3">
+                   <button type="button" class="me-2 next-btn" (click)="NavigateToOtherSection(1)">PREVIOUS</button>
+                   <button type="button" class="me-2 next-btn" (click)="NavigateToOtherSection(3)">NEXT</button>
+               </div>
+              
+            </div>
+            <div class="col-auto" [hidden]="!isEditable">
+               <button type="button" class="me-2 next-btn" (click)="OnSummit(Eq02Form)" >SAVE</button>
+           </div>
+           </div>
+      </div>
+    </div>
+  </div>
+  

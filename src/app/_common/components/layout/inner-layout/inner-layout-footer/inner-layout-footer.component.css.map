@@ -1,0 +1,9 @@
+{
+    "version": 3,
+    "mappings": "",
+    "sources": [
+        "inner-layout-footer.component.scss"
+    ],
+    "names": [],
+    "file": "inner-layout-footer.component.css"
+}

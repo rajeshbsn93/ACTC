@@ -1,0 +1,150 @@
+.release-mom{
+    background-color: #e1edff;
+    .mom-heading{
+        font-size: 24px;
+        font-weight: 700;
+        color: black;
+    }
+
+    .blue-bar-mom{
+        background-color: #1F91C0;
+        color: white;
+        font-size: 16px;
+        font-weight: 700;
+        min-height: 42px;
+    }
+    .mom-form{
+        background-color: white;
+        border: 1px solid #00000029;
+    padding: 42px 40px;
+    box-shadow: 2px 2px #00000029;
+        #label-text{
+            font-size: 16px;
+            text-align: center;
+        }
+        input{
+            font-size: 1.6rem;
+            padding: 8px 4px;
+        }
+        textarea{
+            font-size: 1.6rem;
+            padding: 8px 4px;
+        }
+    }
+    .mom-btns button{
+        min-width: 150px !important;
+        font-weight: 400 !important;
+    }
+}
+
+
+.minutes-of-meeting .bluebar_mom{
+    width: 100%;
+    background-color: #086B94;
+    color: white;
+    }
+    .minutes-of-meeting .mom-section{
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+    }
+    .minutes-of-meeting .mom-heading h2::after{
+     content:'';
+     position: absolute;
+     width: 80px;
+     height: 2px;
+     background-color: #dedede;
+     left: 0;
+     bottom: 0;
+    }
+    .new_next_btn-mom{
+        background-color: #3B454D;
+        color: white;
+        text-align: center;
+        width: 200px;
+        height: 50px;
+        text-transform: uppercase;
+        font-size: 16px;
+    }
+    .new_next_btn-mom:hover{
+        background-color: #3B454D;
+        color: white;
+        text-align: center;
+       
+    }
+
+  
+
+    .custom-sidebar-mom{
+        
+        max-height: 735px;
+        overflow-x: inherit;
+        overflow-y: scroll;
+
+        font-size: 18px;
+        box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0);
+        .mom-sidebar-tile{
+            .box-number{
+                height: 50px;
+                width: 50px;
+                border-radius: 50%;
+                background-color: orange;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                color: #FFFFFF;
+                margin-left: 10px;
+            }
+            @media screen and (max-width:768px) {
+                .box-number{
+                    margin: 0;
+                }
+            }
+            .box-1{
+                background-color: #B1B1F8;
+            }
+            .box-2{
+                background-color: #B76CDC;
+            }
+            .box-3{
+                background-color: #DC6C6C;
+            }
+            .box-content{
+                background-color: #dedede94;
+                border: 1px solid #EBEBEB;
+                border-radius: 2px;
+                p{
+                    margin: 0;
+                    font-size: 15px;
+                }
+            }
+           
+
+        }
+        .sidebar-mom-heading{
+            h3{
+                font-weight: 700;
+            }
+        }
+        .sidebar-mom-heading{
+            h3{
+                padding: 20px 15px;
+    margin-bottom: 0;
+    background-color: #1F91C0;
+    color: white;
+            }
+        }
+        .date-text{
+           background-color: #a4dda4;
+           color: #000000;
+           padding-left: 4px;
+           padding-top: 4px;
+           padding-bottom: 4px;
+           border-left: 1px solid #7bcb7b;
+           border-right: 1px solid #7bcb7b;
+           border-bottom: 1px solid #7bcb7b;
+           font-size:13px !important;
+        }
+    }
+
+    .textarea-resize{
+        resize: none;
+    }

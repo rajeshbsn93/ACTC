@@ -1,0 +1,152 @@
+<div *ngIf="roleBaseTemplate">
+  <div class="ncc">
+    <div class="container padding-box ">
+      <div class="row justify-content-center mb-3">
+
+        <h2 class="text-center">
+          FOREIGN EXPOSURE
+        </h2>
+        <div class="hl"></div>
+      </div>
+
+      <div class="row tabbing_bar padding-box">
+        <ul class="nav nav-pills mb-3 section_bar_ncc" id="pills-tab" role="tablist">
+          <ng-container *ngFor="let data of linkArr">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" [routerLink]="data.url" routerLinkActive="active" id="pills-profile-tab"
+                data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab"
+                aria-controls="pills-profile" aria-selected="false"
+                [routerLinkActiveOptions]="{exact:true}">{{data.title}}</button>
+            </li>
+          </ng-container>
+        </ul>
+        <div class="tab-content form-shadow" id="pills-tabContent">
+          <router-outlet></router-outlet>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!roleBaseTemplate">
+  <div class="ncc" *ngIf="getCommonData$ |async as data">
+    <div class="container padding-box ">
+      <div class="row py-3 align-items-center upper-section-row">
+        <div class="col-md-4 col-12 my-2">
+          <div class="d-flex align-items-center justify-content-md-start justify-content-start ">
+            <div class="upper-section-heading me-2">Proposal Name : </div>
+            <div class="upper-section-content ms-1">{{data[0]?.proposal_Name}}</div>
+          </div>
+        </div>
+        <div class="col-md-4 col-12 my-2 ">
+          <div class="d-flex align-items-center justify-content-md-start justify-content-start ">
+            <div class="upper-section-heading me-2">Proposal Head : </div>
+            <div class="upper-section-content ms-1">{{data[0]?.proposal_Head}}</div>
+          </div>
+        </div>
+        <div class="col-md-4 col-12  my-2 ">
+          <div class="d-flex align-items-center justify-content-md-start justify-content-start ">
+            <div class="upper-section-heading me-2">No. of players : </div>
+            <div class="upper-section-content ms-1">{{data[0]?.noOfPlayers}}</div>
+          </div>
+        </div>
+        <div class="col-md-4 col-12  my-2 ">
+          <div class="d-flex align-items-center justify-content-md-start justify-content-start mb-2  ">
+            <div class="upper-section-heading me-2">From : </div>
+            <div class="upper-section-content ms-1">{{data[0]?.revised_From_Date | date:"dd/MM/yyyy"}}</div>
+          </div>
+          <div class="d-flex align-items-center justify-content-md-start justify-content-start mt-2  ">
+            <div class="upper-section-heading me-2">To : </div>
+            <div class="upper-section-content ms-1">{{data[0]?.revised_To_Date | date:"dd/MM/yyyy"}}</div>
+          </div>
+        </div>
+        <div class="col-md-4 col-12  my-2 ">
+          <div class="d-flex align-items-center justify-content-md-start justify-content-start ">
+            <div class="upper-section-heading me-2">Available Budget for {{data[0]?.proposal_Name}} head : </div>
+            <div class="upper-section-content ms-1">{{data[1]?.approved_FE_budget -
+              data[1]?.expendiuter_under_head}}</div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="blue-dark-bg">
+        <div class="row tabbing_bar padding-box">
+          <div class="row p-0 m-0 my-3  down-section-bar">
+            <div class="col-md-12 col-12 p-0 m-0">
+              <div class="down-section-box">
+                <h4 class="text-center">Budget Overview</h4>
+              </div>
+            </div>
+
+            <div class="col-md-12 col-12">
+              <div class="row py-3 align-items-center upper-section-row">
+                <div class="col-lg-4 col-md-6 col-12 my-3">
+                  <div class="d-flex align-items-center justify-content-md-start justify-content-start ">
+                    <div class="upper-section-heading me-2">Approved Overall Budget : </div>
+                    <div class="upper-section-content ms-1">{{data[1]?.actc_approved_budget}}</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-12  my-3 ">
+                  <div class="d-flex align-items-center justify-content-md-start justify-content-start ">
+                    <div class="upper-section-heading me-2">Expenditure (as on date) : </div>
+                    <div class="upper-section-content ms-1">{{data[1]?.expendiuter_as_on_date}}</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-12 my-3 ">
+                  <div class="d-flex align-items-center justify-content-md-start justify-content-start ">
+                    <div class="upper-section-heading me-2">Total Available budget : </div>
+                    <div class="upper-section-content ms-1">{{data[1]?.actc_approved_budget -
+                      BudgetDetail?.expendiuter_as_on_date}}</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-12  my-3 ">
+                  <div class="d-flex align-items-center justify-content-md-start justify-content-start  ">
+                    <div class="upper-section-heading me-2">Approved Budget under {{data[0]?.proposal_Name}} head :
+                    </div>
+                    <div class="upper-section-content ms-1">{{data[1]?.approved_FE_budget}}</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-12  my-3 ">
+                  <div class="d-flex align-items-center justify-content-md-start justify-content-start ">
+                    <div class="upper-section-heading me-2">Expenditure under {{data[0]?.proposal_Name}} head (as on
+                      date) : </div>
+                    <div class="upper-section-content ms-1">{{data[1]?.expendiuter_under_head}}</div>
+                  </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 col-12  my-3 ">
+                  <div class="d-flex align-items-center justify-content-md-start justify-content-start ">
+                    <div class="upper-section-heading me-2">Available Budget for {{data[0]?.proposal_Name}} head :
+                    </div>
+                    <div class="upper-section-content ms-1">{{data[1]?.approved_FE_budget -
+                      data[1]?.expendiuter_under_head}}</div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+          <ul class="nav nav-pills mb-3 section_bar_ncc" id="pills-tab" role="tablist">
+            <ng-container *ngFor="let data of doSdolinkArr">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link my-2" [routerLink]="data.url" routerLinkActive="active" id="pills-profile-tab"
+                  data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab"
+                  aria-controls="pills-profile" aria-selected="false"
+                  [routerLinkActiveOptions]="{exact:true}">{{data.title}}</button>
+              </li>
+            </ng-container>
+          </ul>
+          <div class="tab-content form-shadow" id="pills-tabContent">
+            <router-outlet></router-outlet>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

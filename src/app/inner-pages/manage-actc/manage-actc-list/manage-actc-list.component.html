@@ -1,0 +1,110 @@
+<div class="masters_tournament manage-actc-list">
+    <div class="container">
+        <div class="row align-items-center justify-content-between my-4">
+            <div class="col-auto">
+                <div class="list_heading ">
+                    MANAGE-ACTC LIST
+                </div>
+            </div>
+            <div class="col-auto">
+                <div class="d-flex">
+                    <div class="buttons">
+                        <div class="container" [formGroup]="filterDataForm">
+                            <div class="row">
+                                <!-- year -->
+                                <div class="col-auto">
+                                    <select #year class="form-select form-control" aria-label="Default select example"
+                                        formControlName="year"
+                                        (change)="search(year.value, Sports_Discipline.value, status.value)">
+                                        <option value="" selected>All Year</option>
+                                        <option *ngFor="let year of yearsArr" [value]="year">{{year}}</option>
+                                    </select>
+                                </div>
+                                <!-- Sports_Discipline -->
+                                <div class="col-auto">
+                                    <select #Sports_Discipline class="form-select form-control"
+                                        aria-label="Default select example" formControlName="Sports_Discipline"
+                                        (change)="search(year.value, Sports_Discipline.value, status.value)">
+                                        <option value="" selected>All Discipline</option>
+                                        <option *ngFor="let data of SportsDiscplineArr" [value]="data">{{data}}
+                                        </option>
+                                    </select>
+                                </div>
+                                <!-- status -->
+                                <div class="col-auto">
+                                    <select #status class="form-select form-control" aria-label="Default select example"
+                                        formControlName="status"
+                                        (change)="search(year.value, Sports_Discipline.value, status.value)">
+                                        <option value="" selected>All Status</option>
+                                        <option *ngFor="let status of ActcStatus" [value]="status">{{status}}
+                                        </option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- <div class="col-auto">
+                            <button class="btn btn-lightblue"><i class="fa-solid fa-magnifying-glass"></i></button>
+                            <button class="btn btn-lightblue px-3"
+                                        (click)="resetFilteValues()"><i
+                                            class="fa-solid fa-times"></i></button>
+                        </div> -->
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Main Table -->
+        <div class="actc_list_table">
+            <div class="container">
+                <div class="table-responsive" *ngIf="completeData$ | async">
+                    <table class="table table-bordered ">
+                        <thead>
+                            <tr>
+                                <th scope="col" *ngFor="let headings of tableHeadings">{{headings}}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let data of FilteredListData">
+                                <td>{{data.federationName}}</td>
+                                <td>{{data.financialYear}}</td>
+                                <!-- <td>{{data.sport_name}}</td> -->
+                                <td>{{data.proposed_budget}}</td>
+                                <td>{{data.approved_budget}}</td>
+                                <td>
+                                    <div class="btn_pill" [ngClass]="{pending:data.final_status == 'Pending',
+                                        reject:data.final_status == 'Reject',approved:data.final_status == 'Approved',
+                                        back_nsf:data.final_status == ('back_nsf'||'') }">
+                                        {{data.final_status}}
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center justify-content-evenly">
+                                        <ng-template [ngIf]="(data.currentUser == userData.role_id && showViewButton)"
+                                            [ngIfElse]="eyeButton">
+                                            <span title="Edit"><img src="/assets/images/new_edit.svg" (click)="checkForRole(data)"></span>
+                                            
+                                        </ng-template>
+                                        <ng-template #eyeButton>
+                                            <span  title="View"><img src="/assets/images/view.svg" (click)="checkForRole(data)"></span>
+                                        </ng-template>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button class="btn btn-primary align-items-center" *ngIf="data.moM_Status"
+                                        (click)="navigation(data)">{{data.moM_Status}}</button>
+                                    <div *ngIf="data.moM_Status == ''" class="text-center">N/A</div>
+                                </td>
+                            </tr>
+                            <tr *ngIf="FilteredListData.length == 0">
+                                <td colspan="8" class="no_data">No Data Found !</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="total_result">TOTAL - {{FilteredListData.length}}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<loader *ngIf="Loader"></loader>

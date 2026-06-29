@@ -1,0 +1,53 @@
+.final-action-modal{
+    input,select,textarea,p,span,div{
+        font-size: 14px;
+        .btn-close{position: absolute;right: 15px;box-shadow: none;}
+    }
+h3{
+    font-size: 22px;
+    font-weight: 700;
+}
+h5{
+    font-size: 16px;
+    font-weight: 500;
+}
+table{
+    thead{
+        background-color: #F2F2F2;
+        color: #000000;
+        th{
+            font-size: 14px;
+            font-weight: 700;
+        }
+    }
+    tbody{
+        font-size: 13px;
+        font-weight: 500;
+    }
+}
+.comment-circle{
+    width: 35px;
+    height: 35px;
+    color: white;
+    background-color: #B1B1F8;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 11px;
+    // margin-right: 5px;
+}
+.circle-2{
+    background-color: #DC6C6C !important;
+}
+.circle-3{
+    background-color: #DF3D7A !important;
+}
+.circle-4{
+    background-color: #76B866 !important;
+}
+.comment-box{
+    max-height: 280px;
+    overflow-y: scroll;
+}
+}

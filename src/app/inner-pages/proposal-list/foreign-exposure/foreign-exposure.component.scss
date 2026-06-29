@@ -1,0 +1,83 @@
+@import "./../national-coaching-camps/national-coaching-camps.component.scss";
+.container,.container-fluid{
+    font-family: 'Lato', sans-serif;
+}
+
+.ncc{
+    background-color: #F8F9FD;
+    font-size: 1.6rem;
+    .tabbing_bar{
+        background-color: white;
+        padding: 18px;
+        .section_bar_ncc{
+            background-color: #1F91C0;
+            padding-top: 5px ;
+            padding-bottom: 5px ;
+            padding-left: 5px;
+         .nav-link{
+            background-color: #086B94;
+            color: #FFFFFF;
+            margin: 0 5px;
+            border-radius: 2px;
+         
+         }
+         .active{
+            background-color: #FCFCFC;
+            color: black;
+         }
+        }
+    }
+  
+}
+.upper-section-row{
+    margin-bottom: 30px;
+}
+.upper-section-heading{
+    font-size: 18px;
+    font-weight: 700;
+}
+.upper-section-heading-content{
+    font-size: 18px;
+    font-weight: 400;
+}
+.blue-dark-bg{
+    background-color: #E6EEF7;
+    padding: 30px;
+}
+.down-section-bar{
+    margin-bottom: 40px !important;
+    .upper-section-row{
+        margin-bottom: 0px;
+    }
+    .upper-section-heading{
+        font-size: 14px;
+        font-weight: 700;
+    }
+    .upper-section-heading-content{
+        font-size: 14px;
+        font-weight: 400;
+    }
+    .blue-dark-bg{
+        background-color: #E6EEF7;
+        padding: 30px;
+    }
+}
+.down-section-bar{
+    align-items: center;
+    border: 0.5px solid #B2B2B2;
+    border-radius: 1px;
+}
+.down-section-box{
+    min-height: 130px;
+    background-color: #E6EEF7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    // align-items: center;
+   
+    h4{
+        font-weight: 700;
+        font-size: 16px;
+
+    }
+}

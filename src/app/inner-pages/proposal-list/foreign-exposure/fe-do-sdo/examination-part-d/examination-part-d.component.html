@@ -1,0 +1,123 @@
+<div *ngIf="getFePartD$ | async as data">
+    <div class="row py-5 examination-table">
+        <h3>Examination of Justification for each support staff</h3>
+        <div class="col-12">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th rowspan="2">CATEGORY</th>
+                            <th rowspan="2">NAME</th>
+                            <th rowspan="2">WORKING WITH PLAYERS MENTIONED IN PART B (IN WEEKS)</th>
+                            <th rowspan="2">JUSTIFICATION</th>
+                            <th colspan="2">TRAVEL PERIOD</th>
+                        </tr>
+                        <tr>
+                            <th>FROM</th>
+                            <th>TO</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let examination of data.fe_Coach_And_Support_Staffs">
+                            <td>{{examination.category}}</td>
+                            <td>{{examination.first_name}}</td>
+                            <td>{{examination.working_Players}}</td>
+                            <td>{{examination.comments}}</td>
+                            <td>{{examination.from_Date | date: "dd/mm/yyyy"}}</td>
+                            <td>{{examination.to_DATE | date: "dd/mm/yyyy"}}</td>
+
+
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="row py-5 examination-table">
+        <h3>Team Mapping</h3>
+        <div class="col-12">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>LIST OF COACH/ SUPPORT STAFF</th>
+                            <th>ASSOCIATED ATHLETES</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let coachSS of data.fe_Team_Mapping">
+                            <td>{{coachSS.coach_name}},{{coachSS.ss_name}}</td>
+                            <td>{{coachSS.player_name}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row py-5" [formGroup]="commentForm">
+    <div class="col-md-6 my-3">
+        <h6 class="mb-2"> Comments of DO</h6>
+
+        <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2" style="height: 100px"
+            formControlName="DO_comment"></textarea>
+        <div *ngIf="commentForm.get('DO_comment')?.touched">
+            <div class="text-danger" *ngIf="commentForm.get('DO_comment')?.errors?.['required']">
+                <i class="bi bi-exclamation-circle"></i>This field is mandatory
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6 my-3">
+        <h6 class="mb-2"> Comments of SDO</h6>
+        <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2" style="height: 100px"
+            formControlName="SDO_comment"></textarea>
+        <div *ngIf="commentForm.get('SDO_comment')?.touched">
+            <div class="text-danger" *ngIf="commentForm.get('SDO_comment')?.errors?.['required']">
+                <i class="bi bi-exclamation-circle"></i>This field is mandatory
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 my-3">
+        <h6 class="mb-2">Comments of CEO</h6>
+        <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2" style="height: 100px"
+            formControlName="CEO_comment"></textarea>
+        <div *ngIf="commentForm.get('CEO_comment')?.touched">
+            <div class="text-danger" *ngIf="commentForm.get('CEO_comment')?.errors?.['required']">
+                <i class="bi bi-exclamation-circle"></i>This field is mandatory
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6 my-3">
+        <h6 class="mb-2">Comments of DG</h6>
+        <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2" style="height: 100px"
+            formControlName="DG_comment"></textarea>
+        <div *ngIf="commentForm.get('DG_comment')?.touched">
+            <div class="text-danger" *ngIf="commentForm.get('DG_comment')?.errors?.['required']">
+                <i class="bi bi-exclamation-circle"></i>This field is mandatory
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12 my-3">
+        <h6 class="mb-2">Comments of Secretary</h6>
+        <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2" style="height: 100px"
+            formControlName="Secretary_comment"></textarea>
+        <div *ngIf="commentForm.get('Secretary_comment')?.touched">
+            <div class="text-danger" *ngIf="commentForm.get('Secretary_comment')?.errors?.['required']">
+                <i class="bi bi-exclamation-circle"></i>This field is mandatory
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row justify-content-between my-5">
+    <div class="col-auto">
+        <button type="button" class="btn next-btn me-2"
+            (click)="NavigateToOtherSection('examination-part-C')">Previous</button>
+        <button type="button" class="btn next-btn me-2" (click)="NavigateToOtherSection('final-summary')">Next</button>
+    </div>
+    <div class="col-auto" [hidden]="!isEditable">
+        <button type="button" class="btn next-btn me-2"
+            style="background-color: #1F91C0 !important; border:1px solid #1F91C0 !important;"
+            (click)="saveExamPartD(commentForm)">Save</button>
+    </div>
+</div>

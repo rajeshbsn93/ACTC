@@ -1,0 +1,92 @@
+<div class="container-fluid final-action-modal">
+    <div class="row text-center">
+        <div class="col-12 py-4" style="background-color: #1F91C0; color: #ffffff;">
+            <h3 class="text-center">FINAL ACTION</h3>
+            <button type="button" class="btn-close" aria-label="Close"
+                (click)="activeModal.dismiss('Cross click')"></button>
+        </div>
+    </div>
+    <div *ngIf="AllFinalSubmitData$|async as data">
+        <div class="row mt-4">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>LEVEL</th>
+                            <th>BUDGET</th>
+                            <th>DETAILS</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let budget of data[0]?.proposal_RoleWiseAmounts">
+                            <td *ngIf="budget.role_id == 1002">submitted by NSF</td>
+                            <td *ngIf="budget.role_id == 106">Recommended by DO</td>
+                            <td *ngIf="budget.role_id == 47">Recommended by SDO</td>
+                            <td *ngIf="budget.role_id == 14">Recommended by CEO</td>
+                            <td *ngIf="budget.role_id == 123">Recommended by DG</td>
+                            <td class="text-decoration-underline" style="cursor: pointer;" (click)="viewBudgetDetails()">{{budget.player_sum}}</td>
+                            <td class="text-decoration-underline" style="cursor: pointer;"  (click)="viewTeamDetails()">Team Details</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="row mt-3">
+            <div class="col-md-6 col-12" [formGroup]="finalSubmitForm">
+                <div class="my-1">
+                    <h5>Final Action</h5>
+                    <select class="form-select mt-1" formControlName="status_id">
+                        <option value="" selected disabled>Select Status</option>
+                        <option *ngFor="let status of data[1]" [value]="status.status_id">
+                            {{status.status_Name}}</option>
+                    </select>
+                    <div *ngIf="finalSubmitForm.controls['status_id']?.touched">
+                        <div class="text-danger" *ngIf="finalSubmitForm.controls['status_id']?.errors?.['required']">
+                            <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                        </div>
+                    </div>
+                </div>
+                <div class="my-3">
+                    <h5>Comments</h5>
+                    <textarea class="form-control" id="exampleFormControlTextarea1" rows="8"
+                        formControlName="comment"></textarea>
+                </div>
+                <div *ngIf="finalSubmitForm.controls['comment']?.touched">
+                    <div class="text-danger"
+                        *ngIf="finalSubmitForm.controls['comment']?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-12">
+                <div class="my-3">
+                    <h5>History </h5>
+                    <div class="row  comment-box">
+                        <div class="col-12" *ngFor="let commentData of data[0]?.proposal_RolewiseComments">
+                            <div class="row px-2 my-1" *ngIf="commentData.role_id !=1002">
+                                <div class="col-2 ">
+                                    <div class="comment-circle">
+                                        {{commentData?.role_name.charAt(0)}}
+                                    </div>
+                                </div>
+                                <div class="col-10 py-2 px-1 border">
+                                    <p *ngIf="commentData?.comments == null">No Comment</p>
+                                    <p *ngIf="commentData?.comments != null">{{commentData.comments}}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-center px-2 my-3">
+            <div class="col-auto mx-1">
+                <button type="button" class="btn next-btn" style="    background-color: #1F91C0 !important;
+                border: 1px solid #1F91C0 !important;" (click)="finalSubmit()">Save</button>
+            </div>
+            <div class="col-auto mx-1">
+                <button type="button" class="btn next-btn" (click)="activeModal.dismiss('Cross click')">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>

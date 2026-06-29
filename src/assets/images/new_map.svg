@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18">
+  <g id="map" transform="translate(18715 19878)">
+    <rect id="Rectangle_15608" data-name="Rectangle 15608" width="18" height="18" rx="1" transform="translate(-18715 -19878)" fill="#1f91c0"/>
+    <g id="attachment-fill" transform="translate(-18701.133 -19859.48)">
+      <path id="Path_21237" data-name="Path 21237" d="M0,0H7.65V7.65H0Z" transform="translate(-5.22 -8.169)" fill="none"/>
+      <g id="attachment-line" transform="translate(-12.165 -16.391)">
+        <path id="Path_21239" data-name="Path 21239" d="M0,0H13.889V13.889H0Z" fill="none"/>
+        <path id="Path_21240" data-name="Path 21240" d="M9.787,8.655V5.472a2.315,2.315,0,0,0-4.63,0V8.655a3.761,3.761,0,1,0,7.523,0v-5.5h1.157v5.5A4.919,4.919,0,1,1,4,8.655V5.472a3.472,3.472,0,1,1,6.944,0V8.655a2.025,2.025,0,1,1-4.051,0V5.472H8.051V8.655a.868.868,0,1,0,1.736,0Z" transform="translate(-1.685 -0.843)" fill="#fff"/>
+      </g>
+    </g>
+  </g>
+</svg>

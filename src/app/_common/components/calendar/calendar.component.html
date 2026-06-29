@@ -1,0 +1,8 @@
+<input 
+ [min]="minDate"
+ [max]="maxdate"
+ type="date"
+ [disabled]="disabled"
+ #cal
+ (change)="DateChange(cal.value)">
+

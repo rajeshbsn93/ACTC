@@ -1,0 +1,148 @@
+<div *ngIf="AllPartAdata$ | async as data">
+    <div class="row py-5 examination-table">
+        <div class="col-12">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th rowspan="2">EVENT GROUP</th>
+                            <th rowspan="2">EVENT SUB-CATEGORY</th>
+                            <th rowspan="2">EVENT NAME</th>
+                            <th rowspan="2">EVENT ORGANIZER</th>
+                            <th rowspan="2">HOST COUNTRY</th>
+                            <th colspan="2">EVENT DATES</th>
+                            <th colspan="2">ESTIMATED PARTICIPANTS</th>
+                            <th rowspan="2">IMPORTANCE OF EVENT</th>
+                            <th rowspan="2">UPLOAD BROCHURE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let eventDetails of data.Do_Event_Details">
+                            <td>{{eventDetails.Event_Group}}</td>
+                            <td>{{eventDetails.Event_Category}}</td>
+                            <td>{{eventDetails.Event_Name}}</td>
+                            <td>{{eventDetails.Tournament_Organizer}}</td>
+                            <td>{{eventDetails.Country_name}}</td>
+                            <td>{{eventDetails.Revised_From_Date|date:"dd/MM/yyyy"}}</td>
+                            <td>{{eventDetails.Revised_To_Date|date:"dd/MM/yyyy"}}</td>
+                            <td>{{eventDetails.Revised_Countries_Composition}}</td>
+                            <td>{{eventDetails.Revised_Players_Composition}}</td>
+                            <td>{{eventDetails.Importance_Of_Event}}</td>
+                            <td>
+                                <div><a href="http://192.168.23.254:72/assets/data/ACTC/any/{{eventDetails.Upload_Brochure}}"
+                                        target="_blank"><i class="fa-solid fa-eye"></i></a></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="row py-5 examination-table">
+        <div class="col-12">
+            <div class="table-responsive">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th colspan="8">IMMEDIATE HISTORY OF PREVIOUS EVENT</th>
+                        </tr>
+                        <tr>
+                            <th rowspan="2">HELD AT PLACE AND COUNTRY</th>
+                            <th rowspan="2">MONTH/YEAR</th>
+                            <th colspan="2">PARTICIPATION</th>
+                            <th colspan="4">MEDALS WON</th>
+                        </tr>
+                        <tr>
+                            <th>MALE</th>
+                            <th>FEMALE</th>
+                            <th>BRONZE</th>
+                            <th>SILVER</th>
+                            <th>GOLD</th>
+                            <th>TOTAL</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let previousHistory of data.History_Of_Previous_Event">
+                            <td>{{previousHistory.Held_At_Place_Country}}</td>
+                            <td>{{previousHistory.Month_Year |date:"dd/MM/yyyy"}}</td>
+                            <td>{{previousHistory.Male_Participants}}</td>
+                            <td>{{previousHistory.Female_Participants}}</td>
+                            <td>{{previousHistory.Bronze_Medals_Won}}</td>
+                            <td>{{previousHistory.Silver_Medals_won}}</td>
+                            <td>{{previousHistory.Gold_Medals_won}}</td>
+                            <td>{{previousHistory.Bronze_Medals_Won + previousHistory.Silver_Medals_won +
+                                previousHistory.Gold_Medals_won}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="row py-5" [formGroup]="commentForm">
+        <div class="col-md-6 my-3">
+            <h6 class="mb-2"> Comments of DO</h6>
+            <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2"
+                style="height: 100px" formControlName="DO_comment"></textarea>
+            <div *ngIf="commentForm.get('DO_comment')?.touched">
+                <div class="text-danger" *ngIf="commentForm.get('DO_comment')?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 my-3">
+            <h6 class="mb-2"> Comments of SDO</h6>
+            <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2"
+                style="height: 100px" formControlName="SDO_comment"></textarea>
+            <div *ngIf="commentForm.get('SDO_comment')?.touched">
+                <div class="text-danger" *ngIf="commentForm.get('SDO_comment')?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 my-3">
+            <h6 class="mb-2">Comments of CEO</h6>
+            <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2"
+                style="height: 100px" formControlName="CEO_comment"></textarea>
+            <div *ngIf="commentForm.get('CEO_comment')?.touched">
+                <div class="text-danger" *ngIf="commentForm.get('CEO_comment')?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 my-3">
+            <h6 class="mb-2">Comments of DG</h6>
+            <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2"
+                style="height: 100px" formControlName="DG_comment"></textarea>
+            <div *ngIf="commentForm.get('DG_comment')?.touched">
+                <div class="text-danger" *ngIf="commentForm.get('DG_comment')?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                </div>
+            </div>
+        </div>
+        <div class="col-md-12 my-3">
+            <h6 class="mb-2">Comments of Secretary</h6>
+            <textarea class="form-control" placeholder="Leave a comment here" id="floatingTextarea2"
+                style="height: 100px" formControlName="Secretary_comment"></textarea>
+            <div *ngIf="commentForm.get('Secretary_comment')?.touched">
+                <div class="text-danger" *ngIf="commentForm.get('Secretary_comment')?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row justify-content-between my-5">
+    <div class="col-auto">
+        <button type="button" class="btn next-btn me-2"
+            (click)="NavigateToOtherSection('porposal-name')">Previous</button>
+        <button type="button" class="btn next-btn me-2"
+            (click)="NavigateToOtherSection('examination-part-B')">Next</button>
+    </div>
+    <div class="col-auto" [hidden]="!isEditable">
+        <button type="button" class="btn next-btn me-2"
+            style="background-color: #1F91C0 !important; border:1px solid #1F91C0 !important;"
+            (click)="saveExamPartA()">Save</button>
+    </div>
+</div>

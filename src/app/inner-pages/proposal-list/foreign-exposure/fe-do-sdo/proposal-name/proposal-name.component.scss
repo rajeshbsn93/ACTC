@@ -1,0 +1,27 @@
+table{
+    thead{
+        vertical-align: middle;
+        text-align: center;
+    }
+    th{
+        background-color: #F2F2F2;
+        font-size: 13px;
+        font-weight: bold;
+    }
+    tbody{
+        vertical-align: middle;
+        text-align: center;
+        td{
+            font-size: 13px;
+        }
+        th{
+            text-align: left;
+        }
+    }
+    input,select{
+        font-size: 13px;
+    }
+}
+.container,.container-fluid{
+    font-family: 'Lato', sans-serif;
+}

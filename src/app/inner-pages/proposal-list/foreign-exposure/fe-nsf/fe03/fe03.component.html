@@ -1,0 +1,675 @@
+<div class="ncc_tables" *ngIf="fe03MasterData$ | async">
+  <div class="container">
+    <div class="row" [formGroup]="fe03Form">
+      <div class="col-12 py-5">
+        <h2 class="text-center">FUNDS DETAIL</h2>
+      </div>
+
+      <!-- Table 1 For Players-->
+      <div class="col-12 mb-5">
+        <div class="row justify-content-between mb-3">
+          <div class="col-auto">
+            <h5>For Players</h5>
+          </div>
+          <div class="col-md-3 col-auto" [formGroup]="playersForm">
+            <div class="d-flex justify-content-end">
+              <div class="me-2 mb-2">
+                <select #batchIdPlayer formControlName="batchIdPlayer" class="form-select"
+                  (change)="GetSponserType(batchIdPlayer.value,'player','manual')">
+                  <option value="" disabled>Select Batch</option>
+                  <option *ngFor="let batch of PlayerBatchArr" [value]="batch.batch_Id">{{batch.batch_No}}</option>
+                </select>
+                <div *ngIf="playersForm.controls['batchIdPlayer']?.touched">
+                  <div class="text-danger" *ngIf="playersForm.controls['batchIdPlayer']?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                  </div>
+                </div>
+              </div>
+              <div>
+                <select #sponsorPlayer class="form-select" formControlName="sponsorshipIdPlayer"
+                  (change)="GetFePlayerExpense(batchIdPlayer.value,sponsorPlayer.value)">
+                  <option value="" disabled>Select Sponsorship</option>
+                  <option *ngFor="let sponsor of sponsorshipTypePlayer" [value]="sponsor.sponsorship_Id">
+                    {{sponsor.sponsorship_Name}}</option>
+                </select>
+                <div *ngIf="playersForm.controls['sponsorshipIdPlayer']?.touched">
+                  <div class="text-danger" *ngIf="playersForm.controls['sponsorshipIdPlayer']?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="table-responsive pb-5">
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th>HEAD OF EXPENDITURE</th>
+                <th>SPONSORED UNIT</th>
+                <th>EFFECTIVE UNIT COST TO GOVT</th>
+                <th>TOTAL NO. PLAYERS</th>
+                <th>NO. OF DAYS</th>
+                <th>RATE</th>
+                <th>CURRENCY</th>
+                <th>CURRENCY CONVERSION RATE</th>
+                <th>AMOUNT</th>
+                <th>REMARKS</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- *ngIf="GetfePlayerExpense$ | async" -->
+              <ng-container formArrayName="playersDefaultHeadExpen">
+                <tr *ngFor="let default of DefaultPlayerExpndFormArray.controls;let i = index" [formGroupName]="i">
+                  <!-- HEAD OF EXPENDITURE	 -->
+                  <td>{{default?.value.expenditure_head_name}}</td>
+                  <!-- SPONSORED UNIT	 -->
+                  <td>
+                    <input #sponsered_playersD type="text" class="form-control" formControlName="sponsered_players"
+                      (input)="resetValueInput(DefaultPlayerExpndFormArray,i,'non_Sponsered_Player')" />
+                    <div *ngIf="DefaultPlayerExpndFormArray.controls[i]?.get('sponsered_players')?.touched">
+                      <div class="text-danger"
+                        *ngIf="DefaultPlayerExpndFormArray.controls[i]?.get('sponsered_players')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="DefaultPlayerExpndFormArray.controls[i]?.get('sponsered_players')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>{{twoDigitsValidation}}
+                      </div>
+                    </div>
+                  </td>
+                  <!-- EFFECTIVE UNIT COST TO GOVT -->
+                  <td>
+                    <input #non_Sponsered_PlayerD type="text" class="form-control"
+                      formControlName="non_Sponsered_Player"
+                      (input)="totalPlayersCoachSSValidation(sponsered_playersD.value,non_Sponsered_PlayerD.value,i,DefaultPlayerExpndFormArray,'players')" />
+                    <div *ngIf="DefaultPlayerExpndFormArray.controls[i]?.get('non_Sponsered_Player')?.touched">
+                      <div class="text-danger"
+                        *ngIf="DefaultPlayerExpndFormArray.controls[i]?.get('non_Sponsered_Player')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="DefaultPlayerExpndFormArray.controls[i]?.get('non_Sponsered_Player')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>{{twoDigitsValidation}}
+                      </div>
+                    </div>
+                  </td>
+                  <!-- TOTAL NO. PLAYERS	 -->
+                  <td>{{+(default?.value.total_players)}}</td>
+                  <!-- NO. OF DAYS	 -->
+                  <td>{{+(default?.value.no_days)}}</td>
+                  <!-- RATE -->
+                  <td>
+                    <input #ratePlayerD type="text" class="form-control" formControlName="rate" maxlength="4"
+                      (input)="resetValueInput(DefaultPlayerExpndFormArray,i,'currency_convRate')" />
+                    <div *ngIf="DefaultPlayerExpndFormArray.controls[i]?.get('rate')?.touched">
+                      <div class="text-danger"
+                        *ngIf="DefaultPlayerExpndFormArray.controls[i]?.get('rate')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="DefaultPlayerExpndFormArray.controls[i]?.get('rate')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>{{fourDigitsValidation}}
+                      </div>
+                    </div>
+                  </td>
+                  <!-- CURRENCY -->
+                  <td>
+                    <select class="form-select" formControlName="currencyId">
+                      <option value="" selected disabled>Select</option>
+                      <option *ngFor="let currency of currencyMaster" [value]="currency.id">{{currency.name}}</option>
+                    </select>
+                    <div *ngIf="DefaultPlayerExpndFormArray.controls[i].get('currencyId')?.touched">
+                      <div class="text-danger"
+                        *ngIf="DefaultPlayerExpndFormArray.controls[i].get('currencyId')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                      </div>
+                    </div>
+                  </td>
+                  <!-- CURRENCY CONVERSION RATE	 -->
+                  <td>
+                    <input #currency_convRatePlayerD type="text" class="form-control"
+                      formControlName="currency_convRate"
+                      (input)="setAmountPlayersCoachSS(i,ratePlayerD.value,currency_convRatePlayerD.value,DefaultPlayerExpndFormArray,'players')" />
+                    <div *ngIf="DefaultPlayerExpndFormArray.controls[i]?.get('currency_convRate')?.touched">
+                      <div class="text-danger"
+                        *ngIf="DefaultPlayerExpndFormArray.controls[i]?.get('currency_convRate')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="DefaultPlayerExpndFormArray.controls[i]?.get('currency_convRate')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>{{threedigit2decimal}}
+                      </div>
+                    </div>
+                  </td>
+                  <!-- AMOUNT -->
+                  <td>{{+(default?.value.expenditure_amt)}}</td>
+                  <!-- REMARKS	 -->
+                  <td><input type="text" class="form-control" formControlName="remarks" /></td>
+                  <td></td>
+                </tr>
+              </ng-container>
+
+              <ng-container formArrayName="playersOtherHeadExpen">
+                <tr *ngFor="let others of OtherPlayerExpndFormArray.controls;let i = index" [formGroupName]="i">
+                  <!-- HEAD OF EXPENDITURE -->
+                  <td>
+                    <input type="text" class="form-control" formControlName="expenditure_head_name" />
+                    <div *ngIf="OtherPlayerExpndFormArray.controls[i]?.get('expenditure_head_name')?.touched">
+                      <div class="text-danger"
+                        *ngIf="OtherPlayerExpndFormArray.controls[i]?.get('expenditure_head_name')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                      </div>
+                      <!-- <div class="text-danger"
+                        *ngIf="OtherPlayerExpndFormArray.controls[i]?.get('expenditure_head_name')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>{{twoDigitsValidation}}
+                      </div> -->
+                    </div>
+                  </td>
+                  <!-- SPONSORED UNIT	 -->
+                  <td>
+                    <input #sponsered_playersO type="text" class="form-control" formControlName="sponsered_players"
+                      (input)="resetValueInput(OtherPlayerExpndFormArray,i,'non_Sponsered_Player')" />
+                    <div *ngIf="OtherPlayerExpndFormArray.controls[i]?.get('sponsered_players')?.touched">
+                      <div class="text-danger"
+                        *ngIf="OtherPlayerExpndFormArray.controls[i]?.get('sponsered_players')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="OtherPlayerExpndFormArray.controls[i]?.get('sponsered_players')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>{{twoDigitsValidation}}
+                      </div>
+                    </div>
+                  </td>
+                  <!-- EFFECTIVE UNIT COST TO GOVT	 -->
+                  <td>
+                    <input #non_Sponsered_PlayeO type="text" class="form-control" formControlName="non_Sponsered_Player"
+                      (input)="totalPlayersCoachSSValidation(sponsered_playersO.value,non_Sponsered_PlayeO.value,i,OtherPlayerExpndFormArray,'players')" />
+                    <div *ngIf="OtherPlayerExpndFormArray.controls[i]?.get('non_Sponsered_Player')?.touched">
+                      <div class="text-danger"
+                        *ngIf="OtherPlayerExpndFormArray.controls[i]?.get('non_Sponsered_Player')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="OtherPlayerExpndFormArray.controls[i]?.get('non_Sponsered_Player')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>{{twoDigitsValidation}}
+                      </div>
+                    </div>
+                  </td>
+                  <!-- TOTAL NO. PLAYERS	 -->
+                  <td>{{+(others?.value.total_players)}}</td>
+                  <!-- NO. OF DAYS	 -->
+                  <td>{{+(others?.value.no_days)}}</td>
+                  <!-- RATE -->
+                  <td>
+                    <input #ratePlayerO type="text" class="form-control" formControlName="rate" maxlength="4"
+                      (input)="resetValueInput(OtherPlayerExpndFormArray,i,'currency_convRate')" />
+                    <div *ngIf="OtherPlayerExpndFormArray.controls[i]?.get('rate')?.touched">
+                      <div class="text-danger"
+                        *ngIf="OtherPlayerExpndFormArray.controls[i]?.get('rate')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="OtherPlayerExpndFormArray.controls[i]?.get('rate')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>{{fourDigitsValidation}}
+                      </div>
+                    </div>
+                  </td>
+                  <!-- CURRENCY -->
+                  <td>
+                    <select class="form-select" formControlName="currencyId">
+                      <option value="" selected disabled>Select</option>
+                      <option *ngFor="let currency of currencyMaster" [value]="currency.id">{{currency.name}}</option>
+                    </select>
+                    <div *ngIf="OtherPlayerExpndFormArray.controls[i].get('currencyId')?.touched">
+                      <div class="text-danger"
+                        *ngIf="OtherPlayerExpndFormArray.controls[i].get('currencyId')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                      </div>
+                    </div>
+                  </td>
+                  <!-- CURRENCY CONVERSION RATE	 -->
+                  <td><input #currency_convRatePlayerO type="text" class="form-control"
+                      formControlName="currency_convRate"
+                      (input)="setAmountPlayersCoachSS(i,ratePlayerO.value,currency_convRatePlayerO.value,OtherPlayerExpndFormArray,'players')" />
+                    <div *ngIf="OtherPlayerExpndFormArray.controls[i]?.get('currency_convRate')?.touched">
+                      <div class="text-danger"
+                        *ngIf="OtherPlayerExpndFormArray.controls[i]?.get('currency_convRate')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="OtherPlayerExpndFormArray.controls[i]?.get('currency_convRate')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>{{threedigit2decimal}}
+                      </div>
+                    </div>
+                  </td>
+                  <!-- AMOUNT -->
+                  <!-- <td>{{[default?.value.rate,default?.value.total_players,default?.value.no_days] | multiplication }}</td> -->
+                  <td>{{+(others?.value.expenditure_amt)}}</td>
+                  <!-- REMARKS	 -->
+                  <td><input type="text" class="form-control" formControlName="remarks" /></td>
+                  <td [hidden]="!isEditable" class="border-0" (click)="deleteRow(OtherPlayerExpndFormArray,i)">
+                    <div style="cursor: pointer;">
+                      <img src="/assets/images/delete-table.svg" class="d-block mx-auto">
+                      DELETE
+                    </div>
+                  </td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </table>
+        </div>
+        <div
+          [hidden]="DisableAddButton(OtherPlayerExpndFormArray) || DisableAddButton(DefaultPlayerExpndFormArray) || !isEditable">
+          <button type="button" class="add-btn d-block ms-auto" (click)="addNewInputField('playersOtherHeadExpen')">+
+            add</button>
+        </div>
+      </div>
+
+      <!-- Table 2 Remuneration to Coach/Support Staff (if required)-->
+      <div class="col-12 mb-5">
+        <div class="table-responsive pb-5">
+          <h5>Remuneration to Coach/Support Staff (if required)</h5>
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th>CATEGORY</th>
+                <th>COACH TYPE</th>
+                <th>ENTER NSRS ID</th>
+                <th>NAME</th>
+                <th>NO. OF DAYS</th>
+                <th>RATE</th>
+                <th>AMOUNT</th>
+                <th>REMARKS</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody formArrayName="remunerationCoachSS">
+              <tr *ngFor="let remuneration of RemunerationCoachSSFormArray.controls let i = index" [formGroupName]="i">
+                <!-- category -->
+                <td>
+                  <select #category class="form-select" formControlName="category"
+                    (change)="GetDesignationDD(category.value,i)">
+                    <option value="" selected disabled>Select</option>
+                    <option *ngFor="let category of categoryDDArr" [value]="category">{{category}}</option>
+                  </select>
+                </td>
+                <!-- designation -->
+                <td>
+                  <select class="form-select" formControlName="designation">
+                    <option value="" selected disabled>Select</option>
+                    <option *ngFor="let stakeHolder of stakeHolderDD[i]" [value]="stakeHolder.id">{{stakeHolder.name}}
+                    </option>
+                  </select>
+                </td>
+                <!-- ki_Id -->
+                <td><input #ki_Id type="text" class="form-control" formControlName="ki_Id"
+                    (change)="InputKITDCoachSupp(ki_Id.value, RemunerationCoachSSFormArray, i,category.value,'change')" />
+                </td>
+                <!-- name -->
+                <td>{{remuneration.value.name}}</td>
+                <!-- NO. OF DAYS	 -->
+                <td>
+                  <input #no_Days type="text" class="form-control" formControlName="no_Days" />
+                  <div *ngIf="RemunerationCoachSSFormArray.controls[i]?.get('no_Days')?.touched">
+                    <div class="text-danger"
+                      *ngIf="RemunerationCoachSSFormArray.controls[i]?.get('no_Days')?.errors?.['pattern']">
+                      <i class="bi bi-exclamation-circle"></i>{{twoDigitsValidation}}
+                    </div>
+                  </div>
+                </td>
+                <!-- rate -->
+                <td>
+                  <input #rate type="text" class="form-control" formControlName="rate" maxlength="4"
+                    (input)="setAmountRemCoachSS(no_Days.value,rate.value,i,RemunerationCoachSSFormArray)" />
+                  <div *ngIf="RemunerationCoachSSFormArray.controls[i]?.get('rate')?.touched">
+                    <div class="text-danger"
+                      *ngIf="RemunerationCoachSSFormArray.controls[i]?.get('rate')?.errors?.['pattern']">
+                      <i class="bi bi-exclamation-circle"></i>{{fourDigitsValidation}}
+                    </div>
+                  </div>
+                </td>
+                <!-- total_Amount -->
+                <td>{{remuneration?.value.total_Amount}}</td>
+                <!-- remark -->
+                <td><input type="text" class="form-control" formControlName="remark" /></td>
+                <!-- ACTION -->
+                <td [hidden]=" i == 0 ? true: false || !isEditable" class="border-0"
+                  (click)="deleteRow(RemunerationCoachSSFormArray,i)">
+                  <div style="cursor: pointer;">
+                    <img src="/assets/images/delete-table.svg" class="d-block mx-auto">
+                    DELETE
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div [hidden]="DisableAddButton(RemunerationCoachSSFormArray) || !isEditable">
+          <button type="button" class="add-btn d-block ms-auto" (click)="addNewInputField('remunerationCoachSS')">+
+            add</button>
+        </div>
+      </div>
+
+      <!-- Table 3 -->
+      <div class="col-12 mb-5">
+        <div class="row justify-content-between">
+          <div class="col-auto">
+            <h5>For Coach/Support Staff</h5>
+          </div>
+          <div class="col-md-3 col-auto" [formGroup]="coachSSForm">
+            <div class="d-flex">
+              <div>
+                <select #batchIdCoach class="form-select ms-2"
+                  (change)="GetSponserType(batchIdCoach.value, 'coachSS','manual')" formControlName="batchIdCoach">
+                  <option value="" disabled>Select Batch</option>
+                  <option *ngFor="let batch of coachBatchArr" [value]="batch.batch_Id">{{batch.batch_No}}</option>
+                </select>
+                <div *ngIf="coachSSForm.controls['batchIdCoach']?.touched">
+                  <div class="text-danger" *ngIf="coachSSForm.controls['batchIdCoach']?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                  </div>
+                </div>
+              </div>
+              <div>
+                <select #sponsorCoach class="form-select me-2"
+                  (change)="GetCoachSSExpense(batchIdCoach.value,sponsorCoach.value)"
+                  formControlName="sponsorshipIdCoach">
+                  <option value="" disabled>Select Sponsorship</option>
+                  <option *ngFor="let sponsor of sponsorshipTypeCochSS" [value]="sponsor.sponsorship_Id">
+                    {{sponsor.sponsorship_Name}}</option>
+                </select>
+                <div *ngIf="coachSSForm.controls['sponsorshipIdCoach']?.touched">
+                  <div class="text-danger" *ngIf="coachSSForm.controls['sponsorshipIdCoach']?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="table-responsive pb-5">
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th>HEAD OF EXPENDITURE</th>
+                <th>SPONSORED UNIT</th>
+                <th>EFFECTIVE UNIT COST TO GOVT</th>
+                <th>TOTAL NO. PLAYERS</th>
+                <th>NO. OF DAYS</th>
+                <th>RATE</th>
+                <th>CURRENCY</th>
+                <th>CURRENCY CONVERSION RATE</th>
+                <th>AMOUNT</th>
+                <th>REMARKS</th>
+                <th>ACTION</th>
+              </tr>
+            </thead>
+            <tbody>
+              <ng-container formArrayName="coachDefaultHeadExpen">
+                <tr *ngFor="let defaultCoachSS of DefaultCoachExpndFormArray.controls; let i = index"
+                  [formGroupName]="i">
+                  <td>{{defaultCoachSS?.value.expenditure_head_name}}</td>
+                  <td>
+                    <input #sponsered_CoachD type="text" class="form-control" formControlName="sponsered_Coach"
+                      (input)="resetValueInput(DefaultCoachExpndFormArray,i,'non_Sponsered_Coach')" />
+                    <div *ngIf="DefaultCoachExpndFormArray.controls[i]?.get('sponsered_Coach')?.touched">
+                      <div class="text-danger"
+                        *ngIf="DefaultCoachExpndFormArray.controls[i]?.get('sponsered_Coach')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="DefaultCoachExpndFormArray.controls[i]?.get('sponsered_Coach')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>{{twoDigitsValidation}}
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <input #non_Sponsered_CoachD type="text" class="form-control" formControlName="non_Sponsered_Coach"
+                      (input)="totalPlayersCoachSSValidation(sponsered_CoachD.value,non_Sponsered_CoachD.value,i,DefaultCoachExpndFormArray,'coachSS')" />
+                    <div *ngIf="DefaultCoachExpndFormArray.controls[i]?.get('non_Sponsered_Coach')?.touched">
+                      <div class="text-danger"
+                        *ngIf="DefaultCoachExpndFormArray.controls[i]?.get('non_Sponsered_Coach')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="DefaultCoachExpndFormArray.controls[i]?.get('non_Sponsered_Coach')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>{{twoDigitsValidation}}
+                      </div>
+                    </div>
+                  </td>
+                  <td>{{+(defaultCoachSS?.value.total_Coach)}}</td>
+                  <td>{{+(defaultCoachSS?.value.no_days)}}</td>
+                  <td>
+                    <input #rateCoachD type="text" class="form-control" formControlName="rate" maxlength="4"
+                      (input)="resetValueInput(DefaultCoachExpndFormArray,i,'currency_convRate')" />
+                    <div *ngIf="DefaultCoachExpndFormArray.controls[i]?.get('rate')?.touched">
+                      <div class="text-danger"
+                        *ngIf="DefaultCoachExpndFormArray.controls[i]?.get('rate')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="DefaultCoachExpndFormArray.controls[i]?.get('rate')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>{{fourDigitsValidation}}
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <select class="form-select" formControlName="currencyId">
+                      <option value="" selected disabled>Select</option>
+                      <option *ngFor="let currency of currencyMaster" [value]="currency.id">{{currency.name}}</option>
+                    </select>
+                    <div *ngIf="DefaultCoachExpndFormArray.controls[i]?.get('currencyId')?.touched">
+                      <div class="text-danger"
+                        *ngIf="DefaultCoachExpndFormArray.controls[i]?.get('currencyId')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <input #currency_convRateCoachD type="text" class="form-control" formControlName="currency_convRate"
+                      (input)="setAmountPlayersCoachSS(i,rateCoachD.value,currency_convRateCoachD.value,DefaultCoachExpndFormArray,'coachSS')" />
+                    <div *ngIf="DefaultCoachExpndFormArray.controls[i]?.get('currency_convRate')?.touched">
+                      <div class="text-danger"
+                        *ngIf="DefaultCoachExpndFormArray.controls[i]?.get('currency_convRate')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="DefaultCoachExpndFormArray.controls[i]?.get('currency_convRate')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>{{threedigit2decimal}}
+                      </div>
+                    </div>
+                  </td>
+                  <td>{{defaultCoachSS?.value.expenditure_amt}}</td>
+                  <td><input type="text" class="form-control" formControlName="remarks" /></td>
+                  <td></td>
+                </tr>
+              </ng-container>
+
+              <ng-container formArrayName="coachOtherHeadExpen">
+                <tr *ngFor="let othersCoachSS of OtherCoachExpndFormArray.controls; let i = index" [formGroupName]="i">
+                  <td>
+                    <input type="text" class="form-control" formControlName="expenditure_head_name">
+                    <div *ngIf="OtherCoachExpndFormArray.controls[i]?.get('expenditure_head_name')?.touched">
+                      <div class="text-danger"
+                        *ngIf="OtherCoachExpndFormArray.controls[i]?.get('expenditure_head_name')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <input #sponsered_CoachO type="text" class="form-control" formControlName="sponsered_Coach"
+                      (input)="resetValueInput(OtherCoachExpndFormArray,i,'non_Sponsered_Coach')" />
+                    <div *ngIf="OtherCoachExpndFormArray.controls[i]?.get('sponsered_Coach')?.touched">
+                      <div class="text-danger"
+                        *ngIf="OtherCoachExpndFormArray.controls[i]?.get('sponsered_Coach')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="OtherCoachExpndFormArray.controls[i]?.get('sponsered_Coach')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>{{twoDigitsValidation}}
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <input #non_Sponsered_CoachO type="text" class="form-control" formControlName="non_Sponsered_Coach"
+                      (input)="totalPlayersCoachSSValidation(sponsered_CoachO.value,non_Sponsered_CoachO.value,i,OtherCoachExpndFormArray,'coachSS')" />
+                    <div *ngIf="OtherCoachExpndFormArray.controls[i]?.get('non_Sponsered_Coach')?.touched">
+                      <div class="text-danger"
+                        *ngIf="OtherCoachExpndFormArray.controls[i]?.get('non_Sponsered_Coach')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="OtherCoachExpndFormArray.controls[i]?.get('non_Sponsered_Coach')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>{{twoDigitsValidation}}
+                      </div>
+                    </div>
+                  </td>
+                  <td>{{+(othersCoachSS?.value.total_Coach)}}</td>
+                  <td>{{+(othersCoachSS?.value.no_days)}}</td>
+                  <td>
+                    <input #rateCoachO type="text" class="form-control" formControlName="rate" maxlength="4"
+                      (input)="resetValueInput(OtherCoachExpndFormArray,i,'currency_convRate')" />
+                    <div *ngIf="DefaultCoachExpndFormArray.controls[i]?.get('rate')?.touched">
+                      <div class="text-danger"
+                        *ngIf="OtherCoachExpndFormArray.controls[i]?.get('rate')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="OtherCoachExpndFormArray.controls[i]?.get('rate')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>{{fourDigitsValidation}}
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <select class="form-select" formControlName="currencyId">
+                      <option value="" selected disabled>Select</option>
+                      <option *ngFor="let currency of currencyMaster" [value]="currency.id">{{currency.name}}</option>
+                    </select>
+                    <div *ngIf="OtherCoachExpndFormArray.controls[i]?.get('currencyId')?.touched">
+                      <div class="text-danger"
+                        *ngIf="OtherCoachExpndFormArray.controls[i]?.get('currencyId')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                      </div>
+                    </div>
+                  </td>
+                  <td><input #currency_convRateCoachO type="text" class="form-control"
+                      formControlName="currency_convRate"
+                      (input)="setAmountPlayersCoachSS(i,rateCoachO.value,currency_convRateCoachO.value,OtherCoachExpndFormArray,'coachSS')" />
+                    <div *ngIf="OtherCoachExpndFormArray.controls[i]?.get('currency_convRate')?.touched">
+                      <div class="text-danger"
+                        *ngIf="OtherCoachExpndFormArray.controls[i]?.get('currency_convRate')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="OtherCoachExpndFormArray.controls[i]?.get('currency_convRate')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>{{twoDigitsValidation}}
+                      </div>
+                    </div>
+                  </td>
+                  <td>{{othersCoachSS?.value.expenditure_amt}}</td>
+                  <td><input type="text" class="form-control" formControlName="remarks" /></td>
+                  <td [hidden]="!isEditable" class="border-0" (click)="deleteRow(OtherCoachExpndFormArray,i)">
+                    <div style="cursor: pointer;">
+                      <img src="/assets/images/delete-table.svg" class="d-block mx-auto">
+                      DELETE
+                    </div>
+                  </td>
+                </tr>
+              </ng-container>
+            </tbody>
+          </table>
+        </div>
+        <div
+          [hidden]="DisableAddButton(DefaultCoachExpndFormArray) || DisableAddButton(OtherCoachExpndFormArray) || !isEditable">
+          <button type="button" class="add-btn d-block ms-auto" (click)="addNewInputField('coachOtherHeadExpen')">+
+            add</button>
+        </div>
+      </div>
+
+      <!-- Table 4 -->
+      <div class="col-12 mb-5">
+        <div class="table-responsive pb-5">
+          <h5>Travel Details</h5>
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th rowspan="2">PARTICIPANTS</th>
+                <th rowspan="2">NAME OF AGENCY</th>
+                <th rowspan="2">SECTOR</th>
+                <th colspan="2">DATE</th>
+              </tr>
+              <tr>
+                <th>FROM</th>
+                <th>TO</th>
+              </tr>
+            </thead>
+            <tbody formArrayName="travelDetails">
+              <tr *ngFor="let travelDetail of TravelDetailFormArray.controls; let i = index" [formGroupName]="i">
+                <td>{{travelDetail?.value.player_Name}}</td>
+                <td>
+                  <select class="form-select" formControlName="agency_Id">
+                    <option value="" selected disabled>Select</option>
+                    <option *ngFor="let agency of agencyDDArr" [value]="agency.agency_Id">{{agency.agency_Name}}
+                    </option>
+                  </select>
+                  <div *ngIf="TravelDetailFormArray.controls[i].get('agency_Id')?.touched">
+                    <div class="text-danger"
+                      *ngIf="TravelDetailFormArray.controls[i].get('agency_Id')?.errors?.['required']">
+                      <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <input type="text" class="form-control" formControlName="sector">
+                  <div *ngIf="TravelDetailFormArray.controls[i].get('sector')?.touched">
+                    <div class="text-danger"
+                      *ngIf="TravelDetailFormArray.controls[i].get('sector')?.errors?.['required']">
+                      <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <input type="date" class="form-control" formControlName="from_Date"
+                    (change)="SelectedDate(TravelDetailFormArray,i,'from_Date','to_Date')" (keypress)="false"
+                    [min]="DatesOfCompetetionDFMin" [max]="DatesOfCompetetionDFMax" />
+                  <div *ngIf="TravelDetailFormArray.controls[i].get('from_Date')?.touched">
+                    <div class="text-danger"
+                      *ngIf="TravelDetailFormArray.controls[i].get('from_Date')?.errors?.['required']">
+                      <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <input type="date" class="form-control" formControlName="to_Date"
+                    (change)="SelectedDate(TravelDetailFormArray,i,'from_Date','to_Date')" (keypress)="false"
+                    [min]="DatesOfCompetetionDFMin" [max]="DatesOfCompetetionDFMax" />
+                  <div *ngIf="TravelDetailFormArray.controls[i].get('to_Date')?.touched">
+                    <div class="text-danger"
+                      *ngIf="TravelDetailFormArray.controls[i].get('to_Date')?.errors?.['required']">
+                      <i class="bi bi-exclamation-circle"></i>{{mandatoryMsz}}
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="row justify-content-between py-5">
+      <div class="col-auto">
+        <div class="d-flex mb-3">
+          <button type="button" class="me-2 next-btn" (click)="NavigateToOtherSection(2)">PREVIOUS</button>
+          <!-- <button type="button" class="me-2 next-btn" (click)="navigateSection('next')">NEXT</button> -->
+        </div>
+      </div>
+      <div class="col-auto">
+        <button [hidden]="!isEditable" type="button" class="me-2 next-btn" (click)="saveForm(0)">SAVE</button>
+        <button [hidden]="!isEditable" type="button" class="me-2 next-btn" (click)="saveForm(1)">FINAL SAVE</button>
+      </div>
+    </div>
+  </div>
+</div>

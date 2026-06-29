@@ -1,0 +1,9 @@
+{
+    "version": 3,
+    "mappings": "AAEA,AAAA,OAAO,CAAA;EACH,gBAAgB,EAAE,mBAAmB;EACrC,SAAS,EAAE,kBAAkB;EAC7B,WAAW,EAAE,gBAAgB;EAC7B,KAAK,EAAE,iBAAiB;CACzB",
+    "sources": [
+        "outer-layout-footer.component.scss"
+    ],
+    "names": [],
+    "file": "outer-layout-footer.component.css"
+}

@@ -1,0 +1,477 @@
+<div *ngIf="Fe01Data$ | async as data">
+  <form [formGroup]="fe01Form">
+    <div class="ncc_tables">
+      <div class="container">
+        <div class="row">
+          <div class="col-12 py-5">
+            <h2 class="text-center">CAMP DETAILS</h2>
+          </div>
+          <div class="col-12 mb-5">
+            <!-- Table 1 -->
+            <div class="table-responsive pb-5">
+              <h5>Camp/Competition Details</h5>
+              <table class="table table-bordered">
+                <thead>
+                  <tr>
+                    <th>EVENT GROUP</th>
+                    <th>EVENT SUB-CATEGORY</th>
+                    <th>EVENT NAME</th>
+                    <th>EVENT ORGANIZER</th>
+                    <th>IMPORTANCE OF EVENT</th>
+                    <th>IS THE EVENT BEING SPONSORED/SUPPORTED BY ANY OTHER ENTITY?</th>
+                    <th>NAME OF THE SPONSOR</th>
+                    <th>UPLOAD BROCHURE</th>
+                  </tr>
+                </thead>
+                <tbody formArrayName="individial_Fe_Camp_Details">
+                  <tr *ngFor="let first of comptetionDetailsFormArray.controls; let i = index" [formGroupName]="i ">
+                    <td>
+                      <input type="text" class="form-control" formControlName="event_Group" />
+
+                      <div *ngIf="comptetionDetailsFormArray.controls[i].get('event_Group')?.touched">
+                        <div class="text-danger"
+                          *ngIf="comptetionDetailsFormArray.controls[i].get('event_Group')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                        <div class="text-danger"
+                          *ngIf="comptetionDetailsFormArray.controls[i].get('event_Group')?.errors?.['pattern']">
+                          <i class="bi bi-exclamation-circle"></i>Alphanumeric upto 100 words
+                        </div>
+                      </div>
+
+                    </td>
+                    <td>
+                      <select class="form-select" aria-label="Default select example" formControlName="event_Category">
+                        <option value="" selected disabled>Select</option>
+                        <option *ngFor="let data of EventCategory" [value]="data">{{data | uppercase}}</option>
+                      </select>
+                      <div *ngIf="comptetionDetailsFormArray.controls[i].get('event_Category')?.touched">
+                        <div class="text-danger"
+                          *ngIf="comptetionDetailsFormArray.controls[i].get('event_Category')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+
+                      </div>
+                    </td>
+                    <td>
+                      <input type="text" class="form-control" formControlName="event_Name" />
+
+                      <div *ngIf="comptetionDetailsFormArray.controls[i].get('event_Name')?.touched">
+                        <div class="text-danger"
+                          *ngIf="comptetionDetailsFormArray.controls[i].get('event_Name')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                        <div class="text-danger"
+                          *ngIf="comptetionDetailsFormArray.controls[i].get('event_Name')?.errors?.['pattern']">
+                          <i class="bi bi-exclamation-circle"></i>Alphanumeric upto 100 words
+                        </div>
+                      </div>
+
+                    </td>
+                    <td>
+                      <input type="text" class="form-control" formControlName="tournament_Organizer" />
+
+                      <div *ngIf="comptetionDetailsFormArray.controls[i].get('tournament_Organizer')?.touched">
+                        <div class="text-danger"
+                          *ngIf="comptetionDetailsFormArray.controls[i].get('tournament_Organizer')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                        <div class="text-danger"
+                          *ngIf="comptetionDetailsFormArray.controls[i].get('tournament_Organizer')?.errors?.['pattern']">
+                          <i class="bi bi-exclamation-circle"></i>Alphanumeric upto 100 words
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <input type="text" class="form-control" formControlName="importance_Of_Event" />
+
+                      <div *ngIf="comptetionDetailsFormArray.controls[i].get('importance_Of_Event')?.touched">
+                        <div class="text-danger"
+                          *ngIf="comptetionDetailsFormArray.controls[i].get('importance_Of_Event')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                        <div class="text-danger"
+                          *ngIf="comptetionDetailsFormArray.controls[i].get('importance_Of_Event')?.errors?.['pattern']">
+                          <i class="bi bi-exclamation-circle"></i>Alphanumeric upto 100 words
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <select #is_Event_Sponsored formControlName="is_Event_Sponsored" id="is_Event_Sponsored"
+                        (change)="IsSPONSORED(is_Event_Sponsored.value, comptetionDetailsFormArray, i)"
+                        class="form-select" aria-label="Default select example">
+                        <!-- <option selected disabled>Select</option> -->
+                        <option [value]="true">Yes</option>
+                        <option [value]="false">No</option>
+                      </select>
+                      <div *ngIf="comptetionDetailsFormArray.controls[i].get('is_Event_Sponsored')?.touched">
+                        <div class="text-danger"
+                          *ngIf="comptetionDetailsFormArray.controls[i].get('is_Event_Sponsored')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                      </div>
+                    </td>
+                    <td><input type="text" class="form-control" id="name_of_Sponsor"
+                        formControlName="name_of_Sponsor" />
+                      <div *ngIf="comptetionDetailsFormArray.controls[i].get('name_of_Sponsor')?.touched">
+                        <div class="text-danger"
+                          *ngIf="comptetionDetailsFormArray.controls[i].get('name_of_Sponsor')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                        <div class="text-danger"
+                          *ngIf="comptetionDetailsFormArray.controls[i].get('name_of_Sponsor')?.errors?.['pattern']">
+                          <i class="bi bi-exclamation-circle"></i>Alphanumeric upto 100 words.
+                        </div>
+                      </div>
+                    </td>
+
+                    <td>
+                      <div class="inputFileUpload-wraper border rounded-1 d-flex align-items-center">
+                        <div class="inputfileLevel position-relative">
+                          <span class="text-uppercase uploadLevel me-2">Upload</span>
+                          <!-- <input type="file" class="inputUpload"> -->
+                          <input type="file" class="form-control inputUpload" #brochureFileInput
+                            accept=".gif, .jpg, .jpeg, .png, .xls, .xlsx, .doc, .docx, .pdf"
+                            (change)="uploadBrochureFile(brochureFileInput.files ,i)" [disabled]="!isEditable"/>
+                          <input type="hidden" formControlName="brochure">
+                        </div>
+                        <div><a *ngIf="viewPathNew" [href]="viewPathNew" target="_blank"><i class="fa-solid fa-eye"></i></a></div>
+                      </div>
+                      <div *ngIf="comptetionDetailsFormArray.controls[i].get('brochure')?.touched">
+                        <div class="text-danger"
+                          *ngIf="comptetionDetailsFormArray.controls[i].get('brochure')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Table 2 -->
+          <div class="col-12 my-5">
+            <div class="table-responsive pb-5">
+              <h5>Event Modification</h5>
+              <table class="table table-bordered">
+                <thead>
+                  <tr>
+                    <th rowspan="2">IS THE VENUE MODIFIED?</th>
+                    <th colspan="4">VENUE DETAILS </th>
+                    <th colspan="4">REVISED VENUE DETAILS</th>
+                    <th rowspan="2">IS THERE A MODIFICATION IN THE DATES?</th>
+                    <th colspan="2">PROPOSED DATES</th>
+                    <th colspan="2">REVISED DATES</th>
+                    <th rowspan="2">
+                      IS THERE ANY MODIFICATION IN THE PARTICIPANTS
+                    </th>
+                    <th colspan="2">PROPOSED PARTICIPANTS</th>
+                    <th colspan="2">REVISED TEAM COMPOSITION</th>
+                  </tr>
+                  <tr>
+                    <th>VENUE</th>
+                    <th>COUNTRY</th>
+                    <th>STATE</th>
+                    <th>CITY</th>
+                    <th>VENUE</th>
+                    <th>COUNTRY</th>
+                    <th>STATE</th>
+                    <th>CITY</th>
+                    <th>FROM</th>
+                    <th>TO</th>
+                    <th>FROM</th>
+                    <th>TO</th>
+                    <th>COUNTRIES</th>
+                    <th>PLAYERS</th>
+                    <th>COUNTRIES</th>
+                    <th>PLAYERS</th>
+                  </tr>
+                </thead>
+                <tbody formArrayName="individual_Fe_Event_Modification">
+                  <tr *ngFor="let second of eventModificationFromArray.controls; let i = index" [formGroupName]="i">
+                    <td>
+                      <select #is_Venue_Modified id="is_Venue_Modified" class="form-select"
+                        aria-label="Default select example" formControlName="is_Venue_Modified"
+                        (change)="IsVenueModify(is_Venue_Modified.value, eventModificationFromArray, i)">
+                        <!-- <option selected disabled>Select</option> -->
+                        <option [value]="true">Yes</option>
+                        <option [value]="false">No</option>
+                      </select>
+                      <div *ngIf="eventModificationFromArray.controls[i].get('is_Venue_Modified')?.touched">
+                        <div class="text-danger"
+                          *ngIf="eventModificationFromArray.controls[i].get('is_Venue_Modified')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                      </div>
+                    </td>
+                    <td>{{second.value.EM_VenueDetails_Venue}}</td>
+                    <td>{{second.value.EM_VenueDetails_State}} </td>
+                    <td> {{second.value.EM_VenueDetails_Location}}</td>
+                    <td>{{second.value.EM_VenueDetails_City}}</td>
+
+
+                    <td>
+
+                      <input type="text" class="form-control" formControlName="revised_Location" />
+                      <div *ngIf="eventModificationFromArray.controls[i].get('revised_Location')?.touched">
+                        <div class="text-danger"
+                          *ngIf="eventModificationFromArray.controls[i].get('revised_Location')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <select class="form-select" aria-label="Default select example"
+                        formControlName="revised_Country_Id" #countryid
+                        (change)="OnChangeCountryGetState(i,countryid.value)">
+                        <option value="" selected disabled>Select</option>
+                        <option *ngFor="let country of GetCountryDD" [value]="country.id">{{ country.name }}</option>
+                      </select>
+                      <div *ngIf="eventModificationFromArray.controls[i].get('revised_Country_Id')?.touched">
+                        <div class="text-danger"
+                          *ngIf="eventModificationFromArray.controls[i].get('revised_Country_Id')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <select class="form-select" aria-label="Default select example" formControlName="revised_State_Id"
+                        #stateid (change)="OnChangeStateGetCity(i,stateid.value)">
+                        <option value="" selected disabled>Select</option>
+                        <option *ngFor="let state of GetStateByCountryDD" [value]="state.id">{{ state.name }}</option>
+                      </select>
+                      <div *ngIf="eventModificationFromArray.controls[i].get('revised_State_Id')?.touched">
+                        <div class="text-danger"
+                          *ngIf="eventModificationFromArray.controls[i].get('revised_State_Id')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <select class="form-select" aria-label="Default select example" formControlName="revised_City_Id">
+                        <option value="" selected disabled>Select</option>
+                        <option *ngFor="let city of GetCityByStateId" [value]="city.id">{{ city.name }}</option>
+                      </select>
+                      <div *ngIf="eventModificationFromArray.controls[i].get('revised_City_Id')?.touched">
+                        <div class="text-danger"
+                          *ngIf="eventModificationFromArray.controls[i].get('revised_City_Id')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                      </div>
+                    </td>
+                    <td>
+                      <select class="form-select" #is_Date_Modified aria-label="Default select example"
+                        id="is_Date_Modified" formControlName="is_Date_Modified"
+                        (change)="IsDateModify(is_Date_Modified.value, eventModificationFromArray, i)">
+                        <!-- <option selected disabled>Select</option> -->
+                        <option [value]="true">Yes</option>
+                        <option [value]="false">No</option>
+                      </select>
+                      <div *ngIf="eventModificationFromArray.controls[i].get('is_Date_Modified')?.touched">
+                        <div class="text-danger"
+                          *ngIf="eventModificationFromArray.controls[i].get('is_Date_Modified')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                      </div>
+                    </td>
+
+                    <td>
+                      <input type="date" class="form-control" formControlName="EM_ProposedDate_From" />
+                    </td>
+                    <td><input type="date" class="form-control" formControlName="EM_ProposedDate_To" /></td>
+
+                    <td>
+                      <input type="date" class="form-control" formControlName="revised_From_Date"
+                        (change)="SelectedDate(eventModificationFromArray,i,'revised_From_Date','revised_To_Date')"
+                        (keypress)="false" [min]="DatesOfCompetetionDFMin" [max]="DatesOfCompetetionDFMax" />
+                      <div *ngIf="eventModificationFromArray.controls[i].get('revised_From_Date')?.touched">
+                        <div class="text-danger"
+                          *ngIf="eventModificationFromArray.controls[i].get('revised_From_Date')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                      </div>
+                    </td>
+
+                    <td><input type="date" class="form-control" formControlName="revised_To_Date"
+                        (change)="SelectedDate(eventModificationFromArray,i,'revised_From_Date','revised_To_Date')"
+                        (keypress)="false" [min]="DatesOfCompetetionDFMin" [max]="DatesOfCompetetionDFMax" />
+                      <div *ngIf="eventModificationFromArray.controls[i].get('revised_To_Date')?.touched">
+                        <div class="text-danger"
+                          *ngIf="eventModificationFromArray.controls[i].get('revised_To_Date')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                      </div>
+                    </td>
+
+                    <td>
+                      <select class="form-select" aria-label="Default select example" #is_Participants_Modified
+                        id="is_Participants_Modified" formControlName="is_Participants_Modified"
+                        (change)="IsParticipantModify(is_Participants_Modified.value, eventModificationFromArray, i)">
+                        <option selected disabled>Select</option>
+                        <option [value]="true">Yes</option>
+                        <option [value]="false">No</option>
+                      </select>
+                    </td>
+                    <td><input type="text" class="form-control" formControlName="EM_Proposed_PCountry" /></td>
+                    <td><input type="text" class="form-control" formControlName="EM_Proposed_PPlayer" /></td>
+                    <td>
+                      <input type="number" class="form-control" formControlName="revised_Countries_Composition" />
+                      <div *ngIf="eventModificationFromArray.controls[i].get('revised_Countries_Composition')?.touched">
+                        <div class="text-danger"
+                          *ngIf="eventModificationFromArray.controls[i].get('revised_Countries_Composition')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                        <div class="text-danger"
+                          *ngIf="eventModificationFromArray.controls[i].get('revised_Countries_Composition')?.errors?.['pattern']">
+                          <i class="bi bi-exclamation-circle"></i>Integer upto 3 digit only
+                        </div>
+                      </div>
+                    </td>
+                    <td><input type="number" class="form-control" formControlName="revised_Players_Composition" />
+                      <div *ngIf="eventModificationFromArray.controls[i].get('revised_Players_Composition')?.touched">
+                        <div class="text-danger"
+                          *ngIf="eventModificationFromArray.controls[i].get('revised_Players_Composition')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                        <div class="text-danger"
+                          *ngIf="eventModificationFromArray.controls[i].get('revised_Players_Composition')?.errors?.['pattern']">
+                          <i class="bi bi-exclamation-circle"></i>Integer upto 3 digit only.
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Table 3 -->
+          <div class="col-12 my-5">
+            <div class="table-responsive pb-5">
+              <h5>Immediate History of Previous Event</h5>
+              <table class="table table-bordered">
+                <thead>
+                  <tr>
+                    <th rowspan="2">HELD AT PLACE AND COUNTRY</th>
+                    <th rowspan="2">MONTH/YEAR</th>
+                    <th colspan="2">PARTICIPATION</th>
+                    <th colspan="3">MEDALS WON</th>
+                  </tr>
+                  <tr>
+                    <td>MALE</td>
+                    <td>FEMALE</td>
+                    <td>BRONZE</td>
+                    <td>SILVER</td>
+                    <td>GOLD</td>
+                  </tr>
+                </thead>
+                <tbody formArrayName="individial_FE_History_Of_Previous_Event">
+                  <tr *ngFor="let third of immediateHistoryFromArray.controls; let i = index" [formGroupName]="i ">
+                    <td><input type="text" class="form-control" formControlName="held_At_Place_Country" />
+                      <div *ngIf="immediateHistoryFromArray.controls[i].get('held_At_Place_Country')?.touched">
+                        <div class="text-danger"
+                          *ngIf="immediateHistoryFromArray.controls[i].get('held_At_Place_Country')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+
+                      </div>
+                    </td>
+                    <td><input  type="date"  (keypress)="false" class="form-control" formControlName="month_Year" [min]="DatesOfCompetetionDFMin" [max]="DatesOfCompetetionDFMax"  />
+                      <div *ngIf="immediateHistoryFromArray.controls[i].get('month_Year')?.touched">
+                        <div class="text-danger"
+                          *ngIf="immediateHistoryFromArray.controls[i].get('month_Year')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+
+                      </div>
+                    </td>
+                    <td><input type="number" class="form-control" formControlName="male_Participants" maxlength="3" />
+                      <div *ngIf="immediateHistoryFromArray.controls[i].get('male_Participants')?.touched">
+                        <div class="text-danger"
+                          *ngIf="immediateHistoryFromArray.controls[i].get('male_Participants')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                        <div class="text-danger"
+                          *ngIf="immediateHistoryFromArray.controls[i].get('male_Participants')?.errors?.['pattern']">
+                          <i class="bi bi-exclamation-circle"></i>Integer upto 3 digit only
+                        </div>
+
+                      </div>
+                    </td>
+                    <td><input type="number" class="form-control" formControlName="female_Participants" maxlength="3" />
+                      <div *ngIf="immediateHistoryFromArray.controls[i].get('female_Participants')?.touched">
+                        <div class="text-danger"
+                          *ngIf="immediateHistoryFromArray.controls[i].get('female_Participants')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                        <div class="text-danger"
+                          *ngIf="immediateHistoryFromArray.controls[i].get('female_Participants')?.errors?.['pattern']">
+                          <i class="bi bi-exclamation-circle"></i>Integer upto 3 digit only
+                        </div>
+
+                      </div>
+                    </td>
+                    <td>
+                      <input type="number" class="form-control" formControlName="bronze_Medals_Won" maxlength="2" />
+                      <div *ngIf="immediateHistoryFromArray.controls[i].get('bronze_Medals_Won')?.touched">
+                        <div class="text-danger"
+                          *ngIf="immediateHistoryFromArray.controls[i].get('bronze_Medals_Won')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                        <div class="text-danger"
+                          *ngIf="immediateHistoryFromArray.controls[i].get('bronze_Medals_Won')?.errors?.['pattern']">
+                          <i class="bi bi-exclamation-circle"></i>Integer upto 2 digit only
+                        </div>
+
+                      </div>
+
+                    </td>
+                    <td><input type="text" class="form-control" formControlName="silver_Medals_won" maxlength="2" />
+                      <div *ngIf="immediateHistoryFromArray.controls[i].get('silver_Medals_won')?.touched">
+                        <div class="text-danger"
+                          *ngIf="immediateHistoryFromArray.controls[i].get('silver_Medals_won')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                        <div class="text-danger"
+                          *ngIf="immediateHistoryFromArray.controls[i].get('silver_Medals_won')?.errors?.['pattern']">
+                          <i class="bi bi-exclamation-circle"></i>Integer upto 2 digit only
+                        </div>
+
+                      </div>
+                    </td>
+                    <td><input type="text" class="form-control" formControlName="gold_Medals_won" maxlength="2" />
+                      <div *ngIf="immediateHistoryFromArray.controls[i].get('gold_Medals_won')?.touched">
+                        <div class="text-danger"
+                          *ngIf="immediateHistoryFromArray.controls[i].get('gold_Medals_won')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                        <div class="text-danger"
+                          *ngIf="immediateHistoryFromArray.controls[i].get('gold_Medals_won')?.errors?.['pattern']">
+                          <i class="bi bi-exclamation-circle"></i>Integer upto 2 digit only
+                        </div>
+
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="row justify-content-between py-5">
+          <div class="col-auto">
+            <div class="d-flex mb-3">
+              <!-- <button type="button" class="me-2 next-btn">PREVIOUS</button> -->
+              <button type="button" class="me-2 next-btn" (click)="NavigateToOtherSection(2)">NEXT</button>
+            </div>
+          </div>
+          <div class="col-auto">
+            <button [hidden]="!isEditable" type="button" class="me-2 next-btn" (click)="SaveForm(fe01Form.value,fe01Form)">SAVE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

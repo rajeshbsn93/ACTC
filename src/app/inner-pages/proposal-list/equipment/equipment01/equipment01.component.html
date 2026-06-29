@@ -1,0 +1,215 @@
+<div class="ncc_tables">
+  <form *ngIf="(completeList$ | async) as getPartDData;" [formGroup]="equipmentForm" (ngSubmit)="onSubmit(equipmentForm)">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 py-5">
+          <!-- <h2 class="text-center">NATIONAL CHAMPIONSHIP</h2> -->
+        </div>
+        <div class="col-12 mb-5">
+          <!-- Table 1 -->
+          <!-- <h3>Foreign Coaches and Support Staff</h3> -->
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>NAME OF EQUIPMENT</th>
+                  <th>QUANTITY</th>
+
+                </tr>
+
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of data">
+                  <td>{{item.equipment_Name}}</td>
+                  <td>{{item.quantity}}</td>
+                </tr>
+                
+                <tr>
+                  <td>Whether procurement of above equipment is being done completely or partially in accordance with
+                    ACTC?</td>
+                  <td>
+                    <select class="form-select" aria-label="Default select example" formControlName="beingDoneCompletely">
+                      <option value="">Select</option>
+                      <option value="1">Yes</option>
+                      <option value="0">No</option>
+                    </select>
+                  
+                  </td>
+                  <div *ngIf="equipmentForm.controls['beingDoneCompletely']?.touched">
+                    <div class="text-danger"
+                      *ngIf="equipmentForm.controls['beingDoneCompletely']?.errors?.['required']">
+                      <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                    </div>
+                  </div>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="col-12 my-5">
+          <!-- Table 2 -->
+          <h3>Item Details</h3>
+          <div class="table-responsive">
+            <table class="table table-bordered"  formArrayName="saveIndividualEquipmentDetails" >
+              <thead>
+                <tr>
+                  <th>ITEM NAME</th>
+                  <th>SPECIFICATIONS</th>
+                  <th>BRANDS AVAILABLE</th>
+                  <th>DESIRED BRAND</th>
+                  <th>QUANTITY REQUIRED</th>
+                  <th>ESTIMATED UNIT PRICE</th>
+                  <th>CURRENCY</th>
+                  <th>CURRENCY CONVERSION RATE</th>
+                  <th>TAX %</th>
+                  <th>TOTAL COST</th>
+                </tr>
+
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of equipments.controls; let i=index" [formGroupName]="i">
+                 
+                  <td>
+                    <select class="form-select disabled-icon" aria-label="Default select example" formControlName="item_Id" >
+                      <option selected disabled>Select</option>
+                
+                      <option  *ngFor="let item of data" [value]="item.equipment_Id">{{item.equipment_Name}}</option>
+
+                    </select>
+                    <div *ngIf="equipments.controls[i].get('item_Id')?.touched">
+                      <div class="text-danger"
+                        *ngIf="equipments.controls[i].get('item_Id')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <input type="text" class="form-control" formControlName="specifications" >
+                    <div *ngIf="equipments.controls[i].get('specifications')?.touched">
+                      <div class="text-danger"
+                        *ngIf="equipments.controls[i].get('specifications')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <input type="text" class="form-control" formControlName="brands_available" >
+                    <div *ngIf="equipments.controls[i].get('brands_available')?.touched">
+                      <div class="text-danger"
+                        *ngIf="equipments.controls[i].get('brands_available')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <input type="text" class="form-control" formControlName="brands_Desired" >
+                    <div *ngIf="equipments.controls[i].get('brands_Desired')?.touched">
+                      <div class="text-danger"
+                        *ngIf="equipments.controls[i].get('brands_Desired')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <input type="text" class="form-control" formControlName="qty" (keyup)="inputChange(i)">
+                    <div *ngIf="equipments.controls[i].get('qty')?.touched">
+                      <div class="text-danger"
+                        *ngIf="equipments.controls[i].get('qty')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="equipments.controls[i].get('qty')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>please enter a numeric value (upto 5 digits)
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <input type="text" class="form-control" formControlName="estimated_unit_price" (keyup)="inputChange(i)">
+                    <div *ngIf="equipments.controls[i].get('estimated_unit_price')?.touched">
+                      <div class="text-danger"
+                        *ngIf="equipments.controls[i].get('estimated_unit_price')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="equipments.controls[i].get('estimated_unit_price')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>please enter a numeric value (upto 9 digits)
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <select class="form-select" aria-label="Default select example" formControlName="currency_id" >
+                      <option value="">Select</option>
+                
+                      <option  *ngFor="let currency of currency" [value]="currency.id">{{currency.name}}</option>
+
+                    </select>
+                    <div *ngIf="equipments.controls[i].get('currency_id')?.touched">
+                      <div class="text-danger"
+                        *ngIf="equipments.controls[i].get('currency_id')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                      </div>
+                    </div>
+                  </td>
+
+                  <td>
+                    <input type="text" class="form-control" formControlName="currency_conversion_rate" (keyup)="inputChange(i)">
+                    <div *ngIf="equipments.controls[i].get('currency_conversion_rate')?.touched">
+                      <div class="text-danger"
+                        *ngIf="equipments.controls[i].get('currency_conversion_rate')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="equipments.controls[i].get('currency_conversion_rate')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>please enter a numeric value (upto 3 digits and two decimal points)
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <input type="text" class="form-control" formControlName="tax" (keyup)="inputChange(i)">
+                    <div *ngIf="equipments.controls[i].get('tax')?.touched">
+                      <div class="text-danger"
+                        *ngIf="equipments.controls[i].get('tax')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="equipments.controls[i].get('tax')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>please enter a numeric value(upto 2 digits)
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <input type="text" class="form-control" formControlName="total_cost" >
+                    <div *ngIf="equipments.controls[i].get('total_cost')?.touched">
+                      <div class="text-danger"
+                        *ngIf="equipments.controls[i].get('total_cost')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="equipments.controls[i].get('total_cost')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>please enter a numeric value
+                      </div>
+                    </div>
+                  </td>
+
+
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="row justify-content-between py-5">
+          <div class="col-auto">
+            <div class="d-flex mb-3">
+              <button type="submit" class="me-2 next-btn" (click)="NavigateToOtherSection(2)">NEXT</button>
+            </div>
+          </div>
+          <div class="col-auto">
+            <button  [hidden]="!isEditable"  type="submit" class="me-2 next-btn">SAVE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+
+</div>

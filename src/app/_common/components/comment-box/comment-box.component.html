@@ -1,0 +1,39 @@
+<div class="row py-4 px-2 custom-sidebar-mom" style="font-size: 16px; background-color: #e1edff;">
+    <div class="col-12 my-2 ">
+        <h2 class="comment-box-heading text-white py-3 py-2  "
+            style="background-color: #1F91C0; padding: 15px;box-shadow: 0 0px 5px 0 rgb(0 0 0 / 10%), 0 0px 10px 0 rgb(0 0 0 / 0%); text-align: center;">
+            Comment Box
+        </h2>
+    </div>
+    <ng-container *ngFor="let data of commentList">
+        <div class="col-12">
+            <div class="comment-box my-3" style="
+          border: 0px solid #c1c1c1; background-color: #ffffff; box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0);" >
+                <div class=" rounded px-2" style="min-height: 100px">
+                    <div class="row justify-content-between py-3 px-1 align-items-center"
+                        >
+                        <div class="col-auto" style="font-weight:700 !important;">{{data.UserName}} ({{data.Role_Name}})</div>
+                        <div class="col-auto" [ngClass]="{'back-to-sdo':data.SubmissionType == 'Returned','approved':data.SubmissionType=='Approved'}">{{data.SubmissionType}}</div>
+                    </div>
+                    <hr class="m-0" />
+                    <div class="row mt-2">
+                        <div class="col-12">
+                            <p>{{data.Comment}}</p>
+                        </div>
+                    </div>
+                    <div class="row pt-3 pe-1 align-items-center">
+                        <div class="col-12">
+                            <div class="row justify-content-end  p-2  rounded-2"
+                                style="
+                                font-size: 12px; font-weight: 700;">
+                                <div class="col-auto" style="color: darkblue;">{{data.Comment_Date | date:'dd/MM/yy hh:mm a'}}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- <hr class="my-2" style="border: 1px solid black;" /> -->
+    </ng-container>
+
+</div>

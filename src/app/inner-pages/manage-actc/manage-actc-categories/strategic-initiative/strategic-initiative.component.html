@@ -1,0 +1,39 @@
+
+<div class="present_performance funding-pattern">
+  <div class="container padding-box">
+      <!-- Navigation Buttons -->
+
+  <div class="main_navigation_proposed_actc  mt-5 mb-4">
+      <ul class="nav nav-pills mb-3" id="pills-tab" role="tablist">
+          <li class="nav-item me-5" role="presentation" *ngFor="let btn of btnTitleAndId">
+            <button class="nav-link" data-bs-toggle="pill" role="tab" aria-controls="pills-home" (click)="ToggleSection(btn)" [ngClass]="navButtonDefault == btn.id?'active':'' " aria-selected="true">{{btn.title}}</button>
+          </li>
+      </ul>
+  </div>
+
+    <!-- Blue Bar Used in Manage ACTC Sections -->
+   
+
+    <ng-template [ngIf]="navButtonDefault == 1">
+      <junior-development-program-strategic-initiative [year]="year" [routeData]="routeData"></junior-development-program-strategic-initiative>
+    </ng-template>
+
+    <ng-template [ngIf]="navButtonDefault == 2">
+      <coaches-development-program-strategic-initiative [year]="year" [isEditable]="editable" [routeData]="routeData"></coaches-development-program-strategic-initiative>
+    </ng-template>
+
+    <!-- BLue Bar tabs -->
+     
+  </div>
+
+
+  <!-- Buttons -->
+  <div class="btns d-flex justify-content-between">
+   <div>
+    <button type="button" class="previous-btn me-3" (click)="GoToPreviousSection(5)">PREVIOUS</button>
+   </div>
+   <!-- <div>
+    <button type="button" class="previous-btn me-3">SAVE</button>
+   </div> -->
+  </div>
+</div>

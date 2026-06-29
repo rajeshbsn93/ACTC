@@ -1,0 +1,195 @@
+.dropdown-toggle::after {
+  font-size: 1.5rem;
+}
+
+.btn-check:checked + .btn, :not(.btn-check) + .btn:active, .btn:first-child:active, .btn.active, .btn.show {
+  border: 0px !important;
+}
+
+.nsf_1 h2 {
+  font-family: "Lato" , sans-serif;
+  font-size: 2.7rem;
+  line-height: 3.9rem;
+  font-weight: 700;
+}
+
+.nsf_1 .list_number {
+  font-size: 1.9rem;
+  line-height: 1rem;
+  letter-spacing: 0.72px;
+}
+
+.nsf_1 .list_name {
+  font-size: 2.1rem;
+  line-height: 9.1rem;
+}
+
+.nsf_1 .btn_width {
+  width: 150px !important;
+}
+
+@media screen and (max-width: 767px) {
+  .nsf_1 .btn_width {
+    width: 120px !important;
+  }
+  .nsf_1 .list_name {
+    font-size: 2.1rem;
+    line-height: 5.1rem;
+  }
+}
+
+.nsf_1 .actc-calender {
+  margin-bottom: 10rem;
+}
+
+.nsf_1 .step-box {
+  position: relative;
+}
+
+.nsf_1 .step-lines {
+  position: absolute;
+  width: 133rem;
+  top: -40px;
+}
+
+.nsf_1 .step-lines .step-line {
+  height: 4rem;
+}
+
+.nsf_1 .steps {
+  font-size: 1.8rem;
+  line-height: 6.3rem;
+  font-weight: 500;
+  letter-spacing: 0.68px;
+}
+
+.nsf_1 .steps .step {
+  text-align: center;
+  color: white;
+  background-color: black;
+  position: relative;
+  border-radius: 4px;
+}
+
+.nsf_1 .steps .active {
+  background-color: #FCB316 !important;
+}
+
+.nsf_1 .steps .active .step-dots {
+  background-color: white !important;
+}
+
+.nsf_1 .steps .step-dots {
+  position: absolute;
+  top: -13px;
+  left: 45%;
+  height: 25px;
+  width: 25px;
+  border: 1px solid #707070 !important;
+  background-color: #707070;
+}
+
+::ng-deep .sidebarBody {
+  max-width: 240px;
+}
+
+.sidebar .sidebar-bg {
+  background-color: #3B454D !important;
+  width: 210px;
+}
+
+.sidebar .offcanvas-header {
+  -webkit-box-pack: end;
+      -ms-flex-pack: end;
+          justify-content: end;
+}
+
+.sidebar .btn-close {
+  right: 10px !important;
+  background: url(/assets/images/dashboard/x.svg);
+  position: relative;
+  height: 25px;
+  width: 29px;
+  background-repeat: no-repeat;
+}
+
+.sidebar .side-navbar .plus_btn {
+  width: 18px;
+  height: 18px;
+  font-size: 14px;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  border-radius: 50%;
+  border: 0px;
+  background-color: #49545b;
+  color: white;
+}
+
+.sidebar .side-navbar li {
+  padding: 1.0rem 1.5rem;
+  margin-left: 8px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid #42494f;
+  text-transform: capitalize;
+}
+
+.sidebar .side-navbar li img {
+  margin-right: 0.8rem;
+  height: 2rem;
+}
+
+.sidebar .side-navbar li a {
+  text-decoration: none;
+  color: white;
+  font-size: 1.2rem;
+  line-height: 1;
+  letter-spacing: 0.49px;
+  font-weight: 500;
+}
+
+.sidebar .side-navbar li:hover {
+  background-color: white !important;
+  border-radius: 5px 0px 0px 5px;
+}
+
+.sidebar .side-navbar li:hover img {
+  -webkit-filter: brightness(0);
+          filter: brightness(0);
+}
+
+.sidebar .side-navbar li:hover a {
+  color: black !important;
+}
+
+.sidebar .side-navbar li:hover .plus_btn {
+  background-color: #f0f2f6;
+  color: black;
+}
+
+.sidebar .side-navbar .active {
+  background-color: white !important;
+  border-radius: 5px 0px 0px 5px;
+}
+
+.sidebar .side-navbar .active a {
+  color: black !important;
+}
+
+.sidebar .side-navbar .active .plus_btn {
+  background-color: #f0f2f6;
+  color: black;
+}
+
+.sidebar .side-navbar .active:hover img {
+  -webkit-filter: brightness(1);
+          filter: brightness(1);
+}
+/*# sourceMappingURL=inner-layout-header.component.css.map */

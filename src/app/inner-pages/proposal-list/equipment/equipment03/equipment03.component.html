@@ -1,0 +1,145 @@
+<div class="ncc_tables" *ngIf="completeList$ | async">
+  <div [formGroup]="Eq03Form">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 py-5">
+          <!-- <h2 class="text-center">NATIONAL CHAMPIONSHIP</h2> -->
+        </div>
+        <div class="col-12 mb-5">
+          <!-- Table 1 -->
+          <!-- <h3>Foreign Coaches and Support Staff</h3> -->
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>NAME OF EQUIPMENT</th>
+                  <th>QUANTITY</th>
+
+                </tr>
+
+              </thead>
+              <tbody>
+                <tr *ngFor="let item of Eq03Data">
+                  <td>{{item.equipment_Name}}</td>
+                  <td>{{item.quantity}}</td>
+                </tr>
+
+                <tr>
+                  <td>Whether procurement of above equipment is being done completely or partially in accordance with
+                    ACTC?</td>
+                  <td><select class="form-select" aria-label="Default select example">
+                      <option selected>Open this select menu</option>
+                      <option value="1">One</option>
+                      <option value="2">Two</option>
+                      <option value="3">Three</option>
+                    </select></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="col-12 my-5">
+          <!-- Table 2 -->
+          <h3>Cost Analysis and Rate Reasonability</h3>
+          <div class="table-responsive">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>ITEM NAME</th>
+                  <th>ESTIMATED UNIT PRICE</th>
+                  <th>BASIS OF ESTIMATION</th>
+                  <th>UPLOAD SUPPORTING DOCUMENTS</th>
+                  <th>TENDERING METHOD</th>
+                </tr>
+
+              </thead>
+              <tbody formArrayName="save_Cost_Analysis_Rate_Reasonability">
+                <tr *ngFor="let item of equipment03FromArray.controls; let i=index" [formGroupName]="i">
+                  <td>
+                    <select class="form-select disabled-icon" aria-label="Default select example" formControlName="item_Id">
+                      <option value="" selected disabled>Select</option>
+                      <option *ngFor="let item of Eq03Data" [value]="item.equipment_Id">{{item.equipment_Name}}</option>
+                    </select>
+                  </td>
+                  <td><input type="text" class="form-control" formControlName="estimated_unit_price" maxlength="8">
+                    <div *ngIf="equipment03FromArray.controls[i].get('estimated_unit_price')?.touched">
+                      <div class="text-danger"
+                        *ngIf="equipment03FromArray.controls[i].get('estimated_unit_price')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                      </div>
+                      <div class="text-danger"
+                        *ngIf="equipment03FromArray.controls[i].get('estimated_unit_price')?.errors?.['pattern']">
+                        <i class="bi bi-exclamation-circle"></i>Numeric upto 8 digits
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <select class="form-select" aria-label="Default select example" formControlName="estimation_area_id">
+                            <option value="">Select</option>
+                            <option *ngFor="let estimation of EquipmentEstimation" [value]="estimation.estimation_ID">{{estimation.estimation_Name}}</option>
+                          </select>
+                    <div *ngIf="equipment03FromArray.controls[i].get('estimation_area_id')?.touched">
+                      <div class="text-danger"
+                        *ngIf="equipment03FromArray.controls[i].get('estimation_area_id')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <div class="inputFileUpload-wraper border rounded-1 d-flex align-items-center">
+                      <div class="inputfileLevel position-relative">
+                        <span class="text-uppercase uploadLevel me-2">Upload</span>
+                        <!-- <input type="file" class="inputUpload"> -->
+                        <input type="file" class="form-control inputUpload" #brochureFileInput
+                          accept=".jpg, .jpeg, .pdf"
+                          (change)="uploadEquipmentFile(brochureFileInput.files ,i, equipment03FromArray, 'supporting_document')" [disabled]="!isEditable" />
+                        <input #supporting_document type="hidden" formControlName="supporting_document">
+                      </div>
+                      <div><a *ngIf="item.value.supporting_document"
+                          [href]="reftodocument(supporting_document.value,i)" target="_blank"><i
+                            class="fa-solid fa-eye"></i></a></div>
+                    </div>
+              
+                    <div *ngIf="equipment03FromArray.controls[i].get('supporting_document')?.touched">
+                      <div class="text-danger"
+                        *ngIf="equipment03FromArray.controls[i].get('supporting_document')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>This field is mandatory and pdf & Jpg are allowed
+                      </div>
+                    </div>
+                  
+                  </td>
+                  <td>
+                    <select class="form-select" aria-label="Default select example" formControlName="tendering_method_id">
+                      <option value="">Select</option>
+                      <option *ngFor="let tendering of EquipmentTendering" [value]="tendering.id">{{tendering.tendering_Method_Name}}</option>
+                    </select>
+                    <div *ngIf="equipment03FromArray.controls[i].get('tendering_method_id')?.touched">
+                      <div class="text-danger"
+                        *ngIf="equipment03FromArray.controls[i].get('tendering_method_id')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="row justify-content-between py-5">
+          <div class="col-auto">
+            <div class="d-flex mb-3">
+              <button type="button" class="me-2 next-btn" (click)="NavigateToOtherSection(2)">PREVIOUS</button>
+            </div>
+
+          </div>
+          <div class="col-auto" [hidden]="!isEditable">
+            
+            <button type="button" class="me-2 next-btn" (click)="saveForm(0)" >SAVE</button>
+            <button type="button" class="me-2 next-btn" (click)="saveForm(1)" >Final SAVE</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

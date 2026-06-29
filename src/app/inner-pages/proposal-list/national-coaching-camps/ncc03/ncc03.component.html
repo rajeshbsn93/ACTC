@@ -1,0 +1,298 @@
+<div class="ncc_tables" *ngIf="(getData$|async) as data">
+  <div class="container" [formGroup]="ncc03Form">
+    <div class="row">
+      <div class="col-12 py-5">
+        <h2 class="text-center">FUND DETAILS</h2>
+      </div>
+      <div class="col-12">
+        <!-- Table 1 -->
+        <div class="table-1 py-5">
+          <div class="row justify-content-between top-head-table mb-2">
+            <div class="col-auto"><h5>For Players</h5></div>
+            <div class="col-auto">
+              <select class="form-select" aria-label="Default select example" #playerSSBatch (change)="PlayersBatch(playerSSBatch.value)">
+                <ng-container *ngFor="let batch of data.batch">
+                  <option *ngIf="batch.batchType == 'Player'" [value]="batch.batch_Id">{{batch.batch_No}}</option>
+                </ng-container>                
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive pb-2">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>HEAD OF EXPENDITURE</th>
+                  <th>TOTAL NO OF PLAYERS</th>
+                  <th>NO. OF DAYS</th>
+                  <th>RATE</th>
+                  <th>AMOUNT</th>
+                  <th>REMARKS</th>
+                  <th>ACTION</th>
+                </tr>
+              </thead>
+              <tbody>
+
+                <ng-container formArrayName="playersDefaultHeadExpen">
+                  <tr *ngFor="let default of DefaultPlayerExpenditureHead.controls;let i = index" [formGroupName]="i">
+                    <td>{{default.value.expenditure_name}}</td>
+                    <td>{{default.value.total_Player}}</td>
+                    <td>{{default.value.total_Days}}</td>
+                    <td>
+                      <input type="number" class="form-control input-text" formControlName="rate" #playerDefVal (input)="ExpenAmount(i,playerDefVal.value,DefaultPlayerExpenditureHead,'players')"/>
+                      <div *ngIf="DefaultPlayerExpenditureHead.controls[i].get('rate')?.touched">
+                        <div class="text-danger"
+                          *ngIf="DefaultPlayerExpenditureHead.controls[i].get('rate')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>{{ MandatoryFieldError }}
+                        </div>
+                      </div>
+                    </td>
+                    <!-- expenditure_Amount -->
+                    <td>{{[default.value.rate,default.value.total_Player,default.value.total_Days] | multiplication }}</td>
+                    <td><input type="text" class="form-control"  formControlName="remarks"/></td>
+                    <td></td>
+                  </tr>
+                </ng-container>
+
+                <ng-container formArrayName="playersOtherHeadExpen">
+                  <tr *ngFor="let others of OtherPlayerExpenditureHead.controls;let i = index" [formGroupName]="i">
+                    <td><input type="text" class="form-control" placeholder="Other" formControlName="expenditure_name"></td>
+                    <td>{{DefaultPlayerExpenditureHead.controls[0].get("total_Player")?.value}}</td>
+                    <td>{{DefaultPlayerExpenditureHead.controls[0].get("total_Days")?.value}}</td>
+                    <td>
+                      <input type="number" class="form-control input-text" formControlName="rate" #playerOther (input)="ExpenAmount(i,playerOther.value,OtherPlayerExpenditureHead,'players')"/>
+                      <div *ngIf="OtherPlayerExpenditureHead.controls[i].get('rate')?.touched">
+                        <div class="text-danger"
+                          *ngIf="OtherPlayerExpenditureHead.controls[i].get('rate')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>{{ MandatoryFieldError }}
+                        </div>
+                      </div>
+                    </td>
+                    <!-- expenditure_Amount -->
+                    <td>{{ [others.value.rate,DefaultPlayerExpenditureHead.controls[0].get("total_Player")?.value,
+                      DefaultPlayerExpenditureHead.controls[0].get("total_Days")?.value] | multiplication }}</td>
+                    <td><input type="text" class="form-control"  formControlName="remarks"/></td>
+                    <td class="border-0" (click)="RemoveField(OtherPlayerExpenditureHead,i)">
+                      <div style="cursor: pointer;">
+                        <img src="/assets/images/delete-table.svg" class="d-block mx-auto">
+                        DELETE
+                      </div>
+                    </td>
+                  </tr>
+                </ng-container>
+                
+              </tbody>
+            </table>
+          </div>
+          <button type="button" class="add-btn d-block ms-auto" #playersAdd (click)="AddNewField(OtherPlayerExpenditureHead,PlayerExpenditureHeadsFormControls(undefined,playersBatchId),'otherPlayer')">+ add</button>
+          <!-- <button type="button" class="add-btn d-block ms-auto" id="players" #playersAdd >+ add</button> -->
+        </div>
+        <!-- Table 2 -->
+        <div class="table-2 py-5">
+          <div class="row justify-content-between top-head-table mb-2">
+            <div class="col-auto">
+              <h5>Remuneration to Coach/Support Staff (if required)</h5>
+            </div>
+          </div>
+          <div class="table-responsive pb-2">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <!-- <th rowspan="2">S.NO.</th> -->
+                  <!-- <th>S.NO</th> -->
+                  <th>CATEGORY</th>
+                  <th>COACH TYPE</th>
+                  <th>EMPLOYMENT TYPE</th>
+                  <th>NSRS ID</th>
+                  <th>NAME</th>
+                  <th>NO. OF DAYS</th>
+                  <th>RATE</th>
+                  <th>AMOUNT</th>
+                  <th>REMARKS</th>
+                  <th>ACTION</th>
+                </tr>
+              </thead>
+              <tbody formArrayName="remunerationCoachSS">
+                <tr *ngFor="let remu of RemunerationCoachSSFormArray.controls; let i = index" [formGroupName]="i">
+                  <!--category-->
+                  <td>
+                    <select class="form-select" formControlName="category" #coachAndSS (change)="CheckCategoryNPopulateStakeHolderArr(coachAndSS.value,i)"
+                      aria-label="Default select example">
+                      <option selected disabled value="">Select</option>
+                      <option *ngFor="let coach of coacSSCategories" [value]="coach">{{coach}}</option>
+                    </select>
+                  </td>
+                  <!--Coach Type-->
+                  <td>
+                    <select formControlName="designation" class="form-select" 
+                      aria-label="Default select example">
+                      <option selected default disabled value="">Select</option>
+                      <option  *ngFor="let stakeHolder of stakeHolderDD[i]" [value]="+stakeHolder.id">{{stakeHolder.name}}</option>
+                    </select>
+                  </td>
+                  <!--employment_Type-->
+                  <td>
+                    <select formControlName="employment_Type" class="form-select"
+                    aria-label="Default select example">
+                      <option selected default disabled value="">Select</option>
+                      <option *ngFor="let emp of empType" [value]="emp">{{emp}}</option>
+                    </select>
+                  </td>
+                  <!-- ki_Id -->
+                  <td><input formControlName="ki_Id" type="text" class="form-control" #kid /></td>
+                  <td>{{remu.value.name}}</td>
+                  <!-- no_days -->
+                  <td><input type="number" formControlName="no_Days" class="form-control" /></td>
+                  <!-- rate -->
+                  <td><input type="number" formControlName="rate" class="form-control" #rateVal (input)="TotalAmmount(rateVal.value,RemunerationCoachSSFormArray,i)" /></td>
+
+                  <td>{{ [remu.value.no_Days,remu.value.rate]| multiplication}}</td>
+                  <!-- remark -->
+                  <td><input type="text" class="form-control" formControlName="remark"/></td>
+
+                  <td  class="border-0" [hidden]="i == 0 ? true: false" (click)="RemoveField(RemunerationCoachSSFormArray,i)">
+                    <div style="cursor: pointer;">
+                      <img src="/assets/images/delete-table.svg" class="d-block mx-auto">
+                      DELETE
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <button type="button" class="add-btn d-block ms-auto" (click)="AddNewField(RemunerationCoachSSFormArray,RemunerationCoachSSFormControls(),'remuneration')">+ add</button>
+        </div>
+        <!-- Table 3 -->
+        <div class="table-3 py-5">
+          <div class="row justify-content-between top-head-table mb-2">
+            <div class="col-auto"><h5>For Coach/Support Staff</h5></div>
+            <div class="col-auto">
+              <select class="form-select" aria-label="Default select example" #coachSSBatch (change)="CoachSupportStaffBatch(coachSSBatch.value)">
+                <ng-container *ngFor="let batch of data.batch">
+                  <option *ngIf="batch.batchType === 'Coach'" [value]="batch.batch_Id">{{batch.batch_No}}</option>
+                </ng-container>                
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive pb-2">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>HEAD OF EXPENDITURE</th>
+                  <th>TOTAL NO OF PLAYERS</th>
+                  <th>NO. OF DAYS</th>
+                  <th>RATE</th>
+                  <th>AMOUNT</th>
+                  <th>REMARKS</th>
+                  <th>ACTION</th>
+                </tr>
+              </thead>
+              <tbody>
+                <ng-container formArrayName="coachDefaultHeadExpen">
+                  <tr *ngFor="let default of DefaultCoachExpenditureHead.controls;let i = index" [formGroupName]="i">
+                    <td>{{default.value.expenditure_name}}</td>
+                    <td>{{default.value.total_Coach}}</td>
+                    <td>{{default.value.total_Days}}</td>
+                    <td>
+                      <input type="number" class="form-control input-text"  formControlName="rate" #defCoachVal (input)="ExpenAmount(i,defCoachVal.value,DefaultCoachExpenditureHead,'coachSS')"/>
+                      <div *ngIf="DefaultCoachExpenditureHead.controls[i].get('rate')?.touched">
+                        <div class="text-danger"
+                          *ngIf="DefaultCoachExpenditureHead.controls[i].get('rate')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>{{ MandatoryFieldError }}
+                        </div>
+                      </div>
+                    </td>
+                    <td>{{[default.value.rate,default.value.total_Coach,default.value.total_Days] | multiplication }}</td>
+                    <td><input type="text" class="form-control" formControlName="remarks"/></td>
+                    <td></td>
+                  </tr>
+                </ng-container>
+
+                <ng-container formArrayName="coachOtherHeadExpen">
+                  <tr *ngFor="let others of OtherCoachExpenditureHead.controls;let i = index" [formGroupName]="i">
+                    <td><input type="text" class="form-control" placeholder="Other" formControlName="expenditure_name"></td>
+                    <td>{{DefaultCoachExpenditureHead.controls[0].get("total_Coach")?.value}}</td>
+                    <td>{{DefaultCoachExpenditureHead.controls[0].get("total_Days")?.value}}</td>
+                    <td>
+                      <input type="number" class="form-control input-text"  formControlName="rate" #otherCoachVal (input)="ExpenAmount(i,otherCoachVal.value,OtherCoachExpenditureHead,'coachSS')"/>
+                      <div class="text-danger" *ngIf="OtherCoachExpenditureHead.controls[i].get('rate')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{ MandatoryFieldError }}
+                      </div>
+                    </td>
+                    <td>{{[others.value.rate,DefaultCoachExpenditureHead.controls[0].get("total_Coach")?.value,
+                      DefaultCoachExpenditureHead.controls[0].get("total_Days")?.value] | multiplication }}</td>
+                    <td><input type="text" class="form-control" formControlName="remarks"/></td>
+                    <td class="border-0">
+                      <div style="cursor: pointer;" id="fourthStep" (click)="RemoveField(OtherCoachExpenditureHead,i)">
+                        <img id="fourthStep" src="/assets/images/delete-table.svg" class="d-block mx-auto" alt="">
+                        <p style="color: black;">DELETE</p>
+                      </div>
+                    </td>
+                  </tr>
+                </ng-container>
+              </tbody>
+            </table>
+          </div>
+          <button type="button" class="add-btn d-block ms-auto" (click)="AddNewField(OtherCoachExpenditureHead,CoachExpenditureHeadsFormControls(undefined,coachSSBatchId),'otherCoach')">+ add</button>
+        </div>
+        <!-- Table 4 -->
+        <div class="table-4 py-5">
+          <div class="row justify-content-between top-head-table mb-2">
+            <div class="col-auto"><h5>Travel Details</h5></div>
+          </div>
+          <div class="table-responsive pb-2">
+            <table class="table table-bordered">
+              <thead>
+                <tr>
+                  <th>PARTICIPANTS</th>
+                  <th>NAME OF AGENCY</th>
+                  <th>SECTOR</th>
+                </tr>
+              </thead>
+              <tbody formArrayName="travelDetails">
+                <tr *ngFor="let fourth of TravelDetailFormArray.controls; let i = index" [formGroupName]="i">
+   
+                  <td>{{fourth.value.player_name}}</td>
+                  <td>
+                    <select formControlName="agency_Id"
+                      class="form-select"
+                      aria-label="Default select example">
+                      <option selected default value="0" disabled>Select</option>
+                      <ng-container *ngFor="let agency of data.individualAgency">
+                        <option  [value]="agency.agency_Id">{{agency.agency_Name}}</option>
+                      </ng-container>
+                    </select>
+
+                  </td>
+                  <td>
+                    <input type="text" class="form-control" formControlName="sector"/>
+                    <div *ngIf="TravelDetailFormArray.controls[i].get('sector')?.touched">
+                      <div class="text-danger"
+                        *ngIf="TravelDetailFormArray.controls[i].get('sector')?.errors?.['required']">
+                        <i class="bi bi-exclamation-circle"></i>{{ MandatoryFieldError }}
+                      </div>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- <button type="button" class="add-btn d-block ms-auto" (click)="AddNewField(TravelDetailFormArray,TravelDetailFormControls())">+ add</button> -->
+        </div>
+      </div>
+    </div>
+    <div class="row justify-content-between py-5">
+      <div class="col-auto">
+        <div class="d-flex">
+          <button type="button" class="me-2 next-btn" (click)="NavigateToOtherSection(2)">PREVIOUS</button>
+        </div>
+      </div>
+      <div class="col-auto">
+        <button
+          type="button" class="me-2 next-btn"
+          style=" background-color: #1f91c0 !important; border-color: #1f91c0 !important;" (click)="SaveData()">
+          SUBMIT
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

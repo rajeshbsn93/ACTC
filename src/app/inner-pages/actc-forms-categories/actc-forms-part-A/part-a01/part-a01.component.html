@@ -1,0 +1,127 @@
+<div class="container new_actc" [formGroup]="sectionOneForm" *ngIf="(introductionData$ | async) else loader">
+  <!-- Table -->
+  <div class="row">
+    <div class="col-12">
+      <h5 class="text-center pt-5 pb-2">PROPOSED CALENDAR</h5>
+      <div class="new_vl d-block m-auto"></div>
+      <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle">
+          <thead>
+            <tr>
+              <!-- <th>S.NO</th> -->
+              <th>AGE GROUP</th>
+              <th>EVENT/SUB GROUP</th>
+              <th>YEAR</th>
+              <th>PARTICULARS</th>
+              <th>VENUE</th>
+              <th>BASIS OF SELECTION/ PARTICIPATION</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody formArrayName="proposedCalendar">
+            <tr *ngFor="let first of NewFirstStepFormArray.controls; let i = index" [formGroupName]="i">
+              <td>
+                <select class="form-select p-3" aria-label="Default select example" formControlName="ageGroup_Id">
+                  <option value="" disabled selected>Select</option>
+                  <option *ngFor="let age of ageGroupArray" [value]=age.id>
+                    {{age.name}}
+                  </option>
+                </select>
+                <div *ngIf="NewFirstStepFormArray.controls[i].get('ageGroup_Id')?.touched">
+                  <div class="text-danger"
+                    *ngIf="NewFirstStepFormArray.controls[i].get('ageGroup_Id')?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                  </div>
+                </div>
+              </td>
+
+              <td>
+                <input formControlName="eventGroup" type="text" class="form-control">
+                <ng-container *ngIf="NewFirstStepFormArray.controls[i].get('eventGroup')?.touched">
+                  <div class="text-danger"
+                    *ngIf="NewFirstStepFormArray.controls[i].get('eventGroup')?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                  </div>
+                </ng-container>
+              </td>
+              <td>
+                <input maxlength="4" formControlName="year" type="text" class="form-control">
+                <ng-container *ngIf="NewFirstStepFormArray.controls[i].get('year')?.touched">
+                  <div class="text-danger" *ngIf="NewFirstStepFormArray.controls[i].get('year')?.errors?.['required'] && !NewFirstStepFormArray.controls[i].get('year')?.errors?.['pattern']">
+                    <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                  </div>
+                  <div class="text-danger" *ngIf="NewFirstStepFormArray.controls[i].get('year')?.errors?.['pattern']">
+                    <i class="bi bi-exclamation-circle"></i>Please Enter Valid Year
+                  </div>
+                </ng-container>
+              </td>
+              <td>
+                <input formControlName="particulars" type="text" class="form-control">
+                <ng-container *ngIf="NewFirstStepFormArray.controls[i].get('particulars')?.touched">
+                  <div class="text-danger"
+                    *ngIf="NewFirstStepFormArray.controls[i].get('particulars')?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                  </div>
+                </ng-container>
+              </td>
+              <td>
+                <input formControlName="venue" type="text" class="form-control">
+                <div *ngIf="NewFirstStepFormArray.controls[i].get('venue')?.touched">
+                  <div class="text-danger"
+                    *ngIf="NewFirstStepFormArray.controls[i].get('venue')?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                  </div>
+                </div>
+              </td>
+              <td>
+                <input formControlName="basisOfSelection" type="text" class="form-control">
+                <div *ngIf="NewFirstStepFormArray.controls[i].get('basisOfSelection')?.touched">
+                  <div class="text-danger"
+                    *ngIf="NewFirstStepFormArray.controls[i].get('basisOfSelection')?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                  </div>
+                </div>
+              </td>
+              <td [hidden]=" i == 0 ? true: false || isDisabled" class="border-0">
+                <div style="cursor: pointer;" id="fourthStep" (click)="RemoveField(i,NewFirstStepFormArray)">
+                  <img id="fourthStep" src="/assets/images/delete-table.svg" class="d-block mx-auto" alt="">
+                  <p style="color: black;">DELETE</p>
+                </div>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+
+      </div>
+      <div class="row justify-content-end">
+        <div class="col-auto">
+          <button [hidden]="DisableAddButton || isDisabled" type="button" class="btn new_add_btn"
+            (click)="AddNewField()">+ ADD</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Buttons  -->
+  <div class="row mt-5 justify-content-between ">
+    <div class="col-auto">
+      <button type="button" class="btn me-2  previous-btn" (click)="GoToHome()">
+        PREVIOUS
+      </button>
+      <button type="button" class="btn ms-2  next-btn" [disabled]="DisableAddButton || !formListData.isfilledby_nsf"
+        (click)="NextButton(isDisabled,sectionOneForm.value,sectionOneForm)">
+        NEXT
+      </button>
+
+    </div>
+    <div class="col-auto">
+      <button type="button" [hidden]="isDisabled" (click)="saveProposedCalendar()" class="btn next-btn">Save</button>
+    </div>
+  </div>
+</div>
+
+<ng-template #loader [ngIf]="showLoader">
+  <!--<loader></loader> -->
+</ng-template>

@@ -1,0 +1,66 @@
+.about-hl-col {
+  background-color: #ffffff;
+  border: 2px solid #ffffff;
+}
+
+.about {
+  background-color: #3B454D;
+  color: #ffffff;
+}
+
+.about .actc-border {
+  border-right: 2px solid !important;
+  border-color: #5d5d5d !important;
+}
+
+@media screen and (max-width: 767px) {
+  .about .actc-border {
+    border-right: 0 !important;
+  }
+}
+
+.about p {
+  font-size: 1.8rem;
+  line-height: 3.8rem;
+  font-weight: bold;
+  color: #ffffff;
+  opacity: 75%;
+}
+
+.about-text {
+  font-size: 3.8rem;
+  line-height: 7.4rem;
+  font-weight: bold;
+}
+
+.about-text {
+  font-size: 3.8rem;
+  line-height: 7.4rem;
+  font-weight: bold;
+}
+
+.actc {
+  font-size: 7.4rem;
+  line-height: 7.4rem;
+  font-weight: bold;
+}
+
+.about {
+  background-color: #3B454D;
+  color: #ffffff;
+}
+
+.about .actc-border {
+  border-right: 2px solid !important;
+  border-color: #5d5d5d !important;
+}
+
+.about p {
+  font-size: 2rem !important;
+  text-align: justify;
+  line-height: 3.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  opacity: 100%;
+}
+/*# sourceMappingURL=about.component.css.map */

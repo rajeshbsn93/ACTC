@@ -1,0 +1,69 @@
+.ncc_tables{
+    h2{
+        font-size: 1.8rem;
+        font-weight: 700;
+    }
+    h5{
+        font-size: 1.6rem;
+        font-weight: 700;
+    }
+    table{
+        font-size: 1.4rem;
+        text-align: center;
+        select{
+            font-size: 1.4rem;
+            padding: 10px 5px;
+        }
+        input{
+            font-size: 1.4rem;
+            padding: 10px 5px;
+        }
+       th{
+        vertical-align: middle;
+        min-width:60px;
+        font-size: 1.6rem;
+       }
+       td{
+        vertical-align: middle;
+       }
+       thead{
+        background-color: #F2F2F2;
+        color: black;
+       }
+    }
+    .top-head-table{
+        select{
+            font-size: 12px;
+            font-weight: 600;
+        }
+    }
+    .add-btn{
+        border: 1px solid #217346;
+        color: #217346;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: 5px;
+        padding: 8px 16px;
+        background-color: transparent;
+        text-transform: uppercase;
+
+        &:hover{
+            background-color: #217346;
+            color: white;
+        }
+    }
+
+    select,input{
+        white-space: nowrap;
+    overflow: hidden !important;
+    text-overflow: ellipsis;
+    padding-right: 25px !important;
+    }
+    .form-check-input{
+        height: 30px;
+    }
+}
+
+.input-text{
+    text-align: center;
+}

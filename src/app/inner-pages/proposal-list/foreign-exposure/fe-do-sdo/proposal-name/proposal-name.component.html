@@ -1,0 +1,50 @@
+<div class="row py-5" *ngIf="porposalNameAllData$ | async as data">
+    <div class="col-12">
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead >
+                    <tr>
+                        <th rowspan="2">
+                            PROPOSAL HISTORY
+                        </th>
+                        <th colspan="2">EVENT DATES</th>
+                        <th rowspan="2">VENUE DETAILS</th>
+                        <th rowspan="2">NUMBER OF PLAYERS</th>
+                        <th rowspan="2">ESTIMATED BUDGET</th>
+                    </tr>
+                    <tr>
+                        <th>FROM</th>
+                        <th>TO</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let approvedACTC of data.Approved_In_ACTC">
+                        <th>AS APPROVED IN ACTC</th>
+                        <td>{{approvedACTC.Event_Dates_From| date:"dd/MM/yyyy"}}</td>
+                        <td>{{approvedACTC.Event_Dates_To| date:"dd/MM/yyyy"}}</td>
+                        <td>{{approvedACTC.Venue_Details}}</td>
+                        <td>{{approvedACTC.No_Of_Players}}</td>
+                        <td>{{approvedACTC.EstimatedExpenditure}}</td>
+                    </tr>
+                    <tr *ngFor="let poropsedIndPorposal of data.Proposed_In_Individual_proposal">
+                        <th>PROPOSED IN INDIVIDUAL PROPOSAL</th>
+                        <td>{{poropsedIndPorposal.Event_Dates_From| date:"dd/MM/yyyy"}}</td>
+                        <td>{{poropsedIndPorposal.Event_Dates_To| date:"dd/MM/yyyy"}}</td>
+                        <td>{{poropsedIndPorposal.Venue_Details}}</td>
+                        <td>{{poropsedIndPorposal.No_Of_Players}}</td>
+                        <td>{{poropsedIndPorposal.EstimatedExpenditure}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="row justify-content-between my-5">
+        <div class="col-auto">
+            <!-- <button type="button" class="btn next-btn me-2">Previous</button> -->
+            <button type="button" class="btn next-btn me-2" (click)="NavigateToOtherSection('examination-part-A')">Next</button>
+        </div>
+        <div class="col-auto">
+            <!-- <button type="button" class="btn next-btn me-2" style="background-color: #1F91C0 !important; border:1px solid #1F91C0 !important;">Save</button> -->
+        </div>
+    </div>
+</div>

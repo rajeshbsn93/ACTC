@@ -1,0 +1,401 @@
+<div class="ncc_tables" *ngIf="(getData$|async) as data">
+    <div class="container">
+        <div class="row">
+            <div class="col-12 py-5">
+                <h2 class="text-center">CAMP DETAILS</h2>
+            </div>
+            <div class="col-12" [formGroup]="ncc01Form">
+                <!-- Table 1 -->
+                <div class="table-responsive pb-5">
+                    <h5>Camp/Competition Details</h5>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th rowspan="2">EVENT GROUP</th>
+                                <th rowspan="2">PURPOSE</th>
+                                <th rowspan="2">IS THE VENUE MODIFIED?</th>
+                                <th colspan="3">VENUE DETAILS</th>
+                                <th colspan="3">REVISED VENUE DETAILS</th>
+                                <!-- <th rowspan="2">JUSTIFICATION FOR VENUE</th> -->
+                            </tr>
+
+                            <tr>
+                                <th>HOST STATE/VENUE</th>
+                                <th>LOCATION</th>
+                                <th>CITY TYPE</th>
+                                <th>HOST STATE/VENUE</th>
+                                <th>LOCATION</th>
+                                <th>CITY TYPE</th>
+                            </tr>
+                        </thead>
+                        <tbody formGroupName="competitionDetails">
+                            <tr>
+                                <!-- tournament_name -->
+                                <td>
+                                    {{ncc01Form.get('competitionDetails.tournament_name')?.value }}
+                                </td>
+                                <!-- Purpose -->
+                                <td>
+                                    {{ncc01Form.get('competitionDetails.Purpose')?.value}}
+                                </td>
+                                <!-- Is_Venue_Modified -->
+                                <td>
+                                    <select class="form-select" formControlName="Is_Venue_Modified"
+                                        aria-label="Default select example">
+                                        <option selected disabled>Select</option>
+                                        <option [value]="true">Yes</option>
+                                        <option [value]="false">No</option>
+                                    </select>
+                                </td>
+                                <!-- Proposed_State_name -->
+                                <td>
+                                    {{ncc01Form.get('competitionDetails.Proposed_State_name')?.value}}
+                                </td>
+                                <!-- Proposed_City_name -->
+                                <td>
+                                    {{ncc01Form.get('competitionDetails.Proposed_City_name')?.value}}
+                                </td>
+                                <!-- Proposed_city_type -->
+                                <td>
+                                    {{ncc01Form.get('competitionDetails.Proposed_city_type')?.value}}
+                                </td>
+                                <!-- Revised_State_Id -->
+                                <td>
+                                    <ng-container *ngIf="venueModified">
+                                        <select class="form-select" aria-label="Default select example"
+                                            formControlName="Revised_State_Id">
+                                            <option value='0' selected disabled>Select</option>
+                                            <option *ngFor="let state of data.stateDD" [value]="state.id">{{state.name}}
+                                            </option>
+                                        </select>
+                                    </ng-container>
+
+                                    <ng-container *ngIf="!venueModified">
+                                        {{ncc01Form.get('competitionDetails.Proposed_State_name')?.value}}
+                                    </ng-container>
+                                </td>
+                                <!-- Revised_City_Id -->
+                                <td>
+                                    <ng-template [ngIf]="venueModified">
+                                        <select class="form-select" aria-label="Default select example"
+                                            formControlName="Revised_City_Id">
+                                            <option selected disabled>Select</option>
+                                            <option *ngFor="let state of cityDDArr" [value]="state.id">{{state.name}}
+                                            </option>
+                                        </select>
+                                    </ng-template>
+
+                                    <ng-template [ngIf]="!venueModified">
+                                        {{ncc01Form.get('competitionDetails.Proposed_City_name')?.value}}
+                                    </ng-template>
+
+                                </td>
+                                <!-- Revised_city_type -->
+                                <td>
+                                    <ng-template [ngIf]="venueModified">
+                                        <select class="form-select" aria-label="Default select example"
+                                            formControlName="Revised_city_type">
+                                            <option selected disabled>Select</option>
+                                            <option *ngFor="let type of cityType" [value]="type">{{type}}</option>
+                                        </select>
+                                    </ng-template>
+
+                                    <ng-template [ngIf]="!venueModified">
+                                        {{ncc01Form.get('competitionDetails.Proposed_city_type')?.value}}
+                                    </ng-template>
+
+                                </td>
+                                <!-- Venue_Reason -->
+                                <!-- <td>
+                                    <input type="text" class="form-control" formControlName="Team_Reason">
+                                </td> -->
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Table 2 -->
+                <div class="table-responsive py-5">
+                    <h5>Event Modification</h5>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th rowspan="2">IS THERE A MODIFICATION IN THE DATES?</th>
+                                <th colspan="2">PROPOSED DATES</th>
+                                <th colspan="2">REVISED DATES</th>
+                                <th rowspan="2">PHASE OF MACROCYCLE DURING WHICH CAMP IS BEING PROPSED</th>
+                                <th rowspan="2">IS THERE A MODIFICATION IN THE TEAM?</th>
+                                <th rowspan="2">PROPOSED TEAM COMPOSITION</th>
+                                <th rowspan="2">REVISED TEAM COMPOSITION</th>
+                                <th rowspan="2">UPLOAD DOCUMENTS</th>
+                            </tr>
+                        </thead>
+                        <tbody formGroupName="eventModification">
+                            <tr>
+                                <!-- Is_Date_Modified -->
+                                <td>
+                                    <select class="form-select" aria-label="Default select example"
+                                        formControlName="Is_Date_Modified">
+                                        <option selected disabled>Select</option>
+                                        <option [value]="true">YES</option>
+                                        <option [value]="false">NO</option>
+                                    </select>
+                                </td>
+                                <!-- Proposed_From_Date -->
+                                <td>
+                                    {{ncc01Form.get("eventModification.Proposed_From_Date")?.value | date:'dd-MM-yy'}}
+                                </td>
+                                <!-- Proposed_To_Date -->
+                                <td>
+                                    {{ncc01Form.get("eventModification.Proposed_To_Date")?.value | date:' dd-MM-yy'}}
+                                </td>
+                                <!-- Revised_From_Date -->
+                                <td>
+                                    <ng-template [ngIf]="dateModified">
+                                        <input type="date" (keypress)="false" class="form-control"
+                                            formControlName="Revised_From_Date">
+                                    </ng-template>
+                                    <ng-template [ngIf]="!dateModified">
+                                        {{ncc01Form.get("eventModification.Proposed_From_Date")?.value |
+                                        date:'dd-MM-yy'}}
+                                    </ng-template>
+                                </td>
+                                <!-- Revised_To_Date -->
+                                <td>
+                                    <ng-template [ngIf]="dateModified">
+                                        <input type="date" (keypress)="false" class="form-control"
+                                            formControlName="Revised_To_Date">
+                                    </ng-template>
+                                    <ng-template [ngIf]="!dateModified">
+                                        {{ncc01Form.get("eventModification.Proposed_To_Date")?.value | date:'
+                                        dd-MM-yy'}}
+                                    </ng-template>
+                                </td>
+
+                                <!-- Macrocycle_Phase -->
+                                <td>
+                                    <input type="text" class="form-control" formControlName="Macrocycle_Phase">
+                                </td>
+
+                                <!-- Is_Team_Modified -->
+                                <td>
+                                    <select class="form-select" aria-label="Default select example"
+                                        formControlName="Is_Team_Modified">
+                                        <option selected disabled>Select</option>
+                                        <option [value]="true">YES</option>
+                                        <option [value]="false">NO</option>
+                                    </select>
+                                </td>
+
+                                <!-- Proposed_Team -->
+                                <td>
+                                    {{ncc01Form.get("eventModification.Proposed_Team")?.value}}
+                                </td>
+
+                                <!-- Revised_Team_Composition -->
+                                <td>
+                                    <ng-template [ngIf]="teamModified">
+                                        <input type="text" class="form-control"
+                                            formControlName="Revised_Team_Composition">
+                                    </ng-template>
+
+                                    <ng-template [ngIf]="!teamModified">
+                                        {{ncc01Form.get("eventModification.Proposed_Team")?.value}}
+                                    </ng-template>
+                                </td>
+                                <td>
+                                    <!-- <input type="file"  class="form-control"  #brochureFileInput  accept=".gif, .jpg, .jpeg, .png, .xls, .xlsx, .doc, .docx, .pdf" (change)="uploadBrochureFile(brochureFileInput.files)">
+                                    <input type="hidden" formControlName="Document"> -->
+
+                                    <div class="inputFileUpload-wraper border rounded-1 d-flex align-items-center">
+                                        <div class="inputfileLevel position-relative">
+                                            <span class="text-uppercase uploadLevel me-2">Upload</span>
+                                            <!-- <input type="file" class="inputUpload"> -->
+                                            <input type="file" class="form-control inputUpload" #brochureFileInput
+                                                accept=".gif, .jpg, .jpeg, .png, .xls, .xlsx, .doc, .docx, .pdf"
+                                                (change)="uploadBrochureFile(brochureFileInput.files)" />
+                                            <input type="hidden" formControlName="Document">
+                                        </div>
+                                        <div><a *ngIf="viewPathNew" [href]="viewPathNew" target="_blank"><i
+                                                    class="fa-solid fa-eye"></i></a></div>
+                                    </div>
+                                    <!-- <div *ngIf="comptetionDetailsFormArray.controls[i].get('Document')?.touched">
+                                        <div class="text-danger"
+                                            *ngIf="comptetionDetailsFormArray.controls[i].get('Document')?.errors?.['required']">
+                                            <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                                        </div>
+                                    </div> -->
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Table 3 -->
+                <div class="table-responsive py-5">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Justification for venue change</th>
+                                <th>Justification for team composition change</th>
+                                <th>Justification for date change</th>
+                            </tr>
+                        </thead>
+                        <tbody formGroupName="justifications">
+                            <tr>
+                                <td>
+                                    <textarea formControlName="Venue_Reason" class="form-control"
+                                        id="exampleFormControlTextarea1" rows="8"></textarea>
+                                </td>
+                                <td>
+                                    <textarea formControlName="Team_Reason" class="form-control"
+                                        id="exampleFormControlTextarea1" rows="8"></textarea>
+                                </td>
+                                <td>
+                                    <textarea formControlName="Date_Reason" class="form-control"
+                                        id="exampleFormControlTextarea1" rows="8"></textarea>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p class="text-danger justify-table" *ngIf="(ncc01Form.get('justifications.Date_Reason')?.invalid 
+            || ncc01Form.get('justifications.Team_Reason')?.invalid || ncc01Form.get('justifications.Venue_Reason')?.invalid)
+            && ncc01Form.touched">
+                        <i class="bi bi-exclamation-circle"></i>Please justify your change in above fields
+                    </p>
+                </div>
+
+                <!-- Table 4 -->
+                <div class="table-responsive py-5">
+                    <h5>Foreign Visits Linked to National camps</h5>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th colspan="7">IF FOREIGN VISIT IS LINKED TO NATIONAL CAMP</th>
+                            </tr>
+                            <tr>
+                                <th rowspan="2">EVENT NAME</th>
+                                <th colspan="2">EVENT DATES</th>
+                                <th rowspan="2">EVENT VENUE</th>
+                                <th colspan="2">NO. OF PLAYERS</th>
+                                <th rowspan="2">NO. OF COACHES/ SUPPORT STAFF</th>
+                            </tr>
+                            <tr>
+                                <th>FROM</th>
+                                <th>TO</th>
+                                <th>MALE</th>
+                                <th>FEMALE</th>
+                            </tr>
+                        </thead>
+                        <tbody formGroupName="foreignVisits">
+                            <tr>
+                                <!-- Event_Name -->
+                                <td>
+                                    <input type="text" class="form-control" formControlName="Event_Name">
+                                    <div *ngIf="ncc01Form.get('foreignVisits.Event_Name')?.touched">
+                                        <div class="text-danger"
+                                            *ngIf="ncc01Form.get('foreignVisits.Event_Name')?.errors?.['required']">
+                                            <i class="bi bi-exclamation-circle"></i>{{MandatoryfieldError}}
+                                        </div>
+                                        <div class="text-danger"
+                                            *ngIf="ncc01Form.get('foreignVisits.Event_Name')?.errors?.['invalid']">
+                                            <i class="bi bi-exclamation-circle"></i>Alphanumeric upto 100 characters
+                                        </div>
+                                    </div>
+                                </td>
+                                <!-- From_Date -->
+                                <td>
+                                    <input type="date" (keypress)="false" class="form-control"
+                                        formControlName="From_Date">
+                                    <div *ngIf="ncc01Form.get('foreignVisits.From_Date')?.touched">
+                                        <div class="text-danger"
+                                            *ngIf="ncc01Form.get('foreignVisits.From_Date')?.errors?.['required']">
+                                            <i class="bi bi-exclamation-circle"></i>{{MandatoryfieldError}}
+                                        </div>
+                                    </div>
+                                </td>
+                                <!-- To_Date -->
+                                <td>
+                                    <input type="date" (keypress)="false" class="form-control"
+                                        formControlName="To_Date">
+                                    <div *ngIf="ncc01Form.get('foreignVisits.To_Date')?.touched">
+                                        <div class="text-danger"
+                                            *ngIf="ncc01Form.get('foreignVisits.To_Date')?.errors?.['required']">
+                                            <i class="bi bi-exclamation-circle"></i>{{MandatoryfieldError}}
+                                        </div>
+                                    </div>
+                                </td>
+                                <!-- Event_Venue -->
+                                <td>
+                                    <input type="text" class="form-control" formControlName="Event_Venue">
+                                    <div *ngIf="ncc01Form.get('foreignVisits.Event_Venue')?.touched">
+                                        <div class="text-danger"
+                                            *ngIf="ncc01Form.get('foreignVisits.Event_Venue')?.errors?.['required']">
+                                            <i class="bi bi-exclamation-circle"></i>{{MandatoryfieldError}}
+                                        </div>
+                                        <div class="text-danger"
+                                            *ngIf="ncc01Form.get('foreignVisits.Event_Venue')?.errors?.['invalid']">
+                                            <i class="bi bi-exclamation-circle"></i>Alphanumeric upto 100 characters
+                                        </div>
+                                    </div>
+                                </td>
+                                <!-- Male_Player -->
+                                <td>
+                                    <input type="text" class="form-control" formControlName="Male_Player">
+                                    <div *ngIf="ncc01Form.get('foreignVisits.Male_Player')?.touched">
+                                        <div class="text-danger"
+                                            *ngIf="ncc01Form.get('foreignVisits.Male_Player')?.errors?.['required']">
+                                            <i class="bi bi-exclamation-circle"></i>{{ MandatoryfieldError }}
+                                        </div>
+                                        <div class="text-danger"
+                                            *ngIf="ncc01Form.get('foreignVisits.Male_Player')?.errors?.['invalid']">
+                                            <i class="bi bi-exclamation-circle"></i>Only numeric upto 3 characters
+                                        </div>
+                                    </div>
+                                </td>
+                                <!-- Female_Player -->
+                                <td>
+                                    <input type="text" class="form-control" formControlName="Female_Player">
+                                    <div *ngIf="ncc01Form.get('foreignVisits.Female_Player')?.touched">
+                                        <div class="text-danger" *ngIf="ncc01Form.get('foreignVisits.Female_Player')?.errors?.['required']
+                                          && !ncc01Form.get('foreignVisits.Female_Player')?.errors?.['invalid']">
+                                            <i class="bi bi-exclamation-circle"></i>{{ MandatoryfieldError }}
+                                        </div>
+                                        <div class="text-danger"
+                                            *ngIf="ncc01Form.get('foreignVisits.Female_Player')?.errors?.['invalid']">
+                                            <i class="bi bi-exclamation-circle"></i>Only numeric upto 3 digits
+                                        </div>
+                                    </div>
+                                </td>
+                                <!-- Coach_SupportStaff -->
+                                <td>
+                                    <input type="text" class="form-control" formControlName="Coach_SupportStaff">
+                                    <div *ngIf="ncc01Form.get('foreignVisits.Coach_SupportStaff')?.touched">
+                                        <div class="text-danger" *ngIf="ncc01Form.get('foreignVisits.Coach_SupportStaff')?.errors?.['required']
+                                          && !ncc01Form.get('foreignVisits.Coach_SupportStaff')?.errors?.['invalid']">
+                                            <i class="bi bi-exclamation-circle"></i>{{MandatoryfieldError}}
+                                        </div>
+                                        <div class="text-danger"
+                                            *ngIf="ncc01Form.get('foreignVisits.Coach_SupportStaff')?.errors?.['invalid']">
+                                            <i class="bi bi-exclamation-circle"></i>Only numeric upto 3 digits
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        <div class="row justify-content-between py-5">
+            <div class="col-auto">
+                <div class="d-flex mb-3">
+                    <!-- <button type="button" class="me-2 next-btn" disabled>PREVIOUS</button> -->
+                    <button type="button" class="me-2 next-btn" (click)="NavigateToOtherSection()">NEXT</button>
+                </div>
+
+            </div>
+            <div class="col-auto">
+                <button type="button" class="me-2 next-btn" (click)="SaveForm(ncc01Form.value)">SAVE</button>
+            </div>
+        </div>
+    </div>
+</div>

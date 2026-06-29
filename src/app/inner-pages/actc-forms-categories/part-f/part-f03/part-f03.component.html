@@ -1,0 +1,257 @@
+<div class="container new_actc" [formGroup]="partThreeForm" *ngIf="(completeData$ | async) as data">
+  <!-- Table 1 -->
+  <div class="row">
+    <div class="col-12">
+      <h5 class="text-center pt-5 pb-2">DOMESTIC COMPETITION STRUCTURE</h5>
+      <div class="new_vl d-block m-auto"></div>
+
+      <div class="table-responsive">
+        <h6 class="mt-5 mb-2">3.1 Current Status</h6>
+        <table class="table table-bordered text-center align-middle">
+          <thead>
+            <tr>
+              <th>COMPETITION NAME</th>
+              <th>AGE GROUPS</th>
+              <th>AGE CATEGORY</th>
+              <th>NO. OF STATES</th>
+              <th>START DATE</th>
+              <th>END DATE</th>
+              <th>TOTAL DAYS</th>
+              <th>VANUE</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+          <tbody formArrayName="currentStatus">
+            <tr *ngFor="let addComp of CurentStatusFormArray.controls; let i = index" [formGroupName]="i">
+              <!-- COMPETITION NAME -->
+              <td>
+                <select #Competition_Id formControlName="Competition_Id" class="form-select"
+                  aria-label="Default select example"
+                  (change)="setCompetitionDetails(Competition_Id.value,i,CurentStatusFormArray)">
+                  <option value="" disabled selected>Select</option>
+                  <option *ngFor="let competition of masterCompetitionArr" [value]="competition.tournament_detail_id">
+                    {{competition.tournament_name}}</option>
+                </select>
+                <ng-container *ngIf="CurentStatusFormArray.controls[i].get('Competition_Id')?.touched">
+                  <div class="text-danger"
+                    *ngIf="CurentStatusFormArray.controls[i].get('Competition_Id')?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                  </div>
+                </ng-container>
+              </td>
+              <!-- AGE GROUP -->
+              <td class="w-50">
+                <ng-select formControlName="Age_Group" #select (change)="AgeCategoryDDChange(select)"
+                  placeholder="Select" [items]="masterAgeDD" bindLabel="name" placeholder="Select" bindValue="id"
+                  appendTo="body" [multiple]="true" dropdownPosition="bottom" [closeOnSelect]="false"
+                  [hideSelected]="true" [virtualScroll]="true" notFoundText="No state found" [searchable]="false"
+                  [clearSearchOnAdd]="true" class="custom">
+                  <ng-template ng-header-tmp>
+                    <!-- <input #customSearch class="form-control" style="width: 100%; line-height: 24px" type="text" (input)="select.filter(customSearch.value)"/> -->
+                  </ng-template>
+                </ng-select>
+                <ng-container *ngIf="CurentStatusFormArray.controls[i].get('Age_Group')?.touched">
+                  <div class="text-danger"
+                    *ngIf="CurentStatusFormArray.controls[i].get('Age_Group')?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                  </div>
+                </ng-container>
+              </td>
+              <!-- AGE CATEGORY -->
+              <td class="w-50">
+                <select formControlName="Age_Category" class="form-select" aria-label="Default select example">
+                  <option value="" disabled selected>Select</option>
+                  <option *ngFor="let ageCat of ageCategoryArr" [value]="ageCat.id">{{ageCat.value}}</option>
+                </select>
+                <div *ngIf="CurentStatusFormArray.controls[i].get('Age_Category')?.touched">
+                  <div class="text-danger"
+                    *ngIf="CurentStatusFormArray.controls[i].get('Age_Category')?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                  </div>
+                </div>
+              </td>
+              <!-- NO. OF STATES -->
+              <td class="w-50">
+                <input type="text" class="form-control" formControlName="No_Of_States" maxlength="3">
+                <ng-container *ngIf="CurentStatusFormArray.controls[i].get('No_Of_States')?.touched">
+                  <div class="text-danger"
+                    *ngIf="CurentStatusFormArray.controls[i].get('No_Of_States')?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                  </div>
+                  <div class="text-danger"
+                    *ngIf="CurentStatusFormArray.controls[i].get('No_Of_States')?.errors?.['pattern']">
+                    <i class="bi bi-exclamation-circle"></i>Numerical upto 3 digits Only
+                  </div>
+                </ng-container>
+              </td>
+              <!-- START DATE -->
+              <td class="w-50">
+                {{ CurentStatusFormArray.controls[i].get("Start_Date")?.value | date:'dd-MM-yyyy' }}
+              </td>
+              <!-- END DATE -->
+              <td class="w-50">
+                {{ CurentStatusFormArray.controls[i].get("End_Date")?.value | date:'dd-MM-yyyy' }}
+              </td>
+              <!-- TOTAL DAYS -->
+              <td class="w-50">
+                {{ CurentStatusFormArray.controls[i].get("Start_Date")?.value |
+                dateDifference:CurentStatusFormArray.controls[i].get("End_Date")?.value }}
+              </td>
+              <!-- VANUE -->
+              <td class="w-50">
+                {{ CurentStatusFormArray.controls[i].get("Venue")?.value }}
+              </td>
+              <!-- ACTION -->
+              <td [hidden]=" i == 0 ? true: false || isDisabled" class="border-0">
+                <div style="cursor: pointer;" (click)="removeCompetitionRow(i,CurentStatusFormArray)">
+                  <img src="/assets/images/delete-table.svg" class="d-block mx-auto" alt="">
+                  DELETE
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="row justify-content-end">
+        <div class="col-auto">
+          <button [hidden]="DisableAddButton(CurentStatusFormArray) || isDisabled" type="button" class="btn new_add_btn"
+            (click)="AddNewField('first')">+ ADD</button>
+        </div>
+      </div>
+
+
+      <div class="table-responsive mb-4 mb-xl-5 pb-lg-4">
+        <h6 class="mt-5 mb-2">AGE GROUP COUNT</h6>
+        <table class="table table-bordered text-center align-middle">
+          <thead>
+            <tr>
+              <th>AGE GROUP</th>
+              <th>COUNT</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let age of ageCatOccurence">
+              <td>{{age.name}}</td>
+              <td>{{age.count}}</td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Table 2 -->
+  <div class="row">
+    <div class="col-12">
+      <!-- <h5 class="text-center pt-5 pb-2"></h5> -->
+      <!-- <div class="new_vl d-block m-auto"></div> -->
+      <div class="table-responsive">
+        <h6 class="">3.2 Planned Initiative for Adding Competitions</h6>
+        <table class="table table-bordered text-center align-middle">
+          <thead>
+            <tr>
+              <th>NAME OF COMPETITION</th>
+              <th>AGE GROUPS</th>
+              <th>PROPOSED EXPENDITURE</th>
+              <th>SOURCE OF FUNDING</th>
+              <th>ACTION</th>
+
+            </tr>
+
+          </thead>
+          <tbody formArrayName="addCompetition">
+            <tr *ngFor="let competitionRow of AddCompetitionFormArray.controls, let i = index" [formGroupName]="i">
+
+              <td>
+                <select formControlName="Competition_Id" class="form-select" aria-label="Default select example">
+                  <option value="" disabled selected>Select</option>
+                  <option *ngFor="let competition of addCompetitionArr" [value]="competition.tournament_detail_id">
+                    {{competition.tournament_name}}</option>
+                </select>
+                <div *ngIf="AddCompetitionFormArray.controls[i].get('Competition_Id')?.touched">
+                  <div class="text-danger"
+                    *ngIf="AddCompetitionFormArray.controls[i].get('Competition_Id')?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                  </div>
+                </div>
+              </td>
+              <td>
+                <select class="form-select" aria-label="Default select example" formControlName="Age_Group">
+                  <option disabled value="" selected>Select</option>
+                  <option *ngFor="let competition of masterAgeDD" [value]="competition.id">
+                    {{competition.name}}
+                  </option>
+                </select>
+                <ng-container *ngIf="AddCompetitionFormArray.controls[i].get('Age_Group')?.touched">
+                  <div class="text-danger"
+                    *ngIf="AddCompetitionFormArray.controls[i].get('Age_Group')?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                  </div>
+                </ng-container>
+              </td>
+              <td>
+                <input type="text" class="form-control" formControlName="Proposed_Expenditure" maxlength="9">
+                <ng-container *ngIf="AddCompetitionFormArray.controls[i].get('Proposed_Expenditure')?.touched">
+                  <div class="text-danger"
+                    *ngIf="AddCompetitionFormArray.controls[i].get('Proposed_Expenditure')?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                  </div>
+                  <div class="text-danger"
+                  *ngIf="AddCompetitionFormArray.controls[i].get('Proposed_Expenditure')?.errors?.['pattern']">
+                  <i class="bi bi-exclamation-circle"></i>Numerical upto 9 digits Only
+                </div>
+                </ng-container>
+              </td>
+              <td>
+                <select class="form-select" aria-label="Default select example" formControlName="FundingSource_Id">
+                  <option disabled value="" selected>Select</option>
+                  <option *ngFor="let source of sourceOfFundingArr" [value]="source.id">{{source.fundingSource}}
+                  </option>
+                </select>
+                <ng-container *ngIf="AddCompetitionFormArray.controls[i].get('FundingSource_Id')?.touched">
+                  <div class="text-danger"
+                    *ngIf="AddCompetitionFormArray.controls[i].get('FundingSource_Id')?.errors?.['required']">
+                    <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                  </div>
+                </ng-container>
+              </td>
+              <td [hidden]=" i == 0 ? true: false || isDisabled" class="border-0">
+                <div style="cursor: pointer;" (click)="removeCompetitionRow(i,AddCompetitionFormArray)">
+                  <img src="/assets/images/delete-table.svg" class="d-block mx-auto">
+                  DELETE
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="row justify-content-end">
+        <div class="col-auto">
+          <button [hidden]="DisableAddButton(AddCompetitionFormArray) || isDisabled" type="button"
+            class="btn new_add_btn" (click)="AddNewField('second')">+ ADD</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- Buttons  -->
+  <div class="row mt-5 justify-content-between ">
+    <div class="col-auto">
+      <button type="button" class="btn me-2  previous-btn " (click)="goToPreviousSection()">Previous</button>
+      <!-- <button type="button" class="btn ms-2  next-btn " (click)="NextButton(isDisabled,partThreeForm.value,partThreeForm)">Next</button> -->
+    </div>
+    <div class="col-auto">
+      <button [hidden]="isDisabled" type="button" class="btn next-btn"
+        (click)="Save(partThreeForm.value,partThreeForm)">Save</button>
+    </div>
+    <div class="col-auto">
+      <button [hidden]="isDisabled" type="button" class="btn next-btn"
+        (click)="SaveFinalData(partThreeForm.value,partThreeForm)">FINAL SUBMIT</button>
+    </div>
+  </div>
+</div>

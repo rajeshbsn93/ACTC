@@ -1,0 +1,22 @@
+<div class="ncc">
+    <div class="container padding-box ">
+        <div class="row justify-content-center mb-3">
+         
+             <h2 class="text-center"><b>REMUNERATION TO COACHES/SUPPORT STAFF/ADMINISTRATIVE </b> </h2>
+        <div class="hl"></div>
+        </div>
+     
+        <div class="row tabbing_bar padding-box">
+         <ul class="nav nav-pills mb-3 section_bar_ncc" id="pills-tab" role="tablist">
+          <ng-container *ngFor="let data of linkArr">
+            <li class="nav-item" role="presentation">
+              <button class="nav-link" [routerLink]="data.url" routerLinkActive="active" id="pills-profile-tab" data-bs-toggle="pill" data-bs-target="#pills-profile" type="button" role="tab" aria-controls="pills-profile" aria-selected="false">{{data.title}}</button>
+            </li>
+          </ng-container>
+           </ul>
+           <div class="tab-content" id="pills-tabContent">
+            <router-outlet ></router-outlet>
+           </div>
+        </div>
+     </div>
+</div>

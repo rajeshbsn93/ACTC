@@ -1,0 +1,114 @@
+.dashboard_bg {
+  background-color: #3B454D;
+}
+
+.dashboard_analytical {
+  background-color: #F8F9FD;
+}
+
+.dashboard_analytical h2 {
+  font-size: 2rem;
+  color: black;
+  font-weight: 500;
+}
+
+.dashboard_analytical select {
+  font-size: 1.5rem;
+  line-height: 1.7;
+  font-weight: 500;
+  border: 0.5px solid #B9B9B9;
+  background-color: white;
+}
+
+.dashboard_analytical .dashboard_tile {
+  min-width: 236px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: white;
+  border: 1px solid #FFFFFF;
+  border-radius: 12px;
+  -webkit-box-shadow: 0px 12px 11px #00000029;
+          box-shadow: 0px 12px 11px #00000029;
+}
+
+.dashboard_analytical .dashboard_tile .num_box {
+  min-height: 40px;
+  min-width: 50px;
+  color: #4D4D4D;
+  font-weight: 700;
+  font-size: 1.6rem;
+  border-radius: 8px;
+}
+
+@media screen and (max-width: 820px) {
+  .dashboard_analytical .dashboard_tile {
+    min-width: 220px;
+    margin-bottom: 12px;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .dashboard_analytical .dashboard_tile {
+    min-width: 220px;
+    margin-bottom: 12px;
+  }
+}
+
+@media screen and (max-width: 576px) {
+  .dashboard_analytical .dashboard_tile {
+    min-width: 170px;
+    margin-bottom: 12px;
+  }
+}
+
+.dashboard_analytical .tile_1 {
+  background-image: -webkit-gradient(linear, left top, left bottom, from(#FF6774), color-stop(#FF7E71), to(#FF8C6F)) !important;
+  background-image: linear-gradient(#FF6774, #FF7E71, #FF8C6F) !important;
+}
+
+.dashboard_analytical .tile_2 {
+  background-image: -webkit-gradient(linear, left top, left bottom, from(#6E65D2), color-stop(#8F64B9), to(#A164A8)) !important;
+  background-image: linear-gradient(#6E65D2, #8F64B9, #A164A8) !important;
+}
+
+.dashboard_analytical .tile_3 {
+  background-image: -webkit-gradient(linear, left top, left bottom, from(#0B81B9), color-stop(#40ACCA), to(#61C3D2)) !important;
+  background-image: linear-gradient(#0B81B9, #40ACCA, #61C3D2) !important;
+}
+
+.dashboard_analytical .tile_4 {
+  background-image: -webkit-gradient(linear, left top, left bottom, from(#564EF9), color-stop(#817CEE), to(#9893E9)) !important;
+  background-image: linear-gradient(#564EF9, #817CEE, #9893E9) !important;
+}
+
+.dashboard_analytical .tile_5 {
+  background-image: -webkit-gradient(linear, left top, left bottom, from(#FFBFBF), to(#FF7171)) !important;
+  background-image: linear-gradient(#FFBFBF, #FF7171) !important;
+}
+
+.dashboard_analytical .tile_text {
+  font-size: 1.6rem;
+  letter-spacing: 0.46px;
+}
+
+.select_financial_year {
+  min-width: 220px;
+}
+
+@media screen and (max-width: 576px) {
+  .select_financial_year {
+    min-width: 175px;
+  }
+}
+
+.dropdown-menu {
+  position: absolute;
+  inset: 0px 0px auto auto;
+  margin: 10px;
+  -webkit-transform: translate3d(-75px, -10px, 0px);
+          transform: translate3d(-75px, -10px, 0px);
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+}
+/*# sourceMappingURL=nsf-dashboard.component.css.map */

@@ -1,0 +1,389 @@
+<div class="ncc_tables" *ngIf="getData$|async as data">
+    <div class="container">
+        <div class="row" [formGroup]="ncc02Form">
+            <div class="col-12 py-5">
+                <h2 class="text-center">TEAM DETAILS</h2>
+            </div>
+            <div class="col-12">
+                <!-- Table 1 -->
+                <div class="table-responsive pb-5">
+                    <h5>Player Details</h5>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th rowspan="2">NSRS ID</th>
+                                <th rowspan="2">PLAYER NAME</th>
+                                <th rowspan="2">GENDER</th>
+                                <th rowspan="2">AADHAAR NO</th>
+                                <th rowspan="2">PRESENT AGE (IN YEARS)</th>
+                                <th rowspan="2">EVENT GROUP (Tournament)</th>
+                                <th rowspan="2">EVENT CATEGORY (Tournament associated event)</th>
+                                <th colspan="3">PLAYER RANK</th>
+                                <th colspan="2">DATE</th>
+                                <th rowspan="2">TARGETS AT THE CONCLUSION OF THE CAMP/FOREIGN COMPETITION</th>
+                                <th rowspan="2">ACTION</th>
+                            </tr>
+
+                            <tr>
+                                <th>CALENDAR YEAR</th>
+                                <th>WORLD</th>
+                                <th>INDIA</th>
+                                <th>FROM</th>
+                                <th>TO</th>
+                               
+                            </tr>
+                        </thead>
+                        <tbody formArrayName="playerDetails">
+                            <tr  *ngFor="let form of PlayerDetailsControls; let i = index" [formGroupName]="i">
+                                <td>
+                                    <input type="text" class="form-control" formControlName="kitd_unique_id" #playerDetailId >
+                                </td>
+                                <td>{{form.value.first_name}}</td>
+                                <td>{{form.value.gender}}</td>
+                                <td>{{form.value.aadhar_number}}</td>
+                                <td>{{form.value.Present_Age}}</td>
+                                <td>
+                                    <input type="text" class="form-control" formControlName="Event_Group">
+                                    <div *ngIf="PlayerDetailsFormArray.controls[i].get('Event_Group')?.touched">
+                                        <div class="text-danger"
+                                          *ngIf="PlayerDetailsFormArray.controls[i].get('Event_Group')?.errors?.['required']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ MandatoryFieldError }}
+                                        </div>
+                                        <div class="text-danger"
+                                          *ngIf="PlayerDetailsFormArray.controls[i].get('Event_Group')?.errors?.['invalid']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ AlphaNum100CharErr }}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <select class="form-select" formControlName="Event_Category">
+                                        <option value="" disabled selected>Select</option>
+                                        <option *ngFor="let event of eventCategoryDD" [value]="event">{{event}}</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control" formControlName="Calender_Year">
+                                    <div *ngIf="PlayerDetailsFormArray.controls[i].get('Calender_Year')?.touched">
+                                        <div class="text-danger"
+                                          *ngIf="PlayerDetailsFormArray.controls[i].get('Calender_Year')?.errors?.['required']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ MandatoryFieldError }}
+                                        </div>
+                                        <div class="text-danger"
+                                          *ngIf="PlayerDetailsFormArray.controls[i].get('Calender_Year')?.errors?.['invalid']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ CalendarYearErr }}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control" formControlName="Rank_In_World">
+                                    <div *ngIf="PlayerDetailsFormArray.controls[i].get('Rank_In_World')?.touched">
+                                        <div class="text-danger"
+                                          *ngIf="PlayerDetailsFormArray.controls[i].get('Rank_In_World')?.errors?.['required']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ MandatoryFieldError }}
+                                        </div>
+                                        <div class="text-danger"
+                                          *ngIf="PlayerDetailsFormArray.controls[i].get('Rank_In_World')?.errors?.['invalid']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ WorldRankErr }}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control" formControlName="Rank_In_India">
+                                    <div *ngIf="PlayerDetailsFormArray.controls[i].get('Rank_In_India')?.touched">
+                                        <div class="text-danger"
+                                          *ngIf="PlayerDetailsFormArray.controls[i].get('Rank_In_India')?.errors?.['required']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ MandatoryFieldError }}
+                                        </div>
+                                        <div class="text-danger"
+                                          *ngIf="PlayerDetailsFormArray.controls[i].get('Rank_In_India')?.errors?.['invalid']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ IndiaRankErr }}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <input type="date" (keypress)="false" class="form-control" formControlName="From_Date">
+                                    <div *ngIf="PlayerDetailsFormArray.controls[i].get('From_Date')?.touched">
+                                        <div class="text-danger"
+                                          *ngIf="PlayerDetailsFormArray.controls[i].get('From_Date')?.errors?.['required']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ MandatoryFieldError }}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <input type="date" (keypress)="false" class="form-control" formControlName="TO_DATE">
+                                    <div *ngIf="PlayerDetailsFormArray.controls[i].get('TO_DATE')?.touched">
+                                        <div class="text-danger"
+                                          *ngIf="PlayerDetailsFormArray.controls[i].get('TO_DATE')?.errors?.['required']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ MandatoryFieldError }}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control" formControlName="Target_Conclusion_Competition">
+                                    <div *ngIf="PlayerDetailsFormArray.controls[i].get('Target_Conclusion_Competition')?.touched">
+                                        <div class="text-danger"
+                                          *ngIf="PlayerDetailsFormArray.controls[i].get('Target_Conclusion_Competition')?.errors?.['required']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ MandatoryFieldError }}
+                                        </div>
+                                        <div class="text-danger"
+                                          *ngIf="PlayerDetailsFormArray.controls[i].get('Target_Conclusion_Competition')?.errors?.['invalid']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ AlphaNum100CharErr }}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td  [hidden]=" (i == 0 || hideSubmitBtns) ? true: false " class="border-0">
+                                    <div style="cursor: pointer;" (click)="RemoveRow(PlayerDetailsFormArray,i,'playerDetails')">
+                                      <img src="/assets/images/delete-table.svg" class="d-block mx-auto">
+                                      DELETE
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button type="button" class="add-btn d-block ms-auto" (click)="AddNewEmptyField(PlayerDetailsFormArray,GetIndividialNCCPlayerDetails(),'kitd_unique_id','playerDetails','players')" *ngIf="!hideSubmitBtns">+ add</button>
+
+                <!-- Table 2 -->
+                <div class="table-responsive py-5">
+                    <h5>Name of Higher Ranking Player</h5>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th rowspan="2">NSRS ID</th>
+                                <th rowspan="2">PLAYER NAME</th>
+                                <th rowspan="2">GENDER</th>
+                                <th rowspan="2">PRESENT AGE (IN YEARS)</th>
+                                <th colspan="3">PLAYER RANK</th>
+                                <th rowspan="2">REASONS FOR NOT INCLUDING</th>
+                                <th rowspan="2">ACTION</th>
+                            </tr>
+                            <tr>
+                                <th>
+                                    CALENDAR YEAR
+                                </th>
+                                <th>WORLD</th>
+                                <th>
+                                    INDIA
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody formArrayName="highRankingPlayer">
+                            <tr *ngFor="let form of HighRankingPlayerControls; let i = index" [formGroupName]="i">
+                                <td>
+                                    <input formControlName="kitd_unique_id" type="text" class="form-control">
+                                    <div *ngIf="HighRankingPlayerFormArray.controls[i].get('kitd_unique_id')?.touched">
+                                        <div class="text-danger"
+                                          *ngIf="HighRankingPlayerFormArray.controls[i].get('kitd_unique_id')?.errors?.['required']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ MandatoryFieldError }}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>{{form.value.first_name}}</td>
+                                <td>{{form.value.gender}}</td>
+                                <td>{{form.value.Present_Age}}</td>
+                                <td>
+                                    <input type="text" class="form-control" formControlName="Calender_Year">
+                                    <div *ngIf="HighRankingPlayerFormArray.controls[i].get('Calender_Year')?.touched">
+                                        <div class="text-danger"
+                                          *ngIf="HighRankingPlayerFormArray.controls[i].get('Calender_Year')?.errors?.['required']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ MandatoryFieldError }}
+                                        </div>
+                                        <div class="text-danger"
+                                          *ngIf="HighRankingPlayerFormArray.controls[i].get('Calender_Year')?.errors?.['invalid']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ CalendarYearErr }}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control" formControlName="Rank_In_World">
+                                    <div *ngIf="HighRankingPlayerFormArray.controls[i].get('Rank_In_World')?.touched">
+                                        <div class="text-danger"
+                                          *ngIf="HighRankingPlayerFormArray.controls[i].get('Rank_In_World')?.errors?.['required']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ MandatoryFieldError }}
+                                        </div>
+                                        <div class="text-danger"
+                                          *ngIf="HighRankingPlayerFormArray.controls[i].get('Rank_In_World')?.errors?.['invalid']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ WorldRankErr }}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control" formControlName="Rank_In_India">
+                                    <div *ngIf="HighRankingPlayerFormArray.controls[i].get('Rank_In_India')?.touched">
+                                        <div class="text-danger"
+                                          *ngIf="HighRankingPlayerFormArray.controls[i].get('Rank_In_India')?.errors?.['required']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ MandatoryFieldError }}
+                                        </div>
+                                        <div class="text-danger"
+                                          *ngIf="HighRankingPlayerFormArray.controls[i].get('Rank_In_India')?.errors?.['invalid']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ IndiaRankErr }}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control" formControlName="Reason_Not_Including">
+                                    <div *ngIf="HighRankingPlayerFormArray.controls[i].get('Reason_Not_Including')?.touched">
+                                        <div class="text-danger"
+                                          *ngIf="HighRankingPlayerFormArray.controls[i].get('Reason_Not_Including')?.errors?.['required']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ MandatoryFieldError }}
+                                        </div>
+                                        <div class="text-danger"
+                                          *ngIf="HighRankingPlayerFormArray.controls[i].get('Reason_Not_Including')?.errors?.['invalid']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ AlphaNum100CharErr }}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td [hidden]=" (i == 0 || hideSubmitBtns) ? true: false " class="border-0">
+                                    <div style="cursor: pointer;" (click)="RemoveRow(HighRankingPlayerFormArray,i)">
+                                      <img src="/assets/images/delete-table.svg" class="d-block mx-auto">
+                                      DELETE
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button type="button" class="add-btn d-block ms-auto" (click)="AddNewEmptyField(HighRankingPlayerFormArray,GetIndividualNCCHighRankingPlayer(),'kitd_unique_id','','highRankingplayers')" *ngIf="!hideSubmitBtns">+ add</button>
+
+                <!-- Table 3 -->
+                <div class="table-responsive py-5">
+                    <h5>Coach and Support Staff</h5>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th rowspan="2">CATEGORY</th>
+                                <th rowspan="2">NSRS ID</th>
+                                <th rowspan="2">NAME</th>
+                                <th rowspan="2">GENDER</th>
+                                <th rowspan="2">AADHAAR NO.</th>
+                                <th colspan="2">DATE</th>
+                                <th rowspan="2">WORKING WITH PLAYERS (IN WEEKS)</th>
+                                <th rowspan="2">JUSTIFICATION</th>
+                                <th rowspan="2">ACTION</th>
+                            </tr>
+                            <tr>
+                                <th>FROM</th>
+                                <th>TO</th>
+                            </tr>
+                        </thead>
+                        <tbody formArrayName="coachSupportStaff">
+                            <tr *ngFor="let form of CoachAndSupportStaffControls; let i = index" [formGroupName]="i">
+                                <td><select formControlName="Category" class="form-select" aria-label="Default select example">
+                                    <option value="" selected disabled>Select</option>
+                                    <option *ngFor="let category of categoryArray" [value]="category">{{category}}</option>
+                                  </select></td>
+                                <td><input type="text" class="form-control" formControlName="kitd_unique_id"></td>
+                                <td>{{form.value.first_name}}</td>
+                                <td>{{form.value.gender}}</td>
+                                <td>{{form.value.aadhar_number}}</td>
+                                <td>
+                                    <input type="date" (keypress)="false" class="form-control" formControlName="From_Date">
+                                    <div *ngIf="CoachAndSupportStaffFormArray.controls[i].get('From_Date')?.touched">
+                                        <div class="text-danger"
+                                          *ngIf="CoachAndSupportStaffFormArray.controls[i].get('From_Date')?.errors?.['required']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ MandatoryFieldError }}
+                                        </div>
+                                    </div>
+                                </td>
+
+                                <td>
+                                    <input type="date" (keypress)="false" class="form-control" formControlName="TO_DATE">
+                                    <div *ngIf="CoachAndSupportStaffFormArray.controls[i].get('TO_DATE')?.touched">
+                                        <div class="text-danger"
+                                          *ngIf="CoachAndSupportStaffFormArray.controls[i].get('TO_DATE')?.errors?.['required']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ MandatoryFieldError }}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control" formControlName="Working_Players">
+                                    <div *ngIf="CoachAndSupportStaffFormArray.controls[i].get('Working_Players')?.touched">
+                                        <div class="text-danger"
+                                          *ngIf="CoachAndSupportStaffFormArray.controls[i].get('Working_Players')?.errors?.['required']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ MandatoryFieldError }}
+                                        </div>
+                                        <div class="text-danger"
+                                          *ngIf="CoachAndSupportStaffFormArray.controls[i].get('Working_Players')?.errors?.['invalid']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ WorkingPlayerErr }}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <input type="text" class="form-control" formControlName="Comments">
+                                    <div *ngIf="CoachAndSupportStaffFormArray.controls[i].get('Comments')?.touched">
+                                        <div class="text-danger"
+                                          *ngIf="CoachAndSupportStaffFormArray.controls[i].get('Comments')?.errors?.['required']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ MandatoryFieldError }}
+                                        </div>
+                                        <div class="text-danger"
+                                          *ngIf="CoachAndSupportStaffFormArray.controls[i].get('Comments')?.errors?.['invalid']">
+                                          <i class="bi bi-exclamation-circle"></i>{{ AlphaNum100CharErr }}
+                                        </div>
+                                    </div>
+                                </td>
+                                <td [hidden]=" (i == 0 || hideSubmitBtns) ? true: false " class="border-0">
+                                    <div style="cursor: pointer;" (click)="RemoveCoachAndSS(CoachAndSupportStaffFormArray,i,form)">
+                                      <img src="/assets/images/delete-table.svg" class="d-block mx-auto">
+                                      DELETE
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <button type="button" class="add-btn d-block ms-auto" (click)="AddNewEmptyField(CoachAndSupportStaffFormArray,GetIndividualNCCCoachAndSupportStaff(),'kitd_unique_id','','coachSS')" *ngIf="!hideSubmitBtns">+ add</button>
+
+                <!-- Table 4 -->
+                <div class="table-responsive py-5">
+                    <h5>Team Mapping</h5>
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th >KITD</th>
+                                <th >LIST OF PLAYER</th>
+                                <th >LIST OF COACHES</th>
+                                <th >LIST OF SUPPORT STAFFS</th>
+                            </tr>                 
+                        </thead>
+                        <tbody formArrayName="teamMapping">
+                            <tr *ngFor="let form of IndividualNCCTeamMapping; let i = index" [formGroupName]="i">
+                                <td>{{PlayerDetailsControls[i].get("kitd_unique_id")?.value}}</td>
+                                
+                                <td>{{PlayerDetailsControls[i].get("first_name")?.value}}</td>
+
+                                <td >
+                                    <ng-select class="custom" placeholder="Select" [items]="listOfCoaches" formControlName="Coach_Detail_Id" bindLabel="name" placeholder="Select" bindValue="id"
+                                        appendTo="body" [multiple]="true" [dropdownPosition]="'bottom'" [maxSelectedItems]="5" [closeOnSelect]="false"
+                                        [hideSelected]="true" [virtualScroll]="true" notFoundText="No state found" [searchable]="false" [clearSearchOnAdd]="true">
+                                    </ng-select>
+                                </td>
+
+                                <td>
+                                    <ng-select class="custom" placeholder="Select" [items]="listOfSupportStaff" formControlName="Support_Staff_Id" bindLabel="name" placeholder="Select" bindValue="id"
+                                        appendTo="body" [multiple]="true" [dropdownPosition]="'bottom'" [maxSelectedItems]="5" [closeOnSelect]="false"
+                                        [hideSelected]="true" [virtualScroll]="true" notFoundText="No state found" [searchable]="false" [clearSearchOnAdd]="true">
+                                    </ng-select>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+            </div>
+        </div>
+        <div class="row justify-content-between py-5">
+            <div class="col-auto">
+               <div class="d-flex mb-3">
+                   <button type="button" class="me-2 next-btn" (click)="NavigateToOtherSection(1)">PREVIOUS</button>
+                   <button type="button" class="me-2 next-btn" (click)="NavigateToOtherSection(3)">NEXT</button>
+               </div>
+            </div>
+            <div class="col-auto">
+               <button type="button"  *ngIf="!hideSubmitBtns" class="me-2 next-btn" (click)="SaveData(false)">SAVE AS DRAFT</button>
+           </div>
+           <div class="col-auto">
+            <button type="button" *ngIf="!hideSubmitBtns" class="me-2 next-btn" (click)="SaveData(true)">FINAL SUBMIT</button>
+        </div>
+           </div>
+    </div>
+</div>

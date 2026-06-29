@@ -1,0 +1,138 @@
+<div class="modal-content tournamentModal" *ngIf="(introductionData$ | async)">
+  <div class="modal-header">
+    <div class="modal-title text-center w-100">
+      <h2 style="font-weight: bold;"> INTRODUCTION TO NATIONAL SPORTS FEDERATION</h2>
+      <h2 style="font-size: small;">DETAILS OF THE PRESIDENT, SECRETARY GENERAL/ CEO AND OTHER OFFICIALS OF THE NATIONAL
+        SPORTS FEDERATION (NSF)
+      </h2>
+    </div>
+    <button type="button" class="btn-close ms-0" aria-label="Close" (click)="activeModal.close()"></button>
+  </div>
+  <div class="modal-body">
+    <form [formGroup]="sectionOneForm">
+      <div class="section section-1 form-padding-box">
+        <div class="tab-content" id="pills-tabContent">
+          <div class="table-1 padding-box">
+            <div class="table-responsive">
+              <table class="table table-bordered" style="vertical-align: middle">
+                <thead>
+                  <tr>
+                    <th *ngFor="let heading of tableHeading" scope="col">{{heading}}</th>
+                  </tr>
+                </thead>
+                <tbody formArrayName="firstStepNew">
+                  <tr *ngFor="let first of NewFirstStepFormArray.controls; let i = index" [formGroupName]="i">
+                    <!-- Name -->
+                    <td>
+                      <input type="text" formControlName="Name" class="form-control">
+                      <div *ngIf="NewFirstStepFormArray.controls[i].get('Name')?.touched">
+                        <div class="text-danger"
+                          *ngIf="NewFirstStepFormArray.controls[i].get('Name')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                        </div>
+                        <div class="text-danger"
+                          *ngIf="NewFirstStepFormArray.controls[i].get('Name')?.errors?.['pattern']">
+                          <i class="bi bi-exclamation-circle"></i>{{NameErrorMessage}}
+                        </div>
+                      </div>
+                    </td>
+                    <!-- designation -->
+                    <td>
+                      <select class="form-control form-select" aria-label="Default select example"
+                        formControlName="Designation">
+                        <option value="" disabled selected>Select</option>
+                        <option *ngFor="let designation of designationDD" [value]="designation">{{designation}}</option>
+                      </select>
+                      <div *ngIf="NewFirstStepFormArray.controls[i].get('Designation')?.touched">
+                        <div class="text-danger"
+                          *ngIf="NewFirstStepFormArray.controls[i].get('Designation')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>{{FieldMandatoryMessage}}
+                        </div>
+                      </div>
+                    </td>
+                    <!-- Email -->
+                    <td>
+                      <input type="text" formControlName="EmailId" class="form-control">
+                      <div *ngIf="NewFirstStepFormArray.controls[i].get('EmailId')?.touched">
+                        <div class="text-danger"
+                          *ngIf="NewFirstStepFormArray.controls[i].get('EmailId')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>{{FieldMandatoryMessage}}
+                        </div>
+                        <div class="text-danger"
+                          *ngIf="NewFirstStepFormArray.controls[i].get('EmailId')?.errors?.['invalidEmail']">
+                          <i class="bi bi-exclamation-circle"></i>{{ValidEmailMessage}}
+                        </div>
+                      </div>
+                    </td>
+                    <!-- Mobile No -->
+                    <td>
+                      <input type="text" maxlength="10" formControlName="MobileNo" class="form-control">
+                      <div *ngIf="NewFirstStepFormArray.controls[i].get('MobileNo')?.touched">
+                        <div class="text-danger"
+                          *ngIf="NewFirstStepFormArray.controls[i].get('MobileNo')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>{{FieldMandatoryMessage}}
+                        </div>
+
+                        <div class="text-danger"
+                          *ngIf="NewFirstStepFormArray.controls[i].get('MobileNo')?.errors?.['pattern']">
+                          <i class="bi bi-exclamation-circle"></i>{{MobileErrorMessage}}
+                        </div>
+                      </div>
+                    </td>
+                    <!-- Office No -->
+                    <td>
+                      <input type="text" formControlName="OfficeNo" class="form-control">
+                      <div *ngIf="NewFirstStepFormArray.controls[i].get('OfficeNo')?.touched">
+                        <div class="text-danger"
+                          *ngIf="NewFirstStepFormArray.controls[i].get('OfficeNo')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>{{FieldMandatoryMessage}}
+                        </div>
+                        <div class="text-danger"
+                          *ngIf="NewFirstStepFormArray.controls[i].get('OfficeNo')?.errors?.['pattern']">
+                          <i class="bi bi-exclamation-circle"></i>{{OfficeErrorMessage}}
+                        </div>
+                      </div>
+                    </td>
+                    <!-- Remarks -->
+                    <td>
+                      <input type="text" formControlName="Remarks" class="form-control">
+                      <div *ngIf="NewFirstStepFormArray.controls[i].get('Remarks')?.touched">
+                        <div class="text-danger"
+                          *ngIf="NewFirstStepFormArray.controls[i].get('Remarks')?.errors?.['required']">
+                          <i class="bi bi-exclamation-circle"></i>{{FieldMandatoryMessage}}
+                        </div>
+                        <div class="text-danger"
+                          *ngIf="NewFirstStepFormArray.controls[i].get('Remarks')?.errors?.['pattern']">
+                          <i class="bi bi-exclamation-circle"></i>{{RemarksErrorMessage}}
+                        </div>
+                      </div>
+                    </td>
+                    <!-- Action -->
+                    <td [hidden]=" i == 0 ? true: false || !isEditable" class="border-0">
+                      <div style="cursor: pointer;">
+                        <img src="/assets/images/delete-table.svg" class="d-block mx-auto"
+                          (click)="RemoveField(i,NewFirstStepFormArray)">
+                        DELETE
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="d-flex justify-content-end mb-2">
+              <button [hidden]="DisableAddButton || !isEditable" type="button" class="btn add_btn mt-3" (click)="AddNewField()">+
+                ADD</button>
+            </div>
+            <div class="d-flex justify-content-end">
+              <button type="button" class="btn btn-secondary me-2" [hidden]="!isEditable"
+                (click)="SaveForm(sectionOneForm.value,sectionOneForm)">Save</button>
+              <button type="button" class="btn btn-secondary" (click)="activeModal.close()">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+
+<loader *ngIf="Loader"></loader>

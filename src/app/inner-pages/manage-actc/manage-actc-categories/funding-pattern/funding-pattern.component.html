@@ -1,0 +1,109 @@
+<div class="present_performance funding-pattern" *ngIf="(fundingPattern$ | async) as fundPatternData;else loader">
+  <div class="container padding-box">
+    <div class="row align-items-center">
+      <div class="col-md-11 col-9">
+        <div class="d-flex flex-column align-items-center">
+          <div class="heading">
+            <h2>FUNDING PATTERN IN ACTC</h2>
+          </div>
+        </div>
+      </div>
+      <!-- <div class="col-1">
+        <div class="export_list_btn">
+          <button class="btn" (click)="downloadExcel()">Download Excel</button>
+        </div>
+      </div> -->
+    </div>
+
+    <!-- Blue Bar Used in Manage ACTC Sections -->
+    <div class="row">
+      <div class="section_bar w-100">
+
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-end">
+      <button *ngIf="ToggleEditMode" class="btn" class="btn my-2 d-block  edit_btn_cls fs-3" (click)="downloadExcel()"><img src="assets/images/download.svg" alt=""></button>
+      <button *ngIf="isEditable && ToggleEditMode && userData.role_id != 47" class="btn  my-2 d-block edit_btn_cls fs-3"
+        (click)="ToggleEditableNonEditableView()"><img src="assets/images/edit-list.svg" alt="">Edit</button>
+      <button *ngIf="isEditable && !ToggleEditMode && userData.role_id != 47" class="btn  my-2 d-block ms-auto edit_btn_cls fs-3"
+        (click)="ToggleEditableNonEditableView()"><i class="bi bi-x"></i>Cancel</button>
+    </div>
+
+
+    <!-- Tables used in Manage ACTC Forms -->
+    <div class="manage_actc_table" [formGroup]="fundingPatternForm">
+      <div class="table-responsive">
+        <table #tableDataExporter class="table table-bordered text-center">
+          <thead>
+            <tr>
+              <th>S.NO</th>
+              <th>FINANCIAL YEAR</th>
+              <th>FUND ALLOTED</th>
+              <th>ACTUAL SPEND</th>
+            </tr>
+          </thead>
+
+          <tbody formArrayName="fundingPattern">
+            <tr *ngFor="let form of FundingPatternFormArray.controls;let i = index" [formGroupName]="i">
+              <td>{{i+1}}</td>
+              <ng-template [ngIf]="!ToggleEditMode" [ngIfElse]="editMode">
+                <td>
+                  {{FundingPatternFormArray.controls[i].get('Financialyear')?.value}}
+                </td>
+                <td>
+                  <input type="number" formControlName="FundAlloted" [min]="0"
+                    onkeypress="return (event.charCode !=8 && event.charCode ==0 || (event.charCode >= 48 && event.charCode <= 57))">
+                  <ng-container *ngIf="FundingPatternFormArray.controls[i].get('FundAlloted')?.touched">
+                    <div class="text-danger"
+                      *ngIf="FundingPatternFormArray.controls[i].get('FundAlloted')?.errors?.['required']">
+                      <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                    </div>
+                  </ng-container>
+                </td>
+                <td>
+                  <input type="number" formControlName="ActualSpend" [min]="0"
+                    onkeypress="return (event.charCode !=8 && event.charCode ==0 || (event.charCode >= 48 && event.charCode <= 57))">
+                  <ng-container *ngIf="FundingPatternFormArray.controls[i].get('ActualSpend')?.touched">
+                    <div class="text-danger"
+                      *ngIf="FundingPatternFormArray.controls[i].get('ActualSpend')?.errors?.['required']">
+                      <i class="bi bi-exclamation-circle"></i>This field is mandatory
+                    </div>
+                  </ng-container>
+                </td>
+              </ng-template>
+              <ng-template #editMode> 
+                <td>
+                  {{FundingPatternFormArray.controls[i].get('Financialyear')?.value}}
+                </td>
+                <td>
+                  {{FundingPatternFormArray.controls[i].get('FundAlloted')?.value}}
+                </td>
+                <td>
+                  {{FundingPatternFormArray.controls[i].get('ActualSpend')?.value}}
+                </td>
+              </ng-template>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="btns d-flex justify-content-between">
+    <div>
+      <button type="button" class="previous-btn me-3" (click)="GoToPreviousSection(1)">PREVIOUS</button>
+      <button type="button" class="previous-btn" (click)="GoToNextSection(3)">NEXT</button>
+    </div>
+
+    <div *ngIf="CheckEditableStatus && userData.role_id != 47">
+      <button type="button" class="previous-btn" (click)="SaveData(fundingPatternForm.value)">SAVE</button>
+    </div>
+  </div>
+
+</div>
+<ng-template #loader>
+  <!-- <loader></loader> -->
+</ng-template>

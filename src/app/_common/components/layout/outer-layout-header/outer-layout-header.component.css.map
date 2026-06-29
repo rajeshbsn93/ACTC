@@ -1,0 +1,9 @@
+{
+    "version": 3,
+    "mappings": "AAAA,AAAA,SAAS,CAAA;EACL,gBAAgB,EAAE,cAAc;CACnC",
+    "sources": [
+        "outer-layout-header.component.scss"
+    ],
+    "names": [],
+    "file": "outer-layout-header.component.css"
+}
